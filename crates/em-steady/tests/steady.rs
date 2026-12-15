@@ -74,6 +74,10 @@ fn separate_shunt_and_back_substitution() {
             if excitation == "shunt" { 2. } else { 1. },
         );
         near(read(&a, "emf"), 210.);
+        near(
+            read(&a, "supplyCurrent"),
+            if excitation == "shunt" { 12. } else { 10. },
+        );
         near(read(&a, "armatureCopper"), 100.);
         near(read(&a, "convertedPower"), 2100.);
         near(
@@ -219,6 +223,10 @@ fn transformer_referral_and_supply() {
         p["supply"] = json!(side);
         let b = solved(&p);
         near(read(&b, "ratio"), ratio);
+        near(read(&b, "r2Ref"), if side == "hv" { 0.1 } else { 0.025 });
+        near(read(&b, "x2Ref"), if side == "hv" { 0.1 } else { 0.025 });
+        near(read(&b, "rfeRef"), if side == "hv" { 25. } else { 6.25 });
+        near(read(&b, "xmRef"), if side == "hv" { 10. } else { 2.5 });
         for k in 0..2 {
             near(vector(&b, "U2p")[k], ratio * vector(&b, "U2")[k]);
             near(vector(&b, "I2p")[k] * ratio, vector(&b, "I2")[k]);
@@ -235,6 +243,42 @@ fn transformer_referral_and_supply() {
     }
     p["windings"][1]["turns"] = json!(0);
     rejected(&p, "windings");
+    let mut p = tx();
+    p["windings"][1]["sign"] = json!(-1);
+    rejected(&p, "windings");
+    p["windings"][1]["terminals"] = json!(["X2", "X1"]);
+    assert_eq!(solved(&p), solved(&tx()));
+    p["windings"][1]["terminals"] = json!(["X2"]);
+    rejected(&p, "windings");
+}
+
+#[test]
+fn reactive_sign_and_phase_angle_come_from_unrounded_complex_power() {
+    // Compensate a 10 Ω magnetizing reactance with a pure capacitor on the
+    // secondary. Referred to the high side the 2.5 Ω load becomes 10 Ω.
+    let mut p = tx();
+    for k in ["rHv", "xHv", "rLv", "xLv", "loadR"] {
+        p[k] = json!(0);
+    }
+    p["voltage"] = json!(100);
+    for (x, sign) in [(-3., 1.), (-2.5, 0.), (-2., -1.)] {
+        p["loadX"] = json!(x);
+        let a = solved(&p);
+        let q = read(&a, "reactive");
+        if sign == 0. {
+            near(q, 0.);
+            near(read(&a, "pf"), 1.);
+            near(read(&a, "phi"), 0.);
+        } else {
+            assert!(q * sign > 0.);
+            assert!(read(&a, "phi") * sign > 0.);
+        }
+    }
+    p["magSide"] = Value::Null;
+    rejected(&p, "magSide");
+    p["magSide"] = json!("hv");
+    p["magModel"] = json!("series");
+    rejected(&p, "magModel");
 }
 
 #[test]

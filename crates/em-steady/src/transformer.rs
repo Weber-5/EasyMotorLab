@@ -38,8 +38,10 @@ fn turns(p: &Input, side: Key, terminals: [&str; 2]) -> Checked<f64> {
     let w = matches
         .next()
         .ok_or_else(|| invalid("windings", "缺少指定侧的绕组。"))?;
-    if matches.next().is_some() || w["sign"] != 1 || w["terminals"] != serde_json::json!(terminals)
-    {
+    let same = w["sign"] == 1 && w["terminals"] == serde_json::json!(terminals);
+    let reversed =
+        w["sign"] == -1 && w["terminals"] == serde_json::json!([terminals[1], terminals[0]]);
+    if matches.next().is_some() || !(same || reversed) {
         return Err(invalid(
             "windings",
             "请核对高、低压绕组及同名端，H1 与 X1 须同极性。",
@@ -57,7 +59,7 @@ pub(super) fn solve(p: &Input, a: &mut Answer) -> Checked<()> {
     let mode = p.option("secondary", &["open", "loaded", "estimate"])?;
     if mode == "estimate" {
         a.notes
-            .push("单相实测量反算，近似忽略一次铜损及一次串联压降。");
+            .push("单相输入读数反算，近似忽略一次铜损及一次串联压降。");
         return estimate(a, u.0, p.nonnegative("current")?, p.nonnegative("power")?);
     }
     let hv = p.option("supply", &["hv", "lv"])? == "hv";
@@ -110,6 +112,12 @@ pub(super) fn solve(p: &Input, a: &mut Answer) -> Checked<()> {
         ("voltage", u.0),
         ("frequency", hz),
         ("ratio", ratio),
+        ("r1Ref", z1.0),
+        ("x1Ref", z1.1),
+        ("r2Ref", z2p.0),
+        ("x2Ref", z2p.1),
+        ("rfeRef", 1. / y0.0),
+        ("xmRef", -1. / y0.1),
         ("primaryCopper", p1),
         ("secondaryCopper", p2),
         ("secondaryVoltage", u2.abs()),

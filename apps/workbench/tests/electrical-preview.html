@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><title>稳态电气视图测试</title>
+  <style>
+    #app {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 0;
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-areas: 'stage inspector';
+      height: 100vh;
+    }
+    #app aside {
+      display: none;
+    }
+  </style>
+  <div id="app"></div>
+  <script type="module" src="./electrical-preview.ts"></script>
+</html>

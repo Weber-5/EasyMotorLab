@@ -2,7 +2,8 @@ use super::*;
 
 pub(super) fn dc(p: &Input, a: &mut Answer) -> Checked<()> {
     let u = p.positive("voltage")?;
-    let uf = if p.option("excitation", &["separate", "shunt"])? == "shunt" {
+    let shunt = p.option("excitation", &["separate", "shunt"])? == "shunt";
+    let uf = if shunt {
         a.notes.push("并励，端电源同时供给电枢与励磁支路。");
         u
     } else {
@@ -26,7 +27,11 @@ pub(super) fn dc(p: &Input, a: &mut Answer) -> Checked<()> {
     let e = u - brush - r * i;
     let omega = e / k;
     let torque = k * i;
-    let load = torque - loss;
+    let load = if given == "load" {
+        p.nonnegative("load")?
+    } else {
+        torque - loss
+    };
     if omega < 0. || i < 0. || load < -1e-10 {
         return Err(no_point(match given {
             "speed" => "speed",
@@ -35,6 +40,7 @@ pub(super) fn dc(p: &Input, a: &mut Answer) -> Checked<()> {
         }));
     }
     let power = u * i;
+    let supply = if shunt { i + field } else { i };
     let copper = i * i * r;
     let shaft = omega * load;
     let rotation = omega * loss;
@@ -43,6 +49,7 @@ pub(super) fn dc(p: &Input, a: &mut Answer) -> Checked<()> {
         ("fieldVoltage", uf),
         ("field", field),
         ("current", i),
+        ("supplyCurrent", supply),
         ("speed", omega * 60. / TAU),
         ("emf", e),
         ("resistiveDrop", r * i),
@@ -62,7 +69,7 @@ pub(super) fn dc(p: &Input, a: &mut Answer) -> Checked<()> {
         .push("线性励磁，刷对总压降与损耗转矩恒定。效率计入励磁电源，电枢功率单列。");
     a.check(
         u - k * omega - r * i - brush,
-        0.,
+        supply - i - if shunt { field } else { 0. },
         power - copper - brush * i - rotation - shaft,
     )
 }
@@ -102,7 +109,7 @@ pub(super) fn induction(p: &Input, a: &mut Answer) -> Checked<()> {
     let s = match given {
         "speed" => {
             let n = p.nonnegative("speed")?;
-            let ns = grid.omega * 60. / TAU;
+            let ns = grid.rpm;
             if n > ns {
                 return Err(invalid("speed", "转速高于同步速，超出当前电动模型。"));
             }
@@ -129,7 +136,11 @@ pub(super) fn induction(p: &Input, a: &mut Answer) -> Checked<()> {
     let pg = 3. * r * u.norm_sq() * s / denominator.norm_sq();
     let torque = pg / grid.omega;
     let omega = grid.omega * (1. - s);
-    let load = torque - loss;
+    let load = match given {
+        "load" => p.nonnegative("load")?,
+        "idle" => 0.,
+        _ => torque - loss,
+    };
     let shaft = load * omega;
     let stator = 3. * z1.0 * i.norm_sq();
     let iron = 3. * y.0 * vg.norm_sq();

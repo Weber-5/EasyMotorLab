@@ -57,6 +57,7 @@ pub(super) struct Grid {
     pub hz: f64,
     pub scale: f64,
     pub omega: f64, // mechanical synchronous angular speed, positive along sequence
+    pub rpm: f64,
     y: bool,
     abc: bool,
     line: f64,
@@ -75,6 +76,7 @@ impl Grid {
             hz,
             scale: hz / p.positive("baseFrequency")?,
             omega: TAU * hz * 2. / poles,
+            rpm: 120. * hz / poles,
             abc: p.option("sequence", &["ABC", "ACB"])? == "ABC",
             y,
             line,
@@ -107,7 +109,7 @@ impl Grid {
             ("voltage", self.line),
             ("lineCurrent", ia.abs()),
             ("frequency", self.hz),
-            ("syncSpeed", self.omega * 60. / TAU),
+            ("syncSpeed", self.rpm),
         ]);
         a.notes.push(if self.abc {
             "ABC 正序，A 绕组电压为相角零点。"

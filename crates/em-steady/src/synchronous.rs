@@ -63,13 +63,19 @@ fn angle(u: f64, e: f64, r: f64, xd: f64, xq: f64, target: f64) -> Checked<f64> 
             poly[n + m] += 3. * v * w;
         }
     }
+    // Under light load, stator resistance can make δ slightly negative while
+    // both converted power and shaft power are positive. Search outwards from 0
+    // in the direction that reduces the initial error on the rising branch.
+    let sign = if poly[0] > 0. { -1. } else { 1. };
+    poly[1] *= sign;
+    poly[3] *= sign;
     let slope = derivative(&poly);
     let threshold = poly.iter().map(|x| x.abs()).sum::<f64>() * 64. * f64::EPSILON;
     let t = roots(&poly)
         .into_iter()
-        .find(|t| value(&slope, *t) > threshold)
+        .find(|t| sign * value(&slope, *t) > threshold)
         .ok_or_else(|| no_point("load"))?;
-    Ok(2. * t.atan())
+    Ok(sign * 2. * t.atan())
 }
 
 pub(super) fn solve(p: &Input, a: &mut Answer) -> Checked<()> {
@@ -132,11 +138,15 @@ pub(super) fn solve(p: &Input, a: &mut Answer) -> Checked<()> {
         ("convertedPower", pem),
         ("rotLoss", rot),
         ("shaftPower", shaft),
-        ("speed", grid.omega * 60. / TAU),
+        ("speed", grid.rpm),
     ]);
     a.efficiency(power + uf * field, shaft);
     a.notes
-        .push("仅已同步电动稳态。取 0° 至 90° 内首个正斜率解，不能据此判断实际失步。");
+        .push("仅已同步电动稳态。在 ±90° 内从零向外求正斜率解，不能据此判断实际失步。");
+    if delta < 0. {
+        a.notes
+            .push("轻载时电阻压降可能使功角略为负值，功率方向由实际复功率决定。");
+    }
     a.notes
         .push("内电势随励磁与频率线性变化。未单列铁损，总效率含独立励磁铜损。");
     let closure = (C(u, 0.) - emf - ri - vd - vq).abs();
