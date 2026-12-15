@@ -1,0 +1,11 @@
+[package]
+name = "em-web"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+em-steady = { path = "../em-steady" }
