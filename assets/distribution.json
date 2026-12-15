@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "release": "1.0.0",
+  "resources": [
+    {
+      "path": "assets/teaching/catalog.json",
+      "grant": "original",
+      "source": "EasyMotorLab 合成设备定义，版本与来源见各条目",
+      "sha256": "bec8f52465e76f606055c089bae6dc6496891fd753eeafe2133d2d9bb36a7f02"
+    },
+    {
+      "path": "assets/machines/sm4/machine.json",
+      "grant": "numeric-reference",
+      "source": "自建同步机参考几何，限同条件误差核验",
+      "sha256": "70290271ed8347b7f0f75f47f92e6445409e633b5f17789dd8c9dd5d592e5c23"
+    },
+    {
+      "path": "cases/sm4-field.json",
+      "grant": "numeric-reference",
+      "source": "tools/reference/field_plate.py 的线性静磁参考量",
+      "sha256": "ed788ef82fc117142b55a641835a35d6c36f04f0b8a9a6a5108ca21e8212594c"
+    },
+    {
+      "path": "tests/fixtures/femm-rotor-4.2.csv",
+      "grant": "numeric-reference",
+      "source": "tools/reference/femm_rotor.py，自建几何的 FEMM 4.2 原始采样",
+      "sha256": "d8f0fc234d8d31498abf5d95eeb77922dac6f4798e85fa2688c7995483622374"
+    },
+    {
+      "path": "tests/fixtures/femm-rotor-fine-4.2.csv",
+      "grant": "numeric-reference",
+      "source": "tools/reference/femm_rotor.py，自建几何的 FEMM 4.2 原始采样",
+      "sha256": "74947c31cd1f530e219aa9749e9d080dadf7d7b0e5220cf993cbc58faed7706d"
+    },
+    {
+      "path": "cases/migration-transformer.json",
+      "grant": "original",
+      "source": "本项目匿名迁移教学样本",
+      "sha256": "e26d015e9c5ae23a81cae53da3b1bd37ab88a12809b94d084e60d79376ca3a91"
+    },
+    {
+      "path": "cases/migration-windings.json",
+      "grant": "original",
+      "source": "本项目匿名迁移教学样本",
+      "sha256": "83a24237658b5a5e6253dff7c48efa01da46c04e03e2012d603d451d47a230c5"
+    },
+    {
+      "path": "cases/migration-unsupported.json",
+      "grant": "original",
+      "source": "本项目匿名迁移教学样本",
+      "sha256": "311d2f34d823cf23c380fb24a50ac14c7db3a2ed4ffdf190f253cbea6ac4a453"
+    },
+    {
+      "path": "apps/workbench/src/assembly/thumbnails/dc.webp",
+      "grant": "generated-teaching",
+      "source": "本项目参数化网格经 tools/assembly/blender.py 离线渲染",
+      "sha256": "66eaee68463eaf852990b0a746e4a0178e93dade9542dd0e09dbe3bcf8c936ad"
+    },
+    {
+      "path": "apps/workbench/src/assembly/thumbnails/im.webp",
+      "grant": "generated-teaching",
+      "source": "本项目参数化网格经 tools/assembly/blender.py 离线渲染",
+      "sha256": "4ad290f49bef5ea5a3379255a4ee2713b30befc4cbbb58c017a6f62d7bfbbc88"
+    },
+    {
+      "path": "apps/workbench/src/assembly/thumbnails/sm.webp",
+      "grant": "generated-teaching",
+      "source": "本项目参数化网格经 tools/assembly/blender.py 离线渲染",
+      "sha256": "28472309674f303906d0b8d2203ca9fdc054f6919e6084a78756e0bdf3c5dfcd"
+    },
+    {
+      "path": "apps/workbench/src/assembly/thumbnails/round.webp",
+      "grant": "generated-teaching",
+      "source": "本项目参数化网格经 tools/assembly/blender.py 离线渲染",
+      "sha256": "83235f64a5b2237485ccd881fe30ad5855fb198f357588fa2f9b7866f3c3c379"
+    },
+    {
+      "path": "apps/workbench/src/assembly/thumbnails/transformer.webp",
+      "grant": "generated-teaching",
+      "source": "本项目参数化网格经 tools/assembly/blender.py 离线渲染",
+      "sha256": "6a273b45dfc4747125747b80925d86ae485e9532bc150dce2a72c32248faacef"
+    },
+    {
+      "path": "apps/workbench/src/brand.svg",
+      "grant": "original",
+      "source": "EasyMotorLab 自绘图标及其 Tauri 导出",
+      "sha256": "a8e87d44cd841354696eb44fd5feee8e691ff2f823d80859e9e4f54e355881a8"
+    },
+    {
+      "path": "apps/workbench/src-tauri/icons/icon.ico",
+      "grant": "original",
+      "source": "EasyMotorLab 自绘图标及其 Tauri 导出",
+      "sha256": "b5a954df169e551dc57d82f98936b201a32c0fe57244c6da1454e908e8df2364"
+    },
+    {
+      "path": "apps/workbench/src-tauri/icons/icon.png",
+      "grant": "original",
+      "source": "EasyMotorLab 自绘图标及其 Tauri 导出",
+      "sha256": "ff727b65f92c306970a6763bf0747ba97fb2cca491df6902be71ab1d927d78db"
+    },
+    {
+      "path": "assets/legal/THIRD_PARTY_NOTICES.txt",
+      "grant": "notice",
+      "source": "tools/release/notices.py 汇编的第三方许可及来源链接",
+      "sha256": "f7b1adf80277140cb8b25dfe86ea181d95c45e25723bf53f1456ac9b7117d2d1"
+    },
+    {
+      "path": "Cargo.lock",
+      "grant": "lock",
+      "source": "开发与运行依赖的锁定清单，不进入安装目录",
+      "sha256": "26dfb557fabefc69310af1fe3fa05d88f167965e8bfade88c66b96c84e64d4da"
+    },
+    {
+      "path": "apps/workbench/src-tauri/Cargo.lock",
+      "grant": "lock",
+      "source": "开发与运行依赖的锁定清单，不进入安装目录",
+      "sha256": "0f645559c36bba2ca404d8982c13fe56359802ca99b32bf33f8a4c35d35822b3"
+    },
+    {
+      "path": "apps/workbench/package-lock.json",
+      "grant": "lock",
+      "source": "开发与运行依赖的锁定清单，不进入安装目录",
+      "sha256": "8d0b161e6158a4b70323b59d3a89b213f69f65b7747d4d85d0631faf58e97f1e"
+    }
+  ]
+}
