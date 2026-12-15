@@ -71,6 +71,12 @@ export function useViewport(
   }
   function keyboard(e: KeyboardEvent) {
     if (e.altKey || e.metaKey || e.ctrlKey) return
+    if (e.shiftKey && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+      e.preventDefault()
+      view.value.panX += (Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft')) * 24
+      view.value.panY += (Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp')) * 24
+      return
+    }
     const keys: Record<string, () => void> = {
       ArrowLeft: () => rotate(7, 0),
       ArrowRight: () => rotate(-7, 0),
@@ -147,9 +153,7 @@ export function useViewport(
         label.value = { x, y, dx: x > w * 0.6 ? -58 : 58, dy: y < h * 0.32 ? 51 : -51 }
       }
       axes.value = ['X', 'Y', 'Z'].map((name, i) => {
-        const axis = new Vector3()
-          .setComponent(i, 1)
-          .transformDirection(scene!.camera.matrixWorldInverse)
+        const axis = new Vector3().setComponent(i, 1).transformDirection(scene!.camera.matrixWorldInverse)
         return { name, x: axis.x * 26, y: -axis.y * 26, color: ['#b93b36', '#177554', '#165bc1'][i] }
       })
       ready.value = true
@@ -167,10 +171,7 @@ export function useViewport(
     clearTimeout(releaseTimer)
     const replaced = model
     try {
-      const fresh = buildAssembly(
-        { ...props.machine, windings: props.input.windings },
-        props.input.params,
-      )
+      const fresh = buildAssembly({ ...props.machine, windings: props.input.windings }, props.input.params)
       model = fresh
       traces.value = fresh.traces
       scene = projection(fresh, props.machine)

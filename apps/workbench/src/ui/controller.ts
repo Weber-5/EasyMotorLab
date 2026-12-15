@@ -173,7 +173,7 @@ export function controller() {
         )
       : [],
   )
-  function openPage(view: ViewId, focus = false) {
+  function openPage(view: ViewId, focus = true) {
     const d = desk.value
     if (!d) return
     d.view = view

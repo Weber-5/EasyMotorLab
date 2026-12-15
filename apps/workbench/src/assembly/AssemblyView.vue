@@ -192,7 +192,7 @@ watch(
         :data-mode="mode"
         :data-ready="ready"
         :data-explode="view.explode"
-        aria-label="装配模型，方向键旋转，加减缩放，方括号拆装，Home 复位，Escape 清除选择"
+        aria-label="装配模型，方向键旋转，Shift 加方向键平移，加减缩放，方括号拆装，Home 复位，Escape 清除选择"
         @keydown="keyboard"
         @wheel.prevent="zoom($event.deltaY > 0 ? 1 / 1.12 : 1.12)"
         @pointerdown="down"
@@ -443,7 +443,7 @@ watch(
           <p>
             点选零件或部件树条目，查看结构作用和电气关联。拖动旋转，滚轮缩放，按住 Shift 拖动可平移。
           </p>
-          <p>方向键旋转，+ / − 缩放，Home 复位。拆装轨迹仅用于空间辨识。</p>
+          <p>方向键旋转，Shift 加方向键平移，+ / − 缩放，Home 复位。拆装轨迹仅用于空间辨识。</p>
         </template>
       </section>
       <slot name="related" />

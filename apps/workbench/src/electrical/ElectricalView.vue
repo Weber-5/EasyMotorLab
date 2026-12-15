@@ -142,7 +142,9 @@ const direction = computed(() => {
                       {{ meta[key]?.label ?? key }}
                     </button>
                   </td>
-                  <td :title="String(value)">{{ format(key, value) }}</td>
+                  <td tabindex="0" :title="String(value) + ' ' + (meta[key]?.unit ?? '')">
+                    {{ format(key, value) }}
+                  </td>
                   <td>{{ meta[key]?.unit }}</td>
                   <td>{{ meta[key]?.direction }}</td>
                 </tr>
@@ -162,8 +164,12 @@ const direction = computed(() => {
                 <tbody>
                   <tr v-for="(v, key) in result.vectors" :key="key">
                     <td>{{ key }}</td>
-                    <td :title="String(v[0])">{{ v[0].toFixed(digits) }}</td>
-                    <td :title="String(v[1])">{{ v[1].toFixed(digits) }}</td>
+                    <td tabindex="0" :title="String(v[0]) + (key.startsWith('I') ? ' A' : ' V')">
+                      {{ v[0].toFixed(digits) }}
+                    </td>
+                    <td tabindex="0" :title="String(v[1]) + (key.startsWith('I') ? ' A' : ' V')">
+                      {{ v[1].toFixed(digits) }}
+                    </td>
                     <td>{{ key.startsWith('I') ? 'A' : 'V' }}</td>
                   </tr>
                 </tbody>

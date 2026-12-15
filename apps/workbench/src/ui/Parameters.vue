@@ -107,8 +107,10 @@ function reveal() {
     </div>
     <div v-if="dirty && !full" class="changes">
       <div class="draft-label">草稿 {{ desk.c.draftId }} · {{ changed.size }} 项修改，结果待更新</div>
-      <div v-if="issues.length" class="editor-error" role="alert" @click="reveal">
-        <TriangleAlert :size="15" />{{ issues[0].message }}
+      <div v-if="issues.length" role="alert">
+        <button class="editor-error quiet" @click="reveal">
+          <TriangleAlert :size="15" />{{ issues[0].message }}
+        </button>
       </div>
       <div class="commit-row">
         <button class="primary" :disabled="!!issues.length" @click="emit('commit')">
@@ -327,6 +329,9 @@ summary {
 .editor-error {
   color: var(--danger);
   align-items: flex-start;
+  padding: 0;
+  text-align: left;
+  min-height: 0;
 }
 .editor-error svg {
   flex: none;

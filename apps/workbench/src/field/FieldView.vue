@@ -932,6 +932,11 @@ footer input {
   }
 }
 @container (max-width:660px) {
+  .layers {
+    order: 1;
+    flex-basis: 100%;
+    gap: 14px;
+  }
   .plot {
     grid-template-columns: 1fr;
     grid-template-rows: 360px auto;

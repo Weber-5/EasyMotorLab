@@ -588,6 +588,7 @@ header strong {
 .readings strong {
   font-size: clamp(16px, 2cqw, 26px);
   color: var(--blue);
+  overflow-wrap: anywhere;
 }
 .readings small {
   font-size: 13px;
@@ -779,6 +780,22 @@ summary {
   }
   .art {
     height: 26cqw;
+  }
+}
+@container (max-width:550px) {
+  .toolbar strong {
+    font-size: 14px;
+  }
+  .toolbar button {
+    padding: 4px 7px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .readings strong {
+    font-size: 14px;
+  }
+  .readings small {
+    font-size: 11px;
   }
 }
 @container (max-height: 630px) {

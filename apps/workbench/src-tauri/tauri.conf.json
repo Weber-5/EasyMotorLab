@@ -14,7 +14,7 @@
     "windows": [
       {
         "title": "EasyMotorLab · 电机学虚拟实验室",
-        "width": 1440, "height": 900, "minWidth": 860, "minHeight": 590,
+        "width": 1440, "height": 900, "minWidth": 820, "minHeight": 510,
         "maximized": true,
         "dragDropEnabled": false,
         "center": true

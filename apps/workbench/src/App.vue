@@ -34,6 +34,8 @@ import { labTask } from './lab'
 import { type Workspace, openDesk } from './domain/workspace'
 import { controller } from './ui/controller'
 import { useExitGuard } from './ui/exit'
+import { focusArea, focusSidebar } from './ui/keyboard'
+import FocusHint from './ui/FocusHint.vue'
 import { thumbnail, machineLabel, shortName, shipped } from './ui/library'
 import { analyses, runLabels } from './runtime/jobs'
 import { writeFile } from './io/files'
@@ -277,6 +279,19 @@ function tabKey(ev: KeyboardEvent, id: ViewId) {
 }
 function shortcuts(ev: KeyboardEvent) {
   if (panel.value || operating.value || document.querySelector('dialog[open]')) return
+  if (!home.value && desk.value && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
+    if (ev.key === 'F6') {
+      ev.preventDefault()
+      focusArea(ev.shiftKey)
+      return
+    }
+    if (ev.key === 'F8') {
+      ev.preventDefault()
+      hideSidebar.value = !hideSidebar.value
+      focusSidebar(!hideSidebar.value)
+      return
+    }
+  }
   if (ev.key === 'F1') {
     ev.preventDefault()
     panel.value = 'help'
@@ -313,6 +328,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
 </script>
 <template>
   <div class="eml-app">
+    <FocusHint />
     <input
       ref="pickDevice"
       type="file"
@@ -417,6 +433,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
           <button
             class="quiet icon sidebar-toggle"
             :aria-label="hideSidebar ? '展开属性栏' : '折叠属性栏'"
+            :title="(hideSidebar ? '展开属性栏' : '折叠属性栏') + ' F8'"
+            aria-keyshortcuts="F8"
             :aria-expanded="!hideSidebar"
             @click="hideSidebar = !hideSidebar"
           >
@@ -825,7 +843,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
         <h3>快捷操作</h3>
         <p>
           Ctrl + 1 至 4 切换页签，Ctrl + Enter 提交工况，Ctrl + S 保存项目，Ctrl + O 打开项目。Tab
-          移到下一个控件，Esc 退出对话框。
+          移到下一个控件，Esc 退出对话框。F6 切换操作区，Shift + F6 反向切换，F8 折叠或展开属性栏。
         </p>
         <h3>模型范围</h3>
         <p>
