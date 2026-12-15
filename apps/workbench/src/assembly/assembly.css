@@ -1,0 +1,401 @@
+.assembly {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 48% 39%, #f4f9ff 0%, #dfecfc 59%, #c4d9f4 100%);
+  box-shadow: inset 0 0 0 1px #b6cde7;
+  user-select: none;
+}
+.assembly .floor {
+  position: absolute;
+  inset: 0 -50% -28%;
+  background:
+    linear-gradient(#fff7 1px, transparent 1px), linear-gradient(90deg, #fff7 1px, transparent 1px);
+  background-size: 40px 40px;
+  transform: perspective(580px) rotateX(55deg) rotateZ(18deg);
+  mask-image: radial-gradient(ellipse 48% 56%, #000, transparent);
+  pointer-events: none;
+}
+.assembly canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  opacity: 0;
+}
+.assembly canvas.ready {
+  opacity: 1;
+}
+.assembly canvas:active {
+  cursor: grabbing;
+}
+.assembly canvas:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -4px;
+}
+.heading {
+  position: absolute;
+  left: 21px;
+  top: 18px;
+  pointer-events: none;
+}
+.heading strong {
+  font-size: clamp(16px, 2.1cqw, 22px);
+  letter-spacing: 0.01em;
+}
+.heading span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #445e7d;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.toolbox,
+.explode,
+.slice {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: #ffffffed;
+  border: 1px solid #c7d7eb;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 16px #2e517726,
+    0 1px 3px #30548c14;
+  padding: 5px;
+}
+.toolbox {
+  flex-direction: column;
+  top: 17px;
+  right: 16px;
+  gap: 3px;
+}
+.toolbox button {
+  width: 34px;
+  height: 34px;
+}
+.toolbox svg,
+.explode svg {
+  width: 18px;
+  height: 18px;
+}
+.assembly button:hover,
+.assembly .toolbox button.active {
+  background: var(--soft);
+  color: var(--blue);
+}
+.slice {
+  top: 17px;
+  right: 73px;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 8px 12px;
+  gap: 9px;
+  z-index: 2;
+}
+.slice div,
+.slice label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.slice input {
+  width: 103px;
+}
+.slice small {
+  color: var(--muted);
+}
+.leader {
+  position: absolute;
+  pointer-events: none;
+}
+.leader svg {
+  position: absolute;
+  overflow: visible;
+  stroke: #ed9219;
+  stroke-width: 2;
+  fill: #fff;
+}
+.leader span {
+  position: absolute;
+  color: #382207;
+  background: #fffaf1;
+  border: 1px solid #ef9b27;
+  font-weight: 600;
+  padding: 6px 10px;
+  white-space: nowrap;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #66543929;
+}
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 83px;
+  transform: translateX(-50%);
+  max-width: 78%;
+  width: max-content;
+}
+.hint span {
+  display: block;
+  background: #fffffff0;
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.hint span.failure {
+  color: var(--danger);
+}
+.hint button {
+  border: 0;
+  color: var(--blue);
+  min-height: 24px;
+  padding: 2px 5px;
+}
+.axes {
+  position: absolute;
+  bottom: 12px;
+  left: 15px;
+  width: 78px;
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.explode {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 3px;
+  white-space: nowrap;
+}
+.explode button {
+  padding: 4px 6px;
+}
+.explode input {
+  width: clamp(80px, 20cqw, 255px);
+  accent-color: var(--blue);
+  margin: 0 4px;
+  cursor: pointer;
+}
+.explode output {
+  font-size: 13px;
+  color: var(--blue);
+  min-width: 42px;
+  text-align: center;
+}
+.explode .reset {
+  border-left: 1px solid var(--line);
+  padding: 0 10px;
+  margin-left: 5px;
+  border-radius: 0;
+}
+.assembly-info {
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.assembly-info header,
+.title,
+.assembly-info header strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.assembly-info header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 13px 10px 16px;
+  font-size: 16px;
+}
+.assembly-info header strong svg,
+.assembly-info header button {
+  color: var(--blue);
+}
+.assembly-info header button {
+  font-size: 13px;
+}
+.assembly-info .tree {
+  padding: 6px 10px 10px;
+  flex: 1 0 44%;
+  min-height: 170px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.tree button {
+  color: inherit;
+  text-align: left;
+  padding: 2px 5px;
+  min-height: 30px;
+}
+.tree .group {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  font-weight: 650;
+  gap: 7px;
+  margin: 4px 0;
+  min-height: 33px;
+}
+.tree small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: auto;
+  padding: 0 7px;
+}
+.items {
+  border-left: 1px solid #d7e3f1;
+  margin-left: 13px;
+  padding-left: 9px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-left: 3px;
+  border-radius: 7px;
+}
+.row:hover,
+.tree .group:hover {
+  background: var(--soft);
+}
+.row.current {
+  background: #dceaff;
+  box-shadow: inset 3px 0 var(--blue);
+  color: #124da9;
+  font-weight: 600;
+}
+.row .part {
+  justify-content: flex-start;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+.row .part svg {
+  flex: none;
+  color: #526884;
+}
+.row.current .part svg {
+  color: #ab5500;
+  fill: #ffcc77;
+}
+.row .eye {
+  color: var(--blue);
+}
+.row.muted .part {
+  text-decoration: line-through;
+  color: #677e96;
+}
+.row.muted .eye {
+  color: #677e96;
+}
+.detail {
+  border-top: 1px solid var(--line);
+  padding: 12px 15px 15px;
+}
+.detail strong {
+  font-size: 16px;
+}
+.detail .title strong {
+  border-left: 4px solid #e68d16;
+  padding-left: 8px;
+}
+.title small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.title .icon {
+  margin-left: auto;
+}
+.detail p {
+  line-height: 1.65;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0 10px;
+}
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
+.actions button,
+.jump {
+  min-height: 35px;
+  padding: 5px 6px;
+  white-space: nowrap;
+}
+.actions svg,
+.jump svg {
+  width: 16px;
+  height: 16px;
+}
+.detail .jump {
+  width: 100%;
+  margin-top: 8px;
+}
+.detail details {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.detail summary {
+  color: var(--blue);
+  cursor: pointer;
+  line-height: 2;
+}
+.detail table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+.detail th,
+.detail td {
+  padding: 4px 5px;
+  border: 1px solid var(--line);
+}
+@container (max-width:780px) {
+  .toolbox {
+    top: 11px;
+    right: 11px;
+    padding: 3px;
+    gap: 1px;
+  }
+  .heading {
+    left: 14px;
+    top: 12px;
+  }
+  .explode {
+    bottom: 12px;
+    padding: 3px;
+    gap: 1px;
+  }
+  .axes {
+    width: 60px;
+    left: 7px;
+  }
+  .hint {
+    bottom: 61px;
+  }
+}
+@container (max-width:580px) {
+  .axes {
+    display: none;
+  }
+  .explode output {
+    display: none;
+  }
+  .explode button {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .heading strong {
+    font-size: 14px;
+  }
+}

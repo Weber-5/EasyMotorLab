@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <title>装配交互校验</title>
+    <style>
+      #app {
+        margin: 16px;
+        display: grid;
+        grid-template-areas: 'stage inspector';
+        grid-template-columns: minmax(0, 1fr) 310px;
+        gap: 12px;
+        height: calc(100vh - 160px);
+        width: calc(100vw - 130px);
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <button id="mode">切换图形模式</button>
+    <script type="module" src="./assembly-preview.ts"></script>
+  </body>
+</html>
