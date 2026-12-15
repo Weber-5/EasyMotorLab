@@ -19,7 +19,7 @@ import { scanAngles, withAngle, type FieldSequence, type ScanSpec } from './comp
 import { makeSection, type Section } from './section'
 import { draw, range, scaleColors, screen, type Layers } from './drawing'
 import { locate } from './sampling'
-import { zonesFor } from './selection'
+import { slotKey, zonesFor } from './selection'
 import { fieldRecord } from './record'
 import { defaultScan, matchesFieldPlan } from './history'
 import Readout from './Readout.vue'
@@ -162,6 +162,9 @@ const selected = computed(() => {
   return section.value?.zones[i] && highlight.value.includes(i) ? i : highlight.value[0]
 })
 const zones = computed(() => section.value?.zones ?? [])
+const slotRows = computed(() => slotKey(frameInput.value, zones.value))
+const phaseLabels = computed(() => new Map(slotRows.value.map((s) => [s.slot, s.phase])))
+const slotsOpen = ref(false)
 const zone = computed(() => zones.value[selected.value])
 function pick(tag: number) {
   const z = zones.value[tag]
@@ -204,6 +207,7 @@ watchEffect(
       layers.value,
       highlight.value,
       record.value?.samples ?? [],
+      phaseLabels.value,
     )
   },
   { flush: 'post' },
@@ -589,6 +593,33 @@ const number = (v: number) => Number(v.toFixed(props.digits))
             {{ w.name }} · {{ w.terminals.join(' → ') || '给定的导条空间分布' }}
           </p>
         </details>
+        <details
+          class="phase-key"
+          v-if="slotRows.length"
+          @toggle="slotsOpen = ($event.target as HTMLDetailsElement).open"
+        >
+          <summary>槽号、相别与绕向 · {{ slotRows.length }} 条槽边</summary>
+          <template v-if="slotsOpen">
+            <p>±z 是正向通电时的绕向。实际给定电流用 ⊙ 出纸面、⊗ 入纸面、⊖ 零电流表示。</p>
+            <div class="slot-list">
+              <button
+                v-for="s in slotRows"
+                class="side"
+                :key="s.tag"
+                :aria-pressed="s.tag === selected"
+                :title="s.coil + ' · 槽边积分电流 ' + number(s.amp) + ' A'"
+                @click="pick(s.tag)"
+              >
+                <span>槽 {{ s.slot }} · {{ s.layer }} 层</span>
+                <b>{{ s.phase ? s.phase + ' 相' : s.coil }}</b>
+                <span>{{ s.turns }} 匝</span>
+                <span
+                  >{{ s.direction > 0 ? '+z' : '−z' }} {{ s.amp === 0 ? '⊖' : s.amp > 0 ? '⊙' : '⊗' }}</span
+                >
+              </button>
+            </div>
+          </template>
+        </details>
         <p v-if="scanMode && (kind === 'sm' || kind === 'round') && p.frequency > 0">
           同步运行换算例 · {{ p.frequency }} Hz，电周期 {{ number(1000 / p.frequency) }} ms，机械一周
           {{ number((500 * p.poles) / p.frequency) }} ms。扫描仅改变机械角。
@@ -900,6 +931,38 @@ footer input {
 }
 .probe-info p {
   margin: 3px 0;
+}
+.phase-key {
+  margin-top: 7px;
+  font-size: 12px;
+}
+.phase-key summary {
+  color: var(--blue);
+}
+.slot-list {
+  margin-top: 7px;
+  max-height: min(275px, 36vh);
+  overflow: auto;
+  border-block: 1px solid var(--line);
+}
+.side {
+  display: grid;
+  grid-template-columns: 1.6fr 0.9fr 0.8fr 0.9fr;
+  width: 100%;
+  border: 0;
+  min-height: 30px;
+  font-size: 12px;
+  padding: 4px;
+  gap: 2px;
+  text-align: left;
+}
+.side:focus-visible {
+  outline-offset: -3px;
+}
+.side[aria-pressed='true'] {
+  box-shadow: inset 3px 0 0 var(--blue);
+  background: var(--soft);
+  font-weight: 700;
 }
 .stages {
   margin-top: 8px;

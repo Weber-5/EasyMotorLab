@@ -581,6 +581,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
         @review="recall"
         @export="panel = 'export'"
       >
+        <template #related>
+          <Related
+            v-if="desk.selection?.kind === 'quantity'"
+            :linked="common.linked"
+            :view="desk.view"
+            :machine="device"
+            @navigate="openPage"
+          />
+        </template>
         <template #parameters
           ><Parameters
             :desk="desk"

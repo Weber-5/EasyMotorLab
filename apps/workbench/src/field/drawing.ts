@@ -230,7 +230,15 @@ function arrows(ctx: Ctx, s: Screen, f: FieldResult, dark: boolean) {
   ctx.stroke()
 }
 
-function annotate(ctx: Ctx, s: Screen, section: Section, params: Params, kind: SectionKind, dark: boolean) {
+function annotate(
+  ctx: Ctx,
+  s: Screen,
+  section: Section,
+  params: Params,
+  kind: SectionKind,
+  dark: boolean,
+  phases: ReadonlyMap<number, string | undefined>,
+) {
   const p = params as Record<string, number>
   const label = (text: string, x: number, y: number, accent = false) => {
     const w = ctx.measureText(text).width
@@ -276,13 +284,16 @@ function annotate(ctx: Ctx, s: Screen, section: Section, params: Params, kind: S
         label((j % 2 === 0) === positive ? 'N' : 'S', s.cx + r * Math.cos(a), s.cy - r * Math.sin(a))
       }
     }
-    const stride = Math.max(1, Math.ceil((p.slots * 19) / (2 * Math.PI * s.k * p.outerR)))
+    const stride = Math.max(
+      1,
+      Math.ceil((p.slots * (kind === 'dc' ? 19 : 22)) / (2 * Math.PI * s.k * p.outerR)),
+    )
     ctx.font = '10px "Segoe UI",sans-serif'
     ctx.fillStyle = '#49617b'
     for (let j = 0; j < p.slots; j += stride) {
       const a = ((j * 360) / p.slots + (kind === 'dc' ? p.angleDeg : 0)) * rad
       ctx.fillText(
-        String(j + 1),
+        String(j + 1) + (phases.get(j + 1) ?? ''),
         s.cx + (p.outerR * s.k + 10) * Math.cos(a),
         s.cy - (p.outerR * s.k + 10) * Math.sin(a),
       )
@@ -351,6 +362,7 @@ export function draw(
   layers: Layers,
   selected: number[],
   samples: Sample[],
+  phases: ReadonlyMap<number, string | undefined> = new Map(),
 ) {
   const dpr = Math.min(2, window.devicePixelRatio || 1)
   canvas.width = Math.round(s.width * dpr)
@@ -402,5 +414,5 @@ export function draw(
     ctx.stroke()
     ctx.setLineDash([])
   }
-  if (layers.marks) annotate(ctx, s, section, params, kind, dark)
+  if (layers.marks) annotate(ctx, s, section, params, kind, dark, phases)
 }

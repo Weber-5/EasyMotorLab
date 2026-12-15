@@ -35,7 +35,13 @@ import RecordPlot from './RecordPlot.vue'
 import TransformerCheck from './TransformerCheck.vue'
 
 const props = defineProps<
-  LabContext & { state: Record<string, any>; digits: number; readonly: boolean; issues: Diagnostic[] }
+  LabContext & {
+    state: Record<string, any>
+    digits: number
+    readonly: boolean
+    issues: Diagnostic[]
+    selection?: Selection
+  }
 >()
 const emit = defineEmits<{
   select: [Selection]
@@ -291,6 +297,7 @@ function reset() {
               :key="key"
               :title="summary(key)"
               :aria-label="summary(key)"
+              :aria-pressed="selection?.kind === 'quantity' && selection.id === key"
               :class="{ over: Math.abs(values[key]) > ranges[key] }"
               @click="emit('select', { kind: 'quantity', id: key })"
             >
@@ -500,8 +507,8 @@ function reset() {
           <p>{{ task.explanation }}</p>
         </details>
       </div>
-      <slot name="parameters" />
       <slot name="related" />
+      <slot name="parameters" />
     </aside>
   </div>
 </template>
@@ -595,6 +602,10 @@ header strong {
 }
 .readings button:hover {
   background: var(--soft);
+}
+.readings button[aria-pressed='true'] {
+  background: var(--soft);
+  box-shadow: inset 0 -3px 0 var(--blue);
 }
 .readings .over strong,
 .bad {

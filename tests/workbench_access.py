@@ -193,9 +193,53 @@ def keys(page, out, folder, owner=None):
     )
 
 
+def contrast(page, out, folder):
+    """Winding direction and measurement quality must remain explicit without color."""
+    choose(page, "im")
+    tab(page, "field")
+    page.locator(".phase-key summary").press("Enter", timeout=1800)
+    rows = page.locator(".phase-key .side")
+    expect(rows).to_have_count(36)
+    for phase in ("A", "B", "C"):
+        names = rows.filter(has_text=phase + " 相").all_inner_texts()
+        assert len(names) == 12 and all("层" in s and "匝" in s for s in names)
+        assert any("+z" in s for s in names) and any("−z" in s for s in names)
+    rows.filter(has_text="C 相").first.press("Enter")
+    expect(page.locator(".probe select option:checked")).to_contain_text("C · 槽")
+    screen(page, "access-gray-phases")
+    tab(page, "lab")
+    button(page, "仪表与任务").click()
+    page.get_by_label("定子线电流量程", exact=True).fill("0.001")
+    button(page, "检查实验").click()
+    button(page, "启动实验").click()
+    button(page, "保存异常尝试").click()
+    button(page, "重置").click()
+    button(page, "保留记录并重置").click()
+    button(page, "仪表与任务").click()
+    button(page, "采用本侧建议量程").click()
+    button(page, "检查实验").click()
+    button(page, "启动实验").click()
+    button(page, "记录数据").click()
+    expect(button(page, "回看测点 1")).to_contain_text("◇")
+    expect(button(page, "回看测点 2")).to_contain_text("●")
+    expect(page.locator(".plot .point").first).to_have_attribute(
+        "aria-label", re.compile("超量程")
+    )
+    expect(page.locator(".plot .point").first.locator("path")).to_have_count(1)
+    expect(page.locator(".plot .point").last.locator("circle")).to_have_count(2)
+    page.locator(".readings button").first.press("Enter")
+    expect(page.locator(".related")).to_contain_text("轴端转矩")
+    screen(page, "access-gray-quality")
+    button(page, "定位部件").click()
+    expect(page.locator(".current .part")).to_have_attribute("data-part", "rotor.shaft")
+    out.append(
+        {"phases": 3, "sides": 36, "invalid": 1, "valid": 1, "quantityToShaft": True}
+    )
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--only", choices=["sizes", "keys"])
+    parser.add_argument("--only", choices=["sizes", "keys", "contrast"])
     parser.add_argument(
         "--exe", type=Path, help="Exercise the keyboard flow in the release window"
     )
@@ -244,7 +288,7 @@ def main():
         return
     with served() as url, sync_playwright() as p:
         browser = launch(p, True)
-        for case in [sizes, keys]:
+        for case in [sizes, keys, contrast]:
             if args.only and case.__name__ != args.only:
                 continue
             out, errors = [], []
@@ -256,7 +300,7 @@ def main():
             page.set_default_timeout(5000)
             try:
                 page.goto(url, wait_until="networkidle")
-                if case == keys:
+                if case in (keys, contrast):
                     page.add_style_tag(content="html { filter: grayscale(100%) }")
                 case(page, out, folder)
             except Exception as e:  # noqa: BLE001 - preserve the independent layout and keyboard diagnostics
