@@ -59,8 +59,6 @@ const selected = computed(() => {
   const ids = props.selection.kind === 'part' ? [props.selection.id] : props.linked.parts
   return ids.filter((id) => parts.value.has(id))
 })
-const chosen = computed(() => parts.value.get(selected.value[0]))
-const winding = computed(() => props.input.windings.find((w) => w.partId === chosen.value?.id))
 const {
   view,
   mode,
@@ -74,6 +72,7 @@ const {
   label,
   axes,
   traces,
+  manifest,
   reset,
   fit,
   zoom,
@@ -85,6 +84,8 @@ const {
   up,
   fallback,
 } = useViewport(props, selected, choose, (mode) => emit('graphics', mode))
+const chosen = computed(() => manifest.value.find((p) => p.id === selected.value[0]))
+const winding = computed(() => props.input.windings.find((w) => w.partId === chosen.value?.id))
 const invisible = computed(() => selected.value.filter((id) => !visiblePart(view.value, id)))
 const trace = computed(() => traces.value.get(chosen.value?.id ?? ''))
 const restoring = computed(() => invisible.value.length > 0 && view.value.reveal)
@@ -205,9 +206,7 @@ watch(
         <strong>{{ machine.name }}</strong>
         <span
           ><Box :size="14" />{{ mode === 'ortho' ? '软件正投影' : '三维装配' }} ·
-          {{
-            view.trace ? '线圈 ' + view.trace : viewCount + ' / ' + machine.parts.length + ' 件可见'
-          }}</span
+          {{ view.trace ? '线圈 ' + view.trace : viewCount + ' / ' + machine.parts.length + ' 件可见' }}</span
         >
       </div>
       <div class="toolbox" aria-label="相机与剖切">
@@ -297,12 +296,7 @@ watch(
         </g>
       </svg>
       <div class="explode">
-        <button
-          class="quiet icon"
-          aria-label="上一步复原"
-          :disabled="view.explode <= 0"
-          @click="step(-1)"
-        >
+        <button class="quiet icon" aria-label="上一步复原" :disabled="view.explode <= 0" @click="step(-1)">
           <ChevronLeft />
         </button>
         <button class="quiet" @click="view.explode = 0">装配</button>
@@ -315,12 +309,7 @@ watch(
           v-model.number="view.explode"
         />
         <button class="quiet" @click="view.explode = 1">展开</button>
-        <button
-          class="quiet icon"
-          aria-label="下一步拆装"
-          :disabled="view.explode >= 1"
-          @click="step(1)"
-        >
+        <button class="quiet icon" aria-label="下一步拆装" :disabled="view.explode >= 1" @click="step(1)">
           <ChevronRight />
         </button>
         <output>{{ Math.round(view.explode * 100) }}%</output>
@@ -330,9 +319,7 @@ watch(
     <aside class="inspector assembly-info" aria-label="装配检查">
       <header>
         <strong><Boxes :size="18" />部件树</strong>
-        <button class="quiet" @click="restoreAll" :disabled="!hasHidden && !view.reveal">
-          全部显示
-        </button>
+        <button class="quiet" @click="restoreAll" :disabled="!hasHidden && !view.reveal">全部显示</button>
       </header>
       <div ref="tree" class="tree">
         <div v-for="{ name, items } in groups" :key="name">
@@ -403,7 +390,7 @@ watch(
               {{ chosen.order ? '拆装顺序 ' + chosen.order + ' / ' + steps : '未声明独立拆装轨迹' }}
             </p>
             <p v-if="chosen.parentId">上级 {{ parts.get(chosen.parentId)?.name }}</p>
-            <p v-if="machine.dimensional">
+            <p v-if="machine.dimensional && !error">
               锚点 ({{ chosen.anchor.map((v) => Number(v.toFixed(digits))).join('，') }})
               {{ machine.frame === 'Z_UP_MM' ? 'mm' : 'm' }}
             </p>
@@ -440,9 +427,7 @@ watch(
         </template>
         <template v-else>
           <strong>观察装配</strong>
-          <p>
-            点选零件或部件树条目，查看结构作用和电气关联。拖动旋转，滚轮缩放，按住 Shift 拖动可平移。
-          </p>
+          <p>点选零件或部件树条目，查看结构作用和电气关联。拖动旋转，滚轮缩放，按住 Shift 拖动可平移。</p>
           <p>方向键旋转，Shift 加方向键平移，+ / − 缩放，Home 复位。拆装轨迹仅用于空间辨识。</p>
         </template>
       </section>

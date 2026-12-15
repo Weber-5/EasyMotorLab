@@ -34,7 +34,7 @@ export function projection(model: Assembly, machine: Pick<Machine, 'parts' | 'fr
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 1e6)
   const ray = new Raycaster()
   const cut = new Plane()
-  const labels = new Map(machine.parts.map((p) => [p.id, p]))
+  const labels = new Map(model.parts.map((p) => [p.id, p]))
   const sizes = new Box3(),
     box = new Box3()
   const center = new Vector3(),

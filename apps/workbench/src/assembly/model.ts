@@ -1,13 +1,14 @@
 import { Group } from 'three'
 import type { Machine, Params, Vec3 } from '../domain/types'
 import { assemblyParts, geometryOf } from './index'
+import { partsForGeometry } from './configuration'
 import { Fabricator, type Solid } from './fabricator'
 import { hardware } from './hardware'
 import { magnetic } from './magnetic'
 import { transformer } from './transformer'
 
 type Definition = Pick<Machine, 'id' | 'kind' | 'revision' | 'frame' | 'parts'> &
-  Partial<Pick<Machine, 'windings'>>
+  Partial<Pick<Machine, 'windings' | 'defaults'>>
 
 export function drawingVector([x, y, z]: Vec3, frame: Machine['frame']): Vec3 {
   return frame === 'Y_UP_M' ? [1000 * x, -1000 * z, 1000 * y] : [x, y, z]
@@ -15,9 +16,10 @@ export function drawingVector([x, y, z]: Vec3, frame: Machine['frame']): Vec3 {
 
 /** Rendering and export share one identity graph. Visibility only applies to a part's own meshes. */
 export function buildAssembly(machine: Definition, params: Params) {
-  const { id: machineId, revision, kind, parts, frame } = machine
+  const { id: machineId, revision, kind, frame } = machine
   const g = geometryOf(kind, params)
   const expected = assemblyParts(kind, g)
+  const parts = partsForGeometry(machine, g, expected)
   const ids = new Map(parts.map((p) => [p.id, p]))
   const groups = new Map<string, Group>()
   const meshes: Solid[] = []
@@ -112,6 +114,6 @@ export function buildAssembly(machine: Definition, params: Params) {
     scene.removeFromParent()
   }
   pose(0)
-  return { scene, meshes, node, steps, pose, orient, traces, dispose }
+  return { scene, meshes, node, steps, pose, orient, traces, parts, dispose }
 }
 export type Assembly = ReturnType<typeof buildAssembly>

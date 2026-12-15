@@ -102,3 +102,53 @@ test('an omitted winding manifest cannot authorize a commutator trace', () => {
     m.dispose()
   }
 })
+
+test('editing a live machine recomputes its generated anchors and movement without changing the package', () => {
+  for (const kind of ['im', 'transformer'] as const) {
+    const defaults = defaultGeometry(kind)
+    const original = { ...definition(kind, defaults), defaults }
+    original.parts.reverse()
+    original.parts[0].name = '教师另取的名称'
+    const digestBefore = JSON.stringify(original)
+    const change = scaled(kind, 1.5)
+    const altered = buildAssembly(original, change)
+    const reference = model(kind, change)
+    try {
+      altered.pose(1)
+      reference.pose(1)
+      for (const part of assemblyParts(kind, change)) {
+        assert.ok(
+          altered.node(part.id).position.distanceTo(reference.node(part.id).position) < 1e-9,
+          part.id + ' displacement',
+        )
+        assert.deepEqual(altered.parts.find((q) => q.id === part.id)?.anchor, part.anchor)
+      }
+      assert.equal(altered.parts[0].name, '教师另取的名称')
+      assert.equal(JSON.stringify(original), digestBefore)
+    } finally {
+      altered.dispose()
+      reference.dispose()
+    }
+  }
+})
+
+test('custom coordinate overrides survive a geometry change in a metre-based package', () => {
+  const defaults = defaultGeometry('sm')
+  const original = { ...definition('sm', defaults), defaults, frame: 'Y_UP_M' as const }
+  for (const p of original.parts) {
+    for (const k of ['anchor', 'explode'] as const) {
+      const [x, y, z] = p[k]
+      p[k] = [x / 1000, z / 1000, -y / 1000]
+    }
+  }
+  const target = original.parts.find((p) => p.id === 'rotor.shaft')!
+  target.explode = [0.01, 0.02, 0.03]
+  const altered = buildAssembly(original, { ...defaults, stack: 140 })
+  try {
+    altered.pose(1)
+    assert.deepEqual(altered.node(target.id).position.toArray(), [10, -30, 20])
+    assert.equal(altered.parts.find((p) => p.id === target.id)?.anchor[1], 0.173)
+  } finally {
+    altered.dispose()
+  }
+})

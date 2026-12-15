@@ -60,7 +60,7 @@ export interface Part {
   group: string
   role: string
   rotating: boolean
-  /** All positions in mm, in the declared modelling frame. */
+  /** Coordinates use the declared frame: millimetres in Z_UP_MM or metres in Y_UP_M. */
   anchor: Vec3
   explode: Vec3
   order: number

@@ -1,4 +1,14 @@
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect, type Ref } from 'vue'
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  shallowRef,
+  watch,
+  watchEffect,
+  type Ref,
+} from 'vue'
 import { Vector2, Vector3 } from 'three'
 import type { Input, Machine } from '../domain/types'
 import { defaultGeometry } from '../field/geometry'
@@ -30,6 +40,7 @@ export function useViewport(
   const axes = ref<{ x: number; y: number; name: string; color: string }[]>([])
   const ready = ref(false)
   const traces = ref(new Map<string, string>())
+  const manifest = shallowRef(props.machine.parts)
   const key = computed(() => props.machine.id + '@' + props.machine.revision)
   let model: Assembly | undefined, scene: ReturnType<typeof projection> | undefined
   let renderer: ReturnType<typeof createRenderer> | undefined
@@ -173,6 +184,7 @@ export function useViewport(
     try {
       const fresh = buildAssembly({ ...props.machine, windings: props.input.windings }, props.input.params)
       model = fresh
+      manifest.value = fresh.parts
       traces.value = fresh.traces
       scene = projection(fresh, props.machine)
       steps.value = fresh.steps
@@ -180,6 +192,7 @@ export function useViewport(
       invalidate()
     } catch (err) {
       model = undefined
+      manifest.value = props.machine.parts
       scene = undefined
       traces.value = new Map()
       label.value = undefined
@@ -265,6 +278,7 @@ export function useViewport(
     label,
     axes,
     traces,
+    manifest,
     reset,
     fit,
     zoom,
