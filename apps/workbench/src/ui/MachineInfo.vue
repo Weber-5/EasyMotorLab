@@ -3,11 +3,11 @@ import { computed } from 'vue'
 import { BadgeCheck, CircleAlert, ClipboardList } from '@lucide/vue'
 import { familyNames, evidenceNames, type Inspection } from '../domain/catalog'
 import { labTask } from '../lab'
-import { quantities } from '../electrical'
+import { ratingDefinitions } from '../domain/ratings'
 import { thumbnail } from './library'
 const props = defineProps<{ check: Inspection }>()
 const m = computed(() => props.check.machine)
-const meta = computed(() => (m.value ? quantities(m.value.kind) : {}))
+const meta = computed(() => (m.value ? ratingDefinitions(m.value.family) : {}))
 const groups = {
   operation: '运行条件',
   model: '等效参数',
@@ -16,7 +16,6 @@ const groups = {
   source: '独立场源',
   mesh: '网格',
 }
-const ratingLabels: Record<string, string> = { lvVoltage: '低压额定电压', lvCurrent: '低压额定电流' }
 </script>
 <template>
   <section class="info">
@@ -50,8 +49,8 @@ const ratingLabels: Record<string, string> = { lvVoltage: '低压额定电压', 
       <h3><ClipboardList :size="17" /> {{ check.restricted.lab ? '实验受限' : labTask(m).name }}</h3>
       <div class="ratings">
         <span v-for="(v, key) in m.ratings" :key="key"
-          >{{ meta[key]?.label ?? ratingLabels[key] ?? key }}
-          <b>{{ Number(v.toFixed(3)) }} {{ meta[key]?.unit ?? (key === 'lvVoltage' ? 'V' : 'A') }}</b></span
+          >{{ meta[key]?.label ?? key }}
+          <b>{{ Number(v.toFixed(3)) }} {{ meta[key]?.unit ?? '单位未声明' }}</b></span
         >
       </div>
       <ul>

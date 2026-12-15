@@ -14,6 +14,7 @@ import {
   X,
 } from '@lucide/vue'
 import type { Diagnostic, Selection, ViewId, Wire } from '../domain/types'
+import { ratingDefinitions } from '../domain/ratings'
 import { quantities } from '../electrical/quantities'
 import { benchNetwork, validateWires } from './wiring'
 import { labTask, suggestedRanges, ratingsFor } from './tasks'
@@ -62,6 +63,7 @@ const values = computed(() => {
   return r.result.values
 })
 const ratings = computed<Record<string, number>>(() => ratingsFor(props.machine, props.input.params))
+const ratingMeta = computed(() => ratingDefinitions(props.machine.family, props.input.params.supply))
 const adjustment = computed(() => {
   const key = task.value.variable
   const spec = props.machine.fields.find((s) => s.key === key)
@@ -235,7 +237,7 @@ function reset() {
             <tr>
               <th>仪表</th>
               <th>正方向</th>
-              <th>合成额定基准</th>
+              <th>量程参考 · 合成铭牌</th>
               <th>满量程</th>
             </tr>
           </thead>
@@ -243,7 +245,7 @@ function reset() {
             <tr v-for="key of task.instruments" :key="key">
               <td>{{ meta[key].label }}</td>
               <td>{{ meta[key].direction }}</td>
-              <td>{{ fmt(ratings[key]) }} {{ unit(key) }}</td>
+              <td>{{ ratingMeta[key].label }} {{ fmt(ratings[key]) }} {{ ratingMeta[key].unit }}</td>
               <td>
                 <input
                   type="number"
@@ -260,6 +262,11 @@ function reset() {
           </tbody>
         </table>
         <p>课程建议量程按额定电压、转速的 1.5 倍，其余量按 2 倍选取，向上取到一位小数。可调整为其他正值。</p>
+        <p v-if="machine.family === 'tx'">
+          变压器容量以 VA
+          表示。瓦特表按容量数值选择量程，读数为一次侧有功功率（W）。切换供电侧并提交后，建议量程随试验侧更新。
+        </p>
+        <p v-else>功率表以额定轴功率为量程参考，读数为{{ meta.power.label }}（W）。</p>
         <button @click="pane('wiring')">查看端子、极性与仪表位置</button>
         <TransformerCheck v-if="machine.family === 'tx' && !readonly" :digits="digits" />
       </section>
@@ -480,7 +487,10 @@ function reset() {
           试验侧 · {{ input.params.supply === 'hv' ? '高压 H1/H2' : '低压 X1/X2' }}，{{ ratings.voltage }} V /
           {{ ratings.frequency }} Hz
         </p>
-        <p v-else>额定 {{ ratings.voltage }} V · {{ ratings.current }} A · {{ ratings.speed }} r/min</p>
+        <p v-else>
+          {{ ratingMeta.voltage.label }} {{ ratings.voltage }} V · {{ ratingMeta.current.label }}
+          {{ ratings.current }} A · {{ ratings.speed }} r/min
+        </p>
         <details
           :open="lab.revealed"
           @toggle="!readonly && (lab.revealed = ($event.target as HTMLDetailsElement).open)"
