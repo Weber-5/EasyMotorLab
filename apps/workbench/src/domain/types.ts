@@ -139,6 +139,9 @@ export interface Snapshot {
   model: string
   analysis: Analysis
   input: Input
+  definitionHash?: string
+  boundary?: string
+  scan?: { startDeg: number; endDeg: number; stepDeg: number; includeEnd: boolean }
 }
 export interface SteadyResult {
   values: Record<string, number>
