@@ -5,6 +5,7 @@ from pathlib import Path
 from uuid import uuid4
 import json
 import re
+from zipfile import ZipFile
 from playwright.sync_api import sync_playwright,expect
 from workbench_support import launch,served,OUT,ROOT,observe,button,tab,screen,painted
 from workbench_ui import choose,commit,param,key,download
@@ -31,6 +32,24 @@ def grab(page,kind,folder):
     path=download(page,folder,button(page,'导出设备包'),kind+'-sample.json')
     button(page,'关闭').click()
     return json.loads(path.read_text(encoding='utf-8-sig'))['machine']
+
+def empty_library(page,folder):
+    """An empty project with an obsolete active reference must not silently select a different machine."""
+    data={'library':[],'sessions':{},'digits':3,'fallback':False,'active':'absent@1.0'}
+    body=json.dumps(data,sort_keys=True,separators=(',',':')).encode()
+    envelope={'format':'EasyMotorLab.project','version':1,'data':data,'sha256':sha256(body).hexdigest()}
+    file=folder/'empty.emlab'
+    with ZipFile(file,'w') as z:
+        z.writestr('project.json',json.dumps(envelope))
+    page.locator('input[accept=".emlab"]').set_input_files(file)
+    expect(page.locator('dialog[open]')).to_contain_text('上次设备引用失效')
+    button(page,'确认打开').click()
+    expect(page.locator('.nothing')).to_contain_text('设备库为空')
+    expect(page.locator('.entry,.workbench,canvas')).to_have_count(0)
+    button(page,'导入教学设备包').press('Enter')
+    expect(button(page,'选择设备包 JSON')).to_be_visible()
+    button(page,'取消').press('Enter')
+    expect(button(page,'打开项目')).to_be_enabled()
 
 def library(page,folder):
     for kind in ('im','transformer'):
@@ -261,7 +280,7 @@ def recovery(page,folder):
 
 def main():
     parser=ArgumentParser(description=__doc__)
-    checks=[library,migration,editing,dependencies,storage,simultaneous,recovery]
+    checks=[empty_library,library,migration,editing,dependencies,storage,simultaneous,recovery]
     parser.add_argument('--only',choices=[f.__name__ for f in checks])
     args=parser.parse_args()
     folder=OUT/('edge-'+uuid4().hex[:10])
