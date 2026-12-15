@@ -1,0 +1,42 @@
+{
+  "format": "EasyMotorLab.legacy",
+  "version": 1,
+  "family": "tx",
+  "topology": "transformer",
+  "phases": 1,
+  "core": "shell",
+  "arrangement": "concentric",
+  "cooling": "dry",
+  "parameters": {
+    "voltage": {
+      "value": 100,
+      "unit": "V"
+    },
+    "supply": "lv",
+    "secondary": "open"
+  },
+  "windings": [
+    {
+      "id": "winding.hv",
+      "side": "hv",
+      "turns": 440,
+      "direction": 1,
+      "terminals": ["H1", "H2"],
+      "current": {
+        "value": 300,
+        "unit": "mA"
+      }
+    },
+    {
+      "id": "winding.lv",
+      "side": "lv",
+      "turns": 220,
+      "direction": 1,
+      "terminals": ["X1", "X2"],
+      "current": {
+        "value": 0,
+        "unit": "A"
+      }
+    }
+  ]
+}

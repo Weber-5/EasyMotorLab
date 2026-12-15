@@ -1,0 +1,14 @@
+{
+  "format": "EasyMotorLab.legacy",
+  "version": 1,
+  "family": "sm",
+  "topology": "SPM",
+  "phases": 3,
+  "parameters": {
+    "field": {
+      "value": 0,
+      "unit": "A"
+    }
+  },
+  "windings": []
+}

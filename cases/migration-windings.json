@@ -1,0 +1,79 @@
+{
+  "format": "EasyMotorLab.legacy",
+  "version": 1,
+  "family": "sm",
+  "topology": "wound-salient",
+  "phases": 3,
+  "parameters": {
+    "voltage": {
+      "value": 0.38,
+      "unit": "kV"
+    },
+    "sequence": "ABC",
+    "frequency": {
+      "value": 50,
+      "unit": "Hz"
+    },
+    "shaftR": {
+      "value": 0.012,
+      "unit": "m"
+    },
+    "ambient": {
+      "value": 293.15,
+      "unit": "K"
+    },
+    "field": {
+      "value": 1350,
+      "unit": "mA"
+    }
+  },
+  "windings": [
+    {
+      "id": "stator.armature.B",
+      "phase": "B",
+      "turns": 18,
+      "direction": -1,
+      "terminals": ["V2", "V1"],
+      "current": {
+        "value": -0.5,
+        "unit": "A"
+      }
+    },
+    {
+      "id": "stator.armature.A",
+      "phase": "A",
+      "turns": 18,
+      "direction": 1,
+      "terminals": ["U1", "U2"],
+      "current": {
+        "value": 1,
+        "unit": "A"
+      }
+    },
+    {
+      "id": "rotor.field",
+      "turns": 580,
+      "direction": 1,
+      "terminals": ["F1", "F2"],
+      "current": {
+        "value": 0,
+        "unit": "A"
+      }
+    },
+    {
+      "id": "stator.armature.C",
+      "phase": "C",
+      "turns": 18,
+      "direction": 1,
+      "terminals": ["W1", "W2"],
+      "current": {
+        "value": -500,
+        "unit": "mA"
+      }
+    }
+  ],
+  "legacyColor": 7,
+  "results": {
+    "current": 123
+  }
+}
