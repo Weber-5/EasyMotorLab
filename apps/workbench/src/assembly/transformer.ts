@@ -1,7 +1,9 @@
-import { Fabricator } from './fabricator'
+import { layout, type Shop } from './index'
 import type { Geometry } from '../field/geometry'
 
-export function transformer(shop: Fabricator, g: Geometry) {
+export function transformer(target: Shop, physical: Geometry) {
+  const { g, drawing } = layout('transformer', physical)
+  const shop = drawing(target)
   const L = g.stack / 2,
     c = g.centerWidth / 2,
     h = g.windowHeight / 2,
@@ -17,17 +19,14 @@ export function transformer(shop: Fabricator, g: Geometry) {
     const metal = i % 2 ? 'steel' : 'iron'
     shop.block('core.center', metal, [0, 0, z], [2 * c, 2 * h, L / 7])
     for (const side of [-1, 1]) {
-      shop.block(
-        'core.return',
-        metal,
-        [side * (w + g.returnWidth / 2), 0, z],
-        [g.returnWidth, 2 * h, L / 7],
-      )
+      shop.block('core.return', metal, [side * (w + g.returnWidth / 2), 0, z], [g.returnWidth, 2 * h, L / 7])
       shop.block('core.yoke', metal, [0, side * (h + g.yokeHeight / 2), z], [2 * W, g.yokeHeight, L / 7])
     }
   }
   const y = -g.coilHeight / 2
-  shop.turn('insulation.main', 'ivory', c + ins, L + ins, g.insulation, y - 2, g.coilHeight + 4)
+  // Keep the insulating lip within the free clearance at both ends.
+  const lip = Math.min(2, (g.windowHeight - g.coilHeight) / 4)
+  shop.turn('insulation.main', 'ivory', c + ins, L + ins, g.insulation, y - lip, g.coilHeight + 2 * lip)
   for (const side of [-1, 1]) {
     const low = side < 0,
       suffix = low ? 'lv' : 'hv',
@@ -71,14 +70,7 @@ export function transformer(shop: Fabricator, g: Geometry) {
     for (const end of [-1, 1]) {
       const cy = end * (h + g.yokeHeight * 0.57)
       shop.block('clamp', 'blue', [0, cy, z], [2 * W + 8, g.yokeHeight * 0.56, 8], 0, 1)
-      shop.block(
-        'clamp',
-        'rib',
-        [0, cy + end * g.yokeHeight * 0.22, z + side * 3],
-        [2 * W + 8, 3, 6],
-        0,
-        0.7,
-      )
+      shop.block('clamp', 'rib', [0, cy + end * g.yokeHeight * 0.22, z + side * 3], [2 * W + 8, 3, 6], 0, 0.7)
       for (const x of [-W + 7, W - 7]) shop.disc('clamp', 'chrome', 3.7, z - 6, z + 6, x, cy, 6)
     }
     shop.block('base', 'navy', [side * (W - 14), -H - 7, 0], [23, 14, g.stack + 35], 0, 1.7)

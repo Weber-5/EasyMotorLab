@@ -1,5 +1,49 @@
 import type { Params, Part, SectionKind, Vec3, Winding } from '../domain/types'
-import { defaultGeometry, phaseBelt } from '../field/geometry'
+import { defaultGeometry, phaseBelt, type Geometry } from '../field/geometry'
+import type { Fabricator, XYZ } from './fabricator'
+
+export type Shop = Pick<Fabricator, 'band' | 'disc' | 'block' | 'turn' | 'pipe'>
+
+/** Auxiliary parts use drawing proportions. Keep all declared radii, window
+ * dimensions and stack lengths exact by normalizing before construction and
+ * returning to mm at the primitive interface. Angles and counts never scale. */
+export function layout(kind: SectionKind, physical: Geometry) {
+  const base = defaultGeometry(kind)
+  function envelope(g: Geometry) {
+    if (kind === 'transformer')
+      return [g.centerWidth / 2 + g.windowWidth + g.returnWidth, g.windowHeight / 2 + g.yokeHeight]
+    return [g.outerR, g.outerR - g.shaftR]
+  }
+  const nominal = envelope(base)
+  const scale = Math.min(...envelope(physical).map((v, i) => v / nominal[i]))
+  if (!(scale > 0 && Number.isFinite(scale))) throw new Error('结构需有正的装配空间。')
+  const point = ([x, y, z]: XYZ): XYZ => [x * scale, y * scale, z * scale]
+  const g = { ...physical }
+  for (const key of Object.keys(base)) {
+    if (!key.endsWith('Half') && !['slots', 'poles', 'rotorSlots'].includes(key)) g[key] /= scale
+  }
+  function drawing(shop: Shop): Shop {
+    if (scale === 1) return shop
+    return {
+      band(id, f, ri, ro, a, b, lo, hi, x = 0, y = 0) {
+        shop.band(id, f, ri * scale, ro * scale, a * scale, b * scale, lo, hi, x * scale, y * scale)
+      },
+      disc(id, f, r, a, b, x = 0, y = 0, sides) {
+        shop.disc(id, f, r * scale, a * scale, b * scale, x * scale, y * scale, sides)
+      },
+      block(id, f, center, size, angle, bevel = 0, tilt) {
+        shop.block(id, f, point(center), point(size), angle, bevel * scale, tilt)
+      },
+      turn(id, f, x, z, width, y, height) {
+        shop.turn(id, f, x * scale, z * scale, width * scale, y * scale, height * scale)
+      },
+      pipe(id, f, r, path, closed) {
+        shop.pipe(id, f, r * scale, path.map(point), closed)
+      },
+    }
+  }
+  return { g, point, drawing }
+}
 
 export function geometryOf(kind: SectionKind, params: Params) {
   const g = defaultGeometry(kind)
@@ -91,10 +135,7 @@ export function defaultWindings(kind: SectionKind, params: Params): Winding[] {
       const other = phaseBelt(end, slots, poles)
       if (other.phase !== phase || other.sign !== -1) throw new Error('槽 ' + slot + ' 的回边相带冲突')
       const coil = phase + '-' + slot
-      sides.push(
-        { slot, layer: 1, sign: 1 as const, coil },
-        { slot: end, layer: 1, sign: -1 as const, coil },
-      )
+      sides.push({ slot, layer: 1, sign: 1 as const, coil }, { slot: end, layer: 1, sign: -1 as const, coil })
     }
     return winding(
       'stator.armature.' + phase,
@@ -107,13 +148,7 @@ export function defaultWindings(kind: SectionKind, params: Params): Winding[] {
   })
   if (kind === 'im')
     phases.push(
-      winding(
-        'rotor.cage',
-        '闭合导电笼',
-        1,
-        [],
-        '导条由两端环短接，1 表示单根导条电流的倍数。无外部端子。',
-      ),
+      winding('rotor.cage', '闭合导电笼', 1, [], '导条由两端环短接，1 表示单根导条电流的倍数。无外部端子。'),
     )
   else
     phases.push(
@@ -137,7 +172,7 @@ const arc = (r: number, deg: number, z: number): Vec3 => [
 /** Anchor and explode coordinates are relative to the stationary assembled datum.
  * Explode vectors add along the path from the root. Order is the release step. */
 export function assemblyParts(kind: SectionKind, params: Params): Part[] {
-  const g = geometryOf(kind, params)
+  const { g, point } = layout(kind, geometryOf(kind, params))
   const parts: Part[] = []
   function add(
     group: string,
@@ -152,7 +187,19 @@ export function assemblyParts(kind: SectionKind, params: Params): Part[] {
     rotating = false,
     nodes = [id + '.body'],
   ) {
-    parts.push({ group, id, name, role, rotating, anchor, explode, order, parentId, regions, nodes })
+    parts.push({
+      group,
+      id,
+      name,
+      role,
+      rotating,
+      anchor: point(anchor),
+      explode: point(explode),
+      order,
+      parentId,
+      regions,
+      nodes,
+    })
   }
   const L = g.stack / 2
   if (kind === 'transformer') {
@@ -163,17 +210,9 @@ export function assemblyParts(kind: SectionKind, params: Params): Part[] {
       ins = lv + g.lvWidth,
       hv = ins + g.insulation
     const y = h + g.yokeHeight
-    add(
-      '磁路',
+    add('磁路', 'core.center', '中柱', '交链两个绕组，承载总主磁通。', [0, 0, L], [0, 0, -30], 4, undefined, [
       'core.center',
-      '中柱',
-      '交链两个绕组，承载总主磁通。',
-      [0, 0, L],
-      [0, 0, -30],
-      4,
-      undefined,
-      ['core.center'],
-    )
+    ])
     add(
       '磁路',
       'core.return',
@@ -270,15 +309,7 @@ export function assemblyParts(kind: SectionKind, params: Params): Part[] {
     rotor = '转子总成',
     stator = '定子总成',
     support = '支承与冷却'
-  add(
-    frame,
-    'frame.housing',
-    '散热机座',
-    '固定定子并通过外侧筋片散热。',
-    [-R - 8, 0, 0],
-    [0, 0, -147],
-    2,
-  )
+  add(frame, 'frame.housing', '散热机座', '固定定子并通过外侧筋片散热。', [-R - 8, 0, 0], [0, 0, -147], 2)
   add(
     frame,
     'frame.feet',
@@ -407,12 +438,13 @@ export function assemblyParts(kind: SectionKind, params: Params): Part[] {
       ['rotor.cage.bars', 'rotor.cage.front', 'rotor.cage.rear'],
     )
   if (round) {
+    const firstSlot = 90 / g.poles + 90 / g.rotorSlots
     add(
       rotor,
       'rotor.field',
       '分布励磁绕组',
       '导体分布在圆柱转子的槽内，直轴穿过未开槽的大齿。',
-      arc(g.rotorSlotR + 4, 52.5, L),
+      arc(g.rotorSlotR + Math.min(4, (g.rotorR - g.rotorSlotR) / 2), firstSlot, L),
       [0, 0, 0],
       3,
       'rotor.core',
@@ -424,7 +456,7 @@ export function assemblyParts(kind: SectionKind, params: Params): Part[] {
       'rotor.wedges',
       '槽楔',
       '固定槽内绕组。',
-      arc(g.rotorR - 1, 52.5, L),
+      arc(g.rotorR - Math.min(1, (g.rotorR - g.rotorSlotR) * 0.05), firstSlot, L),
       [0, 0, 8],
       4,
       'rotor.core',

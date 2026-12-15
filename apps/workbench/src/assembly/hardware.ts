@@ -1,8 +1,9 @@
-import { Fabricator, polar } from './fabricator'
+import { polar } from './fabricator'
+import { layout, type Shop } from './index'
 import type { SectionKind } from '../domain/types'
 import type { Geometry } from '../field/geometry'
 
-function brushGear(shop: Fabricator, g: Geometry, dc: boolean) {
+function brushGear(shop: Shop, g: Geometry, dc: boolean) {
   const L = g.stack / 2,
     s = g.shaftR
   if (!dc) {
@@ -16,14 +17,7 @@ function brushGear(shop: Fabricator, g: Geometry, dc: boolean) {
     const id = 'supply.holder'
     shop.block('supply.brushes', 'carbon', polar(s + 18, a, z), [12, dc ? 6 : 8, dc ? 16 : 9], a, 0.45)
     shop.block(id, 'brass', polar(s + 29, a, z), [10, 12, dc ? 22 : 12], a, 0.6)
-    shop.block(
-      id,
-      'navy',
-      polar((s + 40 + g.outerR) / 2, a, z),
-      [g.outerR - s - 40, 8, dc ? 23 : 12],
-      a,
-      1,
-    )
+    shop.block(id, 'navy', polar((s + 40 + g.outerR) / 2, a, z), [g.outerR - s - 40, 8, dc ? 23 : 12], a, 1)
     for (let j = 0; j < 4; j++) shop.block(id, 'alloy', polar(s + 34.8 + j * 1.4, a, z), [0.8, 7, 8], a)
     shop.pipe(id, 'bronze', 1.5, [
       polar(s + 25, a, z + 5),
@@ -34,7 +28,7 @@ function brushGear(shop: Fabricator, g: Geometry, dc: boolean) {
   }
 }
 
-function terminalBox(shop: Fabricator, kind: SectionKind, R: number) {
+function terminalBox(shop: Shop, kind: SectionKind, R: number) {
   const id = 'frame.terminal'
   shop.block(id, 'navy', [0, R + 20, 0], [70, 24, 69], 0, 2)
   shop.block(id, 'blue', [0, R + 44, 0], [89, 34, 83], 0, 3)
@@ -52,7 +46,7 @@ function terminalBox(shop: Fabricator, kind: SectionKind, R: number) {
     for (const z of [-37, 37]) shop.block(id, 'chrome', [x, R + 68.3, z], [6, 2.6, 6], 0, 0.7)
 }
 
-function endBell(shop: Fabricator, g: Geometry, side: number) {
+function endBell(shop: Shop, g: Geometry, side: number) {
   const R = g.outerR,
     s = g.shaftR
   const z = side * (g.stack / 2 + (side > 0 ? 69 : 43))
@@ -84,7 +78,9 @@ function endBell(shop: Fabricator, g: Geometry, side: number) {
   }
 }
 
-export function hardware(shop: Fabricator, kind: SectionKind, g: Geometry) {
+export function hardware(target: Shop, kind: SectionKind, physical: Geometry) {
+  const { g, drawing } = layout(kind, physical)
+  const shop = drawing(target)
   const L = g.stack / 2,
     R = g.outerR,
     s = g.shaftR

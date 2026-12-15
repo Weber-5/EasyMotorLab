@@ -1,9 +1,9 @@
-import { defaultWindings, lapCoil } from './index'
-import { Fabricator, polar, type Finish, type XYZ } from './fabricator'
+import { defaultWindings, lapCoil, layout, type Shop } from './index'
+import { polar, type Finish, type XYZ } from './fabricator'
 import type { SectionKind, Winding } from '../domain/types'
 import type { Geometry } from '../field/geometry'
 
-function poles(shop: Fabricator, g: Geometry, dc: boolean) {
+function poles(shop: Shop, g: Geometry, dc: boolean, connected: boolean) {
   const base = dc ? 'stator' : 'rotor'
   const L = g.stack / 2,
     radius = dc ? g.boreR : g.rotorR
@@ -15,7 +15,8 @@ function poles(shop: Fabricator, g: Geometry, dc: boolean) {
     const a = (i * 360) / g.poles
     shop.band(base + '.pole', 'steel', ...pairs(g.yokeR, g.stemR), -L, L, a - g.neckHalf, a + g.neckHalf)
     const shoe = base + '.shoe'
-    const lip = dc ? radius + 0.24 : radius - 0.24
+    const depth = Math.min(0.24, Math.abs(radius - g.stemR) / 2)
+    const lip = dc ? radius + depth : radius - depth
     shop.band(shoe, 'steel', ...pairs(g.stemR, lip), -L, L, a - g.shoeHalf, a + g.shoeHalf)
     // Alternating narrow surface strips make the stack legible in isolation.
     for (let k = 0; k < 24; k++) {
@@ -35,6 +36,7 @@ function poles(shop: Fabricator, g: Geometry, dc: boolean) {
         c = a + side * g.coilHalf
       shop.band(field, 'copper', g.coilInnerR, g.coilOuterR, -L, L, Math.min(b, c), Math.max(b, c))
     }
+    if (!connected) continue
     for (let k = 0; k < 10; k++) {
       const r = g.coilInnerR + (k * span) / 10,
         t = span * 0.098
@@ -68,7 +70,7 @@ function poles(shop: Fabricator, g: Geometry, dc: boolean) {
 
 /** A shaped bridge follows the cylinder outside the active stack, never the chord through the shaft. */
 function bridge(
-  shop: Fabricator,
+  shop: Shop,
   id: string,
   finish: Finish,
   L: number,
@@ -89,13 +91,7 @@ function bridge(
   shop.pipe(id, finish, radius, path)
 }
 
-function armature(
-  shop: Fabricator,
-  g: Geometry,
-  kind: SectionKind,
-  windings: Winding[],
-  verified: Set<string>,
-) {
+function armature(shop: Shop, g: Geometry, reference: Winding[], verified: Set<string>) {
   const L = g.stack / 2,
     pitch = 360 / g.slots,
     h = g.slotHalf
@@ -110,19 +106,12 @@ function armature(
     shop.band('stator.core', 'ivory', r0 + 0.01 * depth, r1 - 0.01 * depth, -L, L, a + h * 0.92, a + h)
   }
   const wire = Math.min(depth * 0.087, r0 * Math.sin((h * Math.PI) / 180) * 0.67)
-  const phases = defaultWindings(kind, g).filter((w) => w.phase)
+  const phases = reference.filter((w) => w.phase)
   for (const [phase, w] of phases.entries()) {
-    const id = w.partId,
-      entry = windings.find((m) => m.partId === id)
-    const raw = entry?.sides?.length ? entry.sides : w.sides!
-    const sides = raw
-      .filter((s) => s.sign === 1)
-      .sort((a, b) => a.slot - b.slot)
-      .flatMap((start) => {
-        const end = raw.find((s) => s.coil === start.coil && s.sign === -1)
-        if (!end) throw new Error(id + ' 线圈 ' + start.coil + ' 缺少反向回边')
-        return [start, end]
-      })
+    const id = w.partId
+    // Show the isolated slot positions even if the connection table is
+    // unavailable. Only verified, complete pairs may extend beyond the stack.
+    const sides = w.sides!
     const finish = (['amber', 'copper', 'bronze'] as const)[phase]
     for (const side of sides) {
       const a = (side.slot - 1) * pitch
@@ -154,7 +143,7 @@ function armature(
   }
 }
 
-function dcArmature(shop: Fabricator, g: Geometry, verified: Set<string>) {
+function dcArmature(shop: Shop, g: Geometry, verified: Set<string>) {
   const L = g.stack / 2,
     pitch = 360 / g.slots,
     h = g.slotHalf,
@@ -202,7 +191,7 @@ function dcArmature(shop: Fabricator, g: Geometry, verified: Set<string>) {
   }
 }
 
-function slottedRotor(shop: Fabricator, g: Geometry, round: boolean) {
+function slottedRotor(shop: Shop, g: Geometry, round: boolean, connected: boolean) {
   const L = g.stack / 2,
     n = g.rotorSlots,
     h = g.rotorSlotHalf,
@@ -225,7 +214,7 @@ function slottedRotor(shop: Fabricator, g: Geometry, round: boolean) {
       const wedge = (r - ri) * 0.1
       shop.band('rotor.field', 'copper', ri, r - wedge, -L, L, a - h, a + h)
       shop.band('rotor.wedges', 'alloy', r - wedge, r, -L, L, a - h, a + h)
-      if (i % belt < belt / 2)
+      if (connected && i % belt < belt / 2)
         for (const side of [-1, 1]) {
           const mate = 2 * Math.floor(i / belt) * pitch - a
           const spread = (i % belt) / (belt / 2)
@@ -236,14 +225,7 @@ function slottedRotor(shop: Fabricator, g: Geometry, round: boolean) {
   }
   for (const side of [-1, 1]) {
     if (round)
-      shop.band(
-        'rotor.bands',
-        'alloy',
-        r - (r - ri) * 0.13,
-        r,
-        side * (L + 10) - 10,
-        side * (L + 10) + 10,
-      )
+      shop.band('rotor.bands', 'alloy', r - (r - ri) * 0.13, r, side * (L + 10) - 10, side * (L + 10) + 10)
     else
       shop.band(
         side > 0 ? 'rotor.cage.front' : 'rotor.cage.rear',
@@ -256,15 +238,42 @@ function slottedRotor(shop: Fabricator, g: Geometry, round: boolean) {
   }
 }
 
-export function magnetic(
-  shop: Fabricator,
-  kind: SectionKind,
-  g: Geometry,
-  windings = defaultWindings(kind, g),
-) {
-  const verified = new Set(windings.filter((w) => w.verified).map((w) => w.partId))
-  if (kind === 'dc' || kind === 'sm') poles(shop, g, kind === 'dc')
+/** A verified flag alone cannot establish the return path. Match each actual
+ * slot and layer, then compare pairs without relying on coil names or order. */
+function connected(entry: Winding | undefined, pattern: Winding): boolean {
+  if (!entry?.verified || entry.id !== pattern.id || entry.partId !== pattern.partId) return false
+  if (!pattern.sides) return true
+  if (!entry.sides || entry.sides.length !== pattern.sides.length) return false
+  const slots = new Map(pattern.sides.map((s) => [s.slot + '/' + s.layer, s]))
+  const coils = new Map<string, string>()
+  for (const side of entry.sides) {
+    const key = side.slot + '/' + side.layer
+    const expected = slots.get(key)
+    if (!expected || side.sign !== expected.sign || !side.coil) return false
+    slots.delete(key)
+    const match = coils.get(side.coil)
+    if (match !== undefined && match !== expected.coil) return false
+    coils.set(side.coil, expected.coil)
+  }
+  return coils.size * 2 === pattern.sides.length
+}
+
+export function magnetic(target: Shop, kind: SectionKind, physical: Geometry, windings?: Winding[]) {
+  const { g, drawing } = layout(kind, physical)
+  const shop = drawing(target)
+  const reference = defaultWindings(kind, physical)
+  const known = windings ?? []
+  const verified = new Set(
+    reference
+      .filter((w) => {
+        const entries = known.filter((entry) => entry.id === w.id)
+        return entries.length === 1 && connected(entries[0], w)
+      })
+      .map((w) => w.partId),
+  )
+  if (kind === 'dc' || kind === 'sm')
+    poles(shop, g, kind === 'dc', verified.has(kind === 'dc' ? 'stator.field' : 'rotor.field'))
   if (kind === 'dc') dcArmature(shop, g, verified)
-  else armature(shop, g, kind, windings, verified)
-  if (kind === 'im' || kind === 'round') slottedRotor(shop, g, kind === 'round')
+  else armature(shop, g, reference, verified)
+  if (kind === 'im' || kind === 'round') slottedRotor(shop, g, kind === 'round', verified.has('rotor.field'))
 }
