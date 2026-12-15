@@ -50,6 +50,38 @@ def empty_library(page,folder):
     expect(button(page,'选择设备包 JSON')).to_be_visible()
     button(page,'取消').press('Enter')
     expect(button(page,'打开项目')).to_be_enabled()
+    button(page,'新建项目').press('Enter')
+    button(page.locator('dialog[open]'),'新建项目').press('Enter')
+    expect(page.locator('.entry')).to_have_count(5)
+
+def pending_edits(page,folder):
+    choose(page,'dc')
+    expect(page.locator('.unsaved')).to_have_count(0)
+    tab(page,'electrical')
+    param(page,'load').fill('8.32')
+    expect(page.locator('.unsaved')).to_have_count(1)
+    button(page,'放弃当前草稿').click()
+    expect(page.locator('.unsaved')).to_have_count(0)
+    tab(page,'lab')
+    page.get_by_label('趋势预测',exact=True).fill('实验 A')
+    button(page,'新建项目').click()
+    button(page,'取消').click()
+    expect(page.get_by_label('趋势预测',exact=True)).to_have_value('实验 A')
+    button(page,'新建项目').click()
+    saved=download(page,folder,button(page,'保存后新建'),'first.emlab')
+    choose(page,'im')
+    tab(page,'lab')
+    page.get_by_label('趋势预测',exact=True).fill('实验 B')
+    page.locator('input[accept=".emlab"]').set_input_files(saved)
+    button(page,'取消').click()
+    expect(page.get_by_label('趋势预测',exact=True)).to_have_value('实验 B')
+    page.locator('input[accept=".emlab"]').set_input_files(saved)
+    another=download(page,folder,button(page,'保存后打开'),'second.emlab')
+    expect(page.get_by_label('趋势预测',exact=True)).to_have_value('实验 A')
+    expect(page.locator('.unsaved')).to_have_count(0)
+    page.locator('input[accept=".emlab"]').set_input_files(another)
+    button(page,'确认打开').click()
+    expect(page.get_by_label('趋势预测',exact=True)).to_have_value('实验 B')
 
 def library(page,folder):
     for kind in ('im','transformer'):
@@ -280,7 +312,7 @@ def recovery(page,folder):
 
 def main():
     parser=ArgumentParser(description=__doc__)
-    checks=[empty_library,library,migration,editing,dependencies,storage,simultaneous,recovery]
+    checks=[empty_library,pending_edits,library,migration,editing,dependencies,storage,simultaneous,recovery]
     parser.add_argument('--only',choices=[f.__name__ for f in checks])
     args=parser.parse_args()
     folder=OUT/('edge-'+uuid4().hex[:10])

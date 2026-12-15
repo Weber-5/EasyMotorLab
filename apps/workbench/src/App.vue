@@ -33,6 +33,7 @@ import { inspect, acceptPack } from './domain/catalog'
 import { labTask } from './lab'
 import { type Workspace, openDesk } from './domain/workspace'
 import { controller } from './ui/controller'
+import { useExitGuard } from './ui/exit'
 import { thumbnail, machineLabel, shortName, shipped } from './ui/library'
 import { analyses, runLabels } from './runtime/jobs'
 import { writeFile } from './io/files'
@@ -73,6 +74,9 @@ const {
   message,
   danger,
   changed,
+  stamp,
+  markSaved,
+  dispose,
   desk,
   device,
   history,
@@ -117,6 +121,17 @@ const pickDevice = ref<HTMLInputElement>()
 const pickFile = ref<HTMLInputElement>()
 const opening = shallowRef<Workspace>()
 const operating = ref(false)
+const { closing, exit } = useExitGuard(changed, operating, dispose, report)
+const totals = computed(() =>
+  Object.values(work.value.sessions).reduce(
+    (acc, s) => {
+      acc.records += s.lab.records.length
+      if (dirty(s.c)) acc.drafts++
+      return acc
+    },
+    { records: 0, drafts: 0 },
+  ),
+)
 const canExport = computed(
   () =>
     desk.value?.lab.records.length ||
@@ -173,7 +188,6 @@ function migrated(machine: Machine, c: Case) {
     work.value.library = acceptPack(preview, work.value.library)
     work.value.sessions[key] = next
     enter(key, 'keep')
-    changed.value = true
     panel.value = 'edit'
     notice(
       storeImport(machine)
@@ -209,24 +223,37 @@ async function read(event: Event, devicePack = false) {
   }
 }
 async function save() {
-  if (operating.value || !desk.value || work.value.readOnly) return
+  if (operating.value || !desk.value || work.value.readOnly) return false
   if (pendingCount.value) {
     notice('有任务仍在计算。请等待完成或单独取消后再保存。', true)
-    return
+    return false
   }
   operating.value = true
   try {
     await new Promise((resolve) => window.setTimeout(resolve, 18))
+    const written = stamp.value
     const bytes = encodeProject(work.value)
     if (await writeFile('project', 'EasyMotorLab.emlab', bytes)) {
-      changed.value = false
+      markSaved(written)
+      if (changed.value) {
+        notice('已保存操作开始时的副本。后续修改仍需保存。', true)
+        return false
+      }
       notice('项目已保存 · 含设备、草稿、原始场数据与实验记录。')
+      return true
     }
   } catch (e) {
     report(e)
   } finally {
     operating.value = false
   }
+  return false
+}
+async function saveAndExit() {
+  if (await save()) await exit()
+}
+async function saveBefore(next: () => void) {
+  if (await save()) next()
 }
 function goHome() {
   home.value = true
@@ -307,20 +334,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
         <img src="./brand.svg" alt="" /><strong>EasyMotorLab</strong>
       </button>
       <span class="dock-title">电机学虚拟实验室</span>
-      <div class="dock-tools" v-if="desk">
+      <div class="dock-tools" v-if="desk || !work.library.length || work.readOnly">
         <button @click="panel = 'new'" aria-label="新建项目" title="新建项目"><FilePlus2 /></button>
-        <button @click="chooseFile" aria-label="打开项目" title="打开项目 Ctrl+O">
+        <button v-if="desk" @click="chooseFile" aria-label="打开项目" title="打开项目 Ctrl+O">
           <FolderOpen /><span>打开</span>
         </button>
         <button
           @click="save"
+          v-if="desk"
           :disabled="operating || work.readOnly"
           aria-label="保存项目"
-          title="保存项目 Ctrl+S"
+          :title="changed ? '有未保存的内容 · Ctrl+S' : '保存项目 Ctrl+S'"
         >
           <Save /><span>保存</span><i v-if="changed" class="unsaved" />
         </button>
-        <button @click="panel = 'export'" :disabled="!canExport" aria-label="导出数据">
+        <button v-if="desk" @click="panel = 'export'" :disabled="!canExport" aria-label="导出数据">
           <Download /><span>导出</span>
         </button>
       </div>
@@ -574,7 +602,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
         <span v-else>显示 {{ work.digits }} 位小数</span>
       </footer>
     </div>
-    <div v-if="message && !panel" class="toast" :class="{ danger }" role="status">
+    <div v-if="message && !panel && !closing" class="toast" :class="{ danger }" role="status">
       <CircleAlert v-if="danger" :size="17" /><CircleCheck v-else :size="17" />{{ message
       }}<button aria-label="关闭提示" class="quiet icon" @click="message = ''"><X :size="15" /></button>
     </div>
@@ -701,10 +729,22 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
           changed ? '尚未保存的草稿和记录将丢失，请先保存。' : '已保存的文件不会更改。'
         }}
       </p>
-      <template #actions
-        ><button @click="close">取消</button
-        ><button class="primary" @click="fresh">新建项目</button></template
-      >
+      <p v-if="pendingCount" class="dialog-note">请先等待计算完成或返回工作台取消计算，再保存。</p>
+      <p v-if="danger && message" class="dialog-note" role="alert">{{ message }}</p>
+      <template #actions>
+        <button @click="close" :disabled="operating">取消</button>
+        <button :class="{ primary: !changed }" :disabled="operating" @click="fresh">
+          {{ changed ? '不保存并新建' : '新建项目' }}
+        </button>
+        <button
+          v-if="changed"
+          :disabled="operating || !!pendingCount"
+          class="primary"
+          @click="saveBefore(fresh)"
+        >
+          保存后新建
+        </button>
+      </template>
     </Dialog>
     <Dialog v-if="panel === 'open' && opening" title="打开本地项目" @close="close">
       <p>
@@ -714,16 +754,25 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
       </p>
       <p v-for="w of opening.warnings" :key="w" role="alert" class="dialog-note">{{ w }}</p>
       <p v-if="desk && changed" class="dialog-note">当前项目有未保存内容。打开后将替换当前会话。</p>
-      <template #actions
-        ><button @click="close">取消</button
-        ><button class="primary" @click="openNext">
-          {{ opening.readOnly ? '只读打开' : '确认打开' }}
-        </button></template
-      >
+      <p v-if="pendingCount" class="dialog-note">请先等待计算完成或返回工作台取消计算，再保存。</p>
+      <p v-if="danger && message" class="dialog-note" role="alert">{{ message }}</p>
+      <template #actions>
+        <button @click="close" :disabled="operating">取消</button>
+        <button :class="{ primary: !changed }" :disabled="operating" @click="openNext">
+          {{ changed ? '不保存并打开' : opening.readOnly ? '只读打开' : '确认打开' }}
+        </button>
+        <button
+          v-if="changed"
+          :disabled="operating || !!pendingCount"
+          class="primary"
+          @click="saveBefore(openNext)"
+        >
+          保存后打开
+        </button>
+      </template>
     </Dialog>
     <Dialog v-if="panel === 'export' && desk" title="导出实验数据" wide @close="close">
-      <ReportView :desk="desk" :digits="work.digits" @notice="notice" @close="close" />
-      <p v-if="message" role="status" class="dialog-note">{{ message }}</p>
+      <ReportView :desk="desk" :digits="work.digits" @close="close" />
     </Dialog>
     <Dialog v-if="panel === 'settings'" title="工作台设置" @close="close">
       <div class="settings">
@@ -783,6 +832,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
           合成教学设备仅用于虚拟实验。没有实机校准数据，不提供实物接线、操作或保护依据。更改几何后，电气参数仍需独立给定。
         </p>
       </div>
+    </Dialog>
+    <Dialog v-if="closing" title="退出前保存项目？" @close="closing = false">
+      <p>当前项目有未保存的内容，共有 {{ totals.records }} 条实验记录和 {{ totals.drafts }} 份未提交草稿。</p>
+      <p v-if="pendingCount" class="dialog-note" role="status">
+        还有 {{ pendingCount }} 项计算未完成。请等待或返回工作台取消计算，再保存项目。直接退出会停止计算。
+      </p>
+      <p v-if="danger && message" class="dialog-note" role="alert">{{ message }}</p>
+      <template #actions>
+        <button :disabled="operating" @click="closing = false">返回工作台</button>
+        <button :disabled="operating" @click="exit">不保存并退出</button>
+        <button :disabled="operating || !!pendingCount" class="primary" @click="saveAndExit">
+          <Save :size="16" />保存并退出
+        </button>
+      </template>
     </Dialog>
   </div>
 </template>

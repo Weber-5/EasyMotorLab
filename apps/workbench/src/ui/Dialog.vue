@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { onMounted, onBeforeUnmount, ref, useId } from 'vue'
 import { X } from '@lucide/vue'
 defineProps<{ title: string; wide?: boolean; subtitle?: string }>()
 const emit = defineEmits<{ close: [] }>()
 const dialog = ref<HTMLDialogElement>()
+const titleId = useId()
 onMounted(() => dialog.value?.showModal())
 onBeforeUnmount(() => dialog.value?.close())
 </script>
@@ -11,12 +12,12 @@ onBeforeUnmount(() => dialog.value?.close())
   <dialog
     ref="dialog"
     :class="{ 'wide-dialog': wide }"
-    aria-labelledby="dialog-title"
+    :aria-labelledby="titleId"
     @cancel.prevent="emit('close')"
   >
     <header>
       <div>
-        <h2 id="dialog-title">{{ title }}</h2>
+        <h2 :id="titleId">{{ title }}</h2>
         <p v-if="subtitle">{{ subtitle }}</p>
       </div>
       <button class="icon quiet" aria-label="关闭窗口" @click="emit('close')"><X :size="19" /></button>

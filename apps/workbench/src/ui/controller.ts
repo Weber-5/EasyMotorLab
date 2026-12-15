@@ -1,4 +1,4 @@
-import { computed, ref, onBeforeUnmount, onMounted, nextTick, watch } from 'vue'
+import { computed, ref, onBeforeUnmount, onMounted, nextTick } from 'vue'
 import { type Machine, type Selection, type Run, type ViewId, type Wire } from '../domain/types'
 import {
   activate,
@@ -25,6 +25,7 @@ import { workPool } from '../runtime/workers'
 import { verifyKernels } from '../runtime/artifacts'
 import { archiveField, fieldSelection, matchesFieldPlan } from '../field/history'
 import { storageNotice, writeFile } from '../io/files'
+import { projectStamp } from '../io/changes'
 import { libraryImports, storeImport } from '../io/library'
 
 type Panel =
@@ -54,7 +55,12 @@ export function controller() {
   const desktopMode = ref<'webgl' | 'ortho'>()
   const message = ref('')
   const danger = ref(false)
-  const changed = ref(false)
+  const saved = ref('')
+  const stamp = computed(() => projectStamp(work.value))
+  const changed = computed(() => !work.value.readOnly && stamp.value !== saved.value)
+  function markSaved(written: string) {
+    saved.value = written
+  }
   const health = ref<{ field: boolean; steady: boolean }>()
   const verifying = ref(false)
   async function checkKernels() {
@@ -210,7 +216,6 @@ export function controller() {
       const m = check.value?.machine
       if (!check.value || !m) return
       work.value.library = acceptPack(check.value, work.value.library)
-      changed.value = true
       const saved = storeImport(m)
       enter(machineKey(m))
       notice(saved ? '设备已加入本机设备库。' : '已在本次会话接入，设备库不可写。请保存项目后重试。', !saved)
@@ -235,14 +240,12 @@ export function controller() {
     if (!d || readOnly.value) return
     act(() => {
       edit(d, key, value, unit, revision)
-      changed.value = true
     })
   }
   function setWires(wires: Wire[]) {
     if (!desk.value || readOnly.value) return
     act(() => {
       rewire(desk.value!, wires)
-      changed.value = true
     })
   }
   function run(scan?: ScanSpec, forLab = false) {
@@ -262,7 +265,6 @@ export function controller() {
         d.states.field.point = 0
       }
       pool.jobs.submit(d.runs, d.machine, snapshot)
-      changed.value = true
     })
   }
   function submit() {
@@ -273,7 +275,6 @@ export function controller() {
       if (!commit(d.machine, d.c)) return
       if (changedSide) d.lab.ranges = suggestedRanges(d.machine, d.c.committed.params)
       panel.value = undefined
-      changed.value = true
       if (d.lab.phase === 'running') run(undefined, true)
       notice('已提交工况 r' + d.c.revision + (changedSide ? ' · 供电侧与建议量程已更新' : ''))
     })
@@ -306,7 +307,7 @@ export function controller() {
     work.value = next
     home.value = !next.active
     hideSidebar.value = false
-    changed.value = false
+    markSaved(stamp.value)
     panel.value = undefined
     if (next.warnings.length) notice(next.warnings[0], true)
   }
@@ -331,19 +332,11 @@ export function controller() {
       report(e)
     }
   }
-  watch(
-    () =>
-      Object.values(work.value.sessions).map((s) => [
-        s.c.draftId,
-        s.lab.records.length,
-        s.lab.prediction,
-        s.runs.length,
-      ]),
-    (_v, prev) => {
-      if (prev && Object.keys(work.value.sessions).length > 0) changed.value = true
-    },
-    { flush: 'sync' },
-  )
+  function dispose() {
+    pool.dispose()
+    // In case the OS rejects destruction the still-open window can submit again.
+    pool = workPool()
+  }
   onBeforeUnmount(() => {
     pool.dispose()
     window.clearTimeout(timeout)
@@ -361,6 +354,9 @@ export function controller() {
     message,
     danger,
     changed,
+    stamp,
+    markSaved,
+    dispose,
     desk,
     device,
     history,

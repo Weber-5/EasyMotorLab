@@ -10,7 +10,7 @@ import { writeFile, storageNotice } from '../io/files'
 import { fieldRuns, fieldReport, fieldCSV, recordGroups, steadyReport, steadyCSV } from './index'
 
 const props = defineProps<{ desk: Desk; digits: number }>()
-const emit = defineEmits<{ close: []; notice: [message: string, alert?: boolean] }>()
+const emit = defineEmits<{ close: [] }>()
 const desk = props.desk
 const rows = computed(() => desk.lab.records)
 const task = labTask(desk.machine)
@@ -29,6 +29,7 @@ const group = ref(1)
 const notes = ref(false)
 const saving = ref(false)
 const feedback = ref('')
+const failed = ref(false)
 const selectedIds = computed(() =>
   scope.value === 'all'
     ? undefined
@@ -48,9 +49,12 @@ watch(fieldId, () => {
   frame.value = archived.value.frame ?? 0
   usePath.value = Boolean(path.value)
 })
+watch([source, format, scope, group, picked, notes, fieldId, frame, usePath], () => {
+  failed.value = false
+  feedback.value = ''
+})
 watch([source, format, scope, group], () => {
   notes.value = false
-  feedback.value = ''
 })
 
 const preview = computed(() => {
@@ -107,15 +111,16 @@ function read(row: (typeof rows.value)[number], key: string) {
 async function save() {
   const output = preview.value
   if (saving.value || !output.content || !output.fileKind) return
+  failed.value = false
+  feedback.value = ''
   saving.value = true
   try {
     if (await writeFile(output.fileKind, output.name, output.content)) {
       feedback.value = '已导出 ' + output.count + ' 条。'
-      emit('notice', feedback.value)
     } else feedback.value = '已取消保存，导出范围已保留。'
   } catch (error) {
     feedback.value = storageNotice(error) + ' 选择其他保存位置后可重试。'
-    emit('notice', feedback.value, true)
+    failed.value = true
   } finally {
     saving.value = false
   }
@@ -246,7 +251,7 @@ async function save() {
       <pre tabindex="0">{{ excerpt }}</pre>
     </template>
     <footer>
-      <span role="status">{{ feedback }}</span>
+      <span :role="failed ? 'alert' : 'status'" :class="{ bad: failed }">{{ feedback }}</span>
       <button :disabled="saving" @click="emit('close')">关闭</button>
       <button class="primary" :disabled="saving || !preview.content" @click="save">
         <Download :size="17" />
@@ -294,7 +299,8 @@ label {
 .privacy span {
   flex: 1;
 }
-.bad {
+.bad,
+footer span.bad {
   color: var(--danger);
 }
 .warn {

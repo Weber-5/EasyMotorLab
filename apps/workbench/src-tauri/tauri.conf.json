@@ -22,7 +22,11 @@
     ],
     "security": {
       "capabilities": [
-        { "identifier": "local-workbench", "windows": ["main"], "permissions": ["core:window:allow-close"] }
+        {
+          "identifier": "local-workbench",
+          "windows": ["main"],
+          "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-destroy"]
+        }
       ],
       "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
     }
