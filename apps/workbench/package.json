@@ -1,0 +1,24 @@
+{
+  "name": "@easymotorlab/workbench",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "vue-tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "vue": "3.5.40",
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.3",
+    "@types/three": "0.185.0",
+    "@vitejs/plugin-vue": "6.1.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "vue-tsc": "3.2.6"
+  }
+}

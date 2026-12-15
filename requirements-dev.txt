@@ -1,0 +1,9 @@
+# Python 3.12. The oracle and Blender exporter use only their host libraries.
+numpy==2.2.6
+scipy==1.15.3
+jsonschema==4.25.1
+markdown==3.9
+pytest==8.4.2
+playwright==1.58.0
+pypdf==6.9.1
+matplotlib==3.10.8

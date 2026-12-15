@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "machine_id": "sm.salient.4p",
+  "revision": "teaching-r1",
+  "frame": "BLENDER_Z_UP_SHAFT_PLUS_Z",
+  "parts": [
+    {
+      "id": "frame.housing",
+      "name": "带散热筋的机座",
+      "group": "frame",
+      "explode_mm": [
+        0,
+        0,
+        -118
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": []
+    },
+    {
+      "id": "frame.feet",
+      "name": "安装底脚",
+      "group": "frame",
+      "explode_mm": [
+        0,
+        -22,
+        -118
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": []
+    },
+    {
+      "id": "frame.terminal",
+      "name": "接线盒与端子",
+      "group": "frame",
+      "explode_mm": [
+        0,
+        32,
+        -118
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": []
+    },
+    {
+      "id": "stator.core",
+      "name": "定子铁芯",
+      "group": "stator",
+      "explode_mm": [
+        0,
+        0,
+        -46
+      ],
+      "regions": [
+        "stator.core"
+      ],
+      "elements": [],
+      "quantities": [
+        "B"
+      ]
+    },
+    {
+      "id": "stator.armature",
+      "name": "三相电枢绕组",
+      "group": "stator",
+      "explode_mm": [
+        0,
+        0,
+        -46
+      ],
+      "regions": [
+        "stator.armature"
+      ],
+      "elements": [
+        "Ra"
+      ],
+      "quantities": [
+        "I",
+        "RI"
+      ]
+    },
+    {
+      "id": "rotor.core",
+      "name": "转子磁轭、磁极与极靴",
+      "group": "rotor",
+      "explode_mm": [
+        0,
+        0,
+        187
+      ],
+      "regions": [
+        "rotor.core"
+      ],
+      "elements": [],
+      "quantities": [
+        "B"
+      ]
+    },
+    {
+      "id": "rotor.field",
+      "name": "集中励磁绕组",
+      "group": "rotor",
+      "explode_mm": [
+        0,
+        0,
+        187
+      ],
+      "regions": [
+        "rotor.field"
+      ],
+      "elements": [
+        "Rf",
+        "Lf"
+      ],
+      "quantities": [
+        "If",
+        "E0"
+      ]
+    },
+    {
+      "id": "rotor.shaft",
+      "name": "转轴",
+      "group": "rotor",
+      "explode_mm": [
+        0,
+        0,
+        187
+      ],
+      "regions": [
+        "rotor.shaft"
+      ],
+      "elements": [],
+      "quantities": [
+        "n",
+        "T"
+      ]
+    },
+    {
+      "id": "rotor.rings",
+      "name": "双集电环及绝缘套",
+      "group": "rotor",
+      "explode_mm": [
+        0,
+        0,
+        187
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": [
+        "If"
+      ]
+    },
+    {
+      "id": "supply.brushes",
+      "name": "电刷与刷握",
+      "group": "frame",
+      "explode_mm": [
+        0,
+        64,
+        -92
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": [
+        "If"
+      ]
+    },
+    {
+      "id": "front.bearing",
+      "name": "前轴承",
+      "group": "ends",
+      "explode_mm": [
+        0,
+        0,
+        291
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": []
+    },
+    {
+      "id": "rear.bearing",
+      "name": "后轴承",
+      "group": "ends",
+      "explode_mm": [
+        0,
+        0,
+        -153
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": []
+    },
+    {
+      "id": "front.cover",
+      "name": "前端盖",
+      "group": "ends",
+      "explode_mm": [
+        0,
+        0,
+        374
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": []
+    },
+    {
+      "id": "rear.cover",
+      "name": "后端盖",
+      "group": "ends",
+      "explode_mm": [
+        0,
+        0,
+        -236
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": []
+    },
+    {
+      "id": "fan.impeller",
+      "name": "轴流风扇",
+      "group": "cooling",
+      "explode_mm": [
+        0,
+        0,
+        -297
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": []
+    },
+    {
+      "id": "fan.guard",
+      "name": "风罩",
+      "group": "cooling",
+      "explode_mm": [
+        0,
+        0,
+        -387
+      ],
+      "regions": [],
+      "elements": [],
+      "quantities": []
+    }
+  ],
+  "effects": [
+    {
+      "id": "armature.d",
+      "elements": [
+        "Xd"
+      ],
+      "quantities": [
+        "Id",
+        "jXdId"
+      ],
+      "regions": [
+        "gap",
+        "rotor.core",
+        "stator.core",
+        "stator.armature"
+      ],
+      "note": "直轴合成电抗。高亮磁路与气隙，在极中心示出 d 轴。"
+    },
+    {
+      "id": "armature.q",
+      "elements": [
+        "Xq"
+      ],
+      "quantities": [
+        "Iq",
+        "jXqIq"
+      ],
+      "regions": [
+        "gap",
+        "rotor.core",
+        "stator.core",
+        "stator.armature"
+      ],
+      "note": "交轴合成电抗。高亮极间磁路，q 轴超前 d 轴 90° 电角。"
+    },
+    {
+      "id": "mutual.emf",
+      "elements": [
+        "E0"
+      ],
+      "regions": [
+        "rotor.field",
+        "gap",
+        "stator.armature"
+      ],
+      "quantities": [
+        "E0"
+      ],
+      "note": "旋转励磁磁场与电枢绕组交链。电动势由耦合产生。"
+    }
+  ]
+}

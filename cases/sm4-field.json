@@ -1,0 +1,16 @@
+{
+  "field_a": 1.2,
+  "stator_current_a": 0,
+  "refinement": 6,
+  "nodes": 176257,
+  "triangles": 351648,
+  "linear_material": true,
+  "angle_deg": 0,
+  "harmonic_order": 2,
+  "radius_mm": 71.5,
+  "peak_T": 0.5742098487790034,
+  "femm_fine_T": 0.5807410709570465,
+  "display_cap_T": 2.0,
+  "area_above_cap": 0.058908969482280714,
+  "residual": 9.93467477534691e-11
+}

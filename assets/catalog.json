@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "devices": [
+    {
+      "id": "dc.wound",
+      "family": "dc",
+      "title": "有刷电励磁直流机",
+      "focus": "主极、励磁线圈、电枢、换向片、电刷",
+      "lesson": "他励、并励、串励、复励需匹配线圈与接线",
+      "status": "planned"
+    },
+    {
+      "id": "dc.pm",
+      "family": "dc",
+      "title": "永磁有刷直流机",
+      "focus": "永磁磁极、电枢、换向器、电刷",
+      "lesson": "无独立励磁回路",
+      "status": "planned"
+    },
+    {
+      "id": "im.cage",
+      "family": "im",
+      "title": "三相笼型异步机",
+      "focus": "导条、端环、鼠笼、定子槽绕组",
+      "lesson": "无转子外接端口",
+      "status": "planned"
+    },
+    {
+      "id": "im.wound",
+      "family": "im",
+      "title": "三相绕线转子异步机",
+      "focus": "转子绕组、三集电环、电刷架",
+      "lesson": "转子外接等效电阻",
+      "status": "planned"
+    },
+    {
+      "id": "sm.salient.4p",
+      "family": "sm",
+      "title": "四极电励磁凸极同步机",
+      "focus": "磁极铁芯、极靴、集中绕组、双集电环",
+      "lesson": "电动为首例，发电另设方向",
+      "status": "prototype"
+    },
+    {
+      "id": "sm.round",
+      "family": "sm",
+      "title": "电励磁隐极同步机",
+      "focus": "锻钢转子、励磁槽、槽楔、护环",
+      "lesson": "以单同步电抗作基线",
+      "status": "planned"
+    },
+    {
+      "id": "tx.single.core",
+      "family": "tx",
+      "title": "单相芯式变压器",
+      "focus": "两柱铁芯、轭、分布在柱上的绕组",
+      "lesson": "演示变比与磁路",
+      "status": "planned"
+    },
+    {
+      "id": "tx.single.shell",
+      "family": "tx",
+      "title": "单相壳式变压器",
+      "focus": "中柱、旁柱、叠片、绕组",
+      "lesson": "演示回磁路径分流",
+      "status": "planned"
+    },
+    {
+      "id": "tx.three.dry",
+      "family": "tx",
+      "title": "三相干式变压器",
+      "focus": "三柱、绝缘筒、浇注绕组、风道、端子",
+      "lesson": "校验相序和联结组",
+      "status": "planned"
+    },
+    {
+      "id": "tx.three.oil",
+      "family": "tx",
+      "title": "三相油浸式变压器",
+      "focus": "器身、油箱、箱盖、套管、储油柜、散热器",
+      "lesson": "选带储油柜样机，附件按实物增减",
+      "status": "planned"
+    }
+  ]
+}

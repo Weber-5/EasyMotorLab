@@ -1,0 +1,32 @@
+# Local reading copies, lab data and generated private files
+/.local/
+/tmp/
+/output/
+*.env
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sqlite*
+*.db
+*.log
+*.blend[0-9]*
+*.bak
+
+# Build products
+target/
+dist/
+build/
+node_modules/
+.vite/
+coverage/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+*.pdb
+.DS_Store
+Thumbs.db

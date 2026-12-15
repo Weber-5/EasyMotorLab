@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "machine_id": "sm.salient.4p",
+  "revision": "teaching-r1",
+  "topology": "wound_salient",
+  "provenance": "synthetic",
+  "name_zh": "四极电励磁凸极同步电动机",
+  "geometry_mm": {
+    "shaft_r": 12,
+    "rotor_yoke_r": 32,
+    "pole_stem_r": 62,
+    "pole_shoe_r": 71,
+    "stator_bore_r": 72,
+    "slot_end_r": 94,
+    "stator_outer_r": 110,
+    "stack": 120,
+    "coil_inner_r": 34,
+    "coil_outer_r": 60
+  },
+  "angles_deg": {
+    "neck_half": 10,
+    "shoe_half": 32.5,
+    "coil_outer": 27.5,
+    "slot_half": 2.5
+  },
+  "winding": {
+    "poles": 4,
+    "slots": 36,
+    "phases": 3,
+    "turns_per_pole": 600,
+    "connection": "Y",
+    "pole_zero": "north_at_pos_x"
+  },
+  "material": {
+    "steel_mu_r": 1000,
+    "shaft_mu_r": 100,
+    "nonmagnetic_mu_r": 1
+  },
+  "circuit": {
+    "r_s_ohm": 1.4,
+    "x_d_ohm": 32,
+    "x_q_ohm": 18,
+    "back_emf_v_per_a": 180,
+    "r_field_ohm": 60,
+    "rotational_loss_w": 90,
+    "base_frequency_hz": 50
+  },
+  "disclosure": "几何与等效参数分别用于两项教学验证，尚未由同一台实物标定。"
+}
