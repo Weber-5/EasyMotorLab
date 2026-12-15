@@ -1,8 +1,7 @@
 import { mkdirSync, copyFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-const root = fileURLToPath(new URL('../../../', import.meta.url))
+import { buildEnvironment, root } from './release-env.mjs'
 const out = join(root, 'apps/workbench/src/generated')
 const target = 'wasm32-unknown-unknown'
 const build = spawnSync(
@@ -22,7 +21,7 @@ const build = spawnSync(
     '-j',
     process.env.CARGO_BUILD_JOBS || '2',
   ],
-  { cwd: root, stdio: 'inherit' },
+  { cwd: root, env:buildEnvironment(), stdio: 'inherit' },
 )
 if (build.error) throw build.error
 if (build.status !== 0) process.exit(build.status || 1)

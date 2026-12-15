@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "tauri": "tauri",
+    "tauri": "node scripts/host.mjs",
     "kernels": "node scripts/kernels.mjs",
     "predev": "npm run kernels",
     "prebuild": "npm run kernels",
