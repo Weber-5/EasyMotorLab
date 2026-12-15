@@ -1,16 +1,22 @@
 import { z } from 'zod'
-import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from 'fflate'
+import { strToU8, unzipSync, zipSync, type Zippable } from 'fflate'
 import { builtins, inspect } from '../domain/catalog'
-import { digest, digestBytes, lookup, machineKey } from '../domain/identity'
+import { canonical, digest, digestBytes, lookup, machineKey } from '../domain/identity'
 import { id, inputSchema, machineSchema, parseDocument, windingSchema } from '../domain/schema'
 import { project, type Workspace, type Desk } from '../domain/workspace'
 import { unitOptions } from '../domain/units'
 import { inputHash, lane, models, pending, type LabRun } from '../runtime/jobs'
 import { invalidateLab } from '../lab'
-import type { FieldResult } from '../field'
+import { scanAngles, withAngle, type FieldResult } from '../field'
+import { makeSection, meshPolicy } from '../field/section'
+import { quantities } from '../electrical/quantities'
+import { validObservation, validSteady } from './validation'
+import { restoreViews } from './viewState'
 
 const maxBytes = 512 * 1024 ** 2
 const maxManifest = 48 * 1024 ** 2
+const maxBlock = 16 * 1024 ** 2
+const maxEntries = 6000
 const format = 'EasyMotorLab.project'
 const version = 1
 const numberMap = z.record(id, z.number())
@@ -65,8 +71,10 @@ const recordSchema = z.object({
   valid: z.boolean(),
   reason: z.string(),
   note: z.string(),
-  ranges: numberMap,
-  quantities: z.record(id, z.object({ label: z.string(), unit: z.string(), direction: z.string() })),
+  ranges: numberMap.default({}),
+  quantities: z
+    .record(id, z.object({ label: z.string(), unit: z.string(), direction: z.string() }))
+    .default({}),
   assumptions: z.array(z.string()),
   prediction: z.string(),
 })
@@ -102,8 +110,8 @@ const deskSchema = z.object({
   reviewId: z.string().optional(),
   reviewRunId: z.string().optional(),
   returnSelection: selection.optional(),
-  archivedPaths:z.record(id,state).optional(),
-  reviewField:state.optional(),
+  archivedPaths: z.record(id, state).optional(),
+  reviewField: state.optional(),
 })
 const workspaceSchema = z.object({
   library: z.array(machineSchema).max(256),
@@ -118,28 +126,52 @@ const frameSchema = z.object({
   tags: z.instanceof(Uint32Array),
   b: z.instanceof(Float64Array),
   az: z.instanceof(Float64Array),
-  areas: z.array(z.number()),
+  areas: z.array(z.number().positive()),
   currents: z.array(z.number()),
   residual: z.number().nonnegative().max(1e-8),
   reused: z.boolean(),
-  durationMs: z.number(),
+  durationMs: z.number().nonnegative(),
   stages: z.record(z.string(), z.number()),
   boundary: z.literal('outerAz0'),
   polar: z.boolean(),
-  axisX: z.array(z.number()),
-  axisY: z.array(z.number()),
-  zones: z.array(
-    z.object({ id, label: z.string(), material: z.string(), mu: z.number().positive(), amp: z.number() }),
-  ),
+  axisX: z.array(z.number()).min(3).max(meshPolicy.maxAxis),
+  axisY: z.array(z.number()).min(3).max(meshPolicy.maxAxis),
+  zones: z
+    .array(
+      z.object({
+        id,
+        label: z.string(),
+        material: z.enum(['steel', 'air', 'copper', 'shaft', 'gap', 'insulator']),
+        mu: z.number().positive(),
+        amp: z.number(),
+        slot: z.number().int().positive().optional(),
+        direction: z.union([z.literal(-1), z.literal(1)]).optional(),
+        winding: id.optional(),
+      }),
+    )
+    .max(4096),
   refinement: z.number().int().min(1).max(6),
   angleDeg: z.number().optional(),
   electricalDeg: z.number().optional(),
 })
-function validFrame(f: FieldResult) {
+function validFrame(f: FieldResult, d: Desk, s: LabRun['snapshot'], angle: number | undefined) {
   if (!frameSchema.safeParse(f).success) return false
   const cells = f.tags.length
+  const nx = f.axisX.length - 1,
+    ny = f.axisY.length - 1
+  const ordered = (axis: number[]) => axis.every((v, i) => i === 0 || v > axis[i - 1])
   if (
     !cells ||
+    nx * ny > meshPolicy.maxCells ||
+    !ordered(f.axisX) ||
+    !ordered(f.axisY) ||
+    f.polar !== (d.machine.kind !== 'transformer') ||
+    (f.polar && (f.axisX[0] !== 0 || f.axisX[nx] !== 360 || f.axisY[0] !== 0)) ||
+    cells !== (f.polar ? nx * (2 * ny - 1) : 2 * nx * ny) ||
+    f.az.length !== (f.polar ? nx * ny + 1 : (nx + 1) * (ny + 1)) ||
+    f.boundary !== s.boundary ||
+    f.refinement !== s.input.params.refinement ||
+    f.angleDeg !== angle ||
     f.tri.length !== cells * 3 ||
     f.b.length !== cells * 2 ||
     f.xy.length !== 2 * f.az.length ||
@@ -147,6 +179,27 @@ function validFrame(f: FieldResult) {
     f.areas.length !== f.currents.length
   )
     return false
+  if (s.model === models.field) {
+    const input = angle === undefined ? s.input : withAngle(s.input, angle)
+    const expected = makeSection(d.machine.kind, input).zones
+    if (
+      expected.length !== f.zones.length ||
+      !expected.every((z, i) => {
+        const saved = f.zones[i]
+        return (
+          z.id === saved.id &&
+          z.material === saved.material &&
+          z.mu === saved.mu &&
+          z.winding === saved.winding &&
+          z.slot === saved.slot &&
+          z.direction === saved.direction &&
+          z.amp === saved.amp &&
+          Math.abs(z.amp - f.currents[i]) <= 1e-9 * Math.max(1, Math.abs(z.amp))
+        )
+      })
+    )
+      return false
+  }
   if (!f.xy.every(Number.isFinite) || !f.az.every(Number.isFinite) || !f.b.every(Number.isFinite))
     return false
   for (let i = 0; i < cells; i++) {
@@ -159,31 +212,54 @@ function validFrame(f: FieldResult) {
   }
   return true
 }
-function validRun(r: LabRun, machine: Desk['machine']) {
+function validRun(r: LabRun, d: Desk, hash: string) {
+  const machine = d.machine
   const s = r.snapshot
   if (
     machine.id !== s.machineId ||
     machine.revision !== s.machineRevision ||
-    !s.model ||
-    digest(machine) !== s.definitionHash ||
+    !(s.analysis === 'steady' ? /^em-steady\.rms\.\d+(?:\.\d+)*$/ : /^em-field\.p1\.\d+(?:\.\d+)*$/).test(
+      s.model,
+    ) ||
+    hash !== s.definitionHash ||
+    s.revision > d.c.revision ||
+    (s.revision === d.c.revision && inputHash({ ...s, input: d.c.committed }) !== s.digest) ||
     inputHash(s) !== s.digest
   )
     return false
   if (r.status !== 'success') return r.result == null
   if (!r.result) return false
-  if (s.analysis === 'steady') return steadyResult.safeParse(r.result).success
-  return (
-    'frames' in r.result &&
-    Array.isArray(r.result.frames) &&
-    r.result.frames.length > 0 &&
-    r.result.frames.every(validFrame)
+  if (s.analysis === 'steady') {
+    const parsed = steadyResult.safeParse(r.result)
+    return parsed.success && validSteady(machine, s, parsed.data)
+  }
+  if (
+    typeof r.result !== 'object' ||
+    !('frames' in r.result) ||
+    !Array.isArray(r.result.frames) ||
+    canonical(r.result.scan) !== canonical(s.scan) ||
+    (s.analysis === 'scan') !== !!s.scan
   )
+    return false
+  try {
+    const angles = s.scan
+      ? scanAngles(machine.kind, s.input.params, s.scan)
+      : [machine.kind === 'transformer' ? undefined : Number(s.input.params.angleDeg)]
+    return (
+      angles.length === r.result.frames.length &&
+      r.result.frames.every((frame, i) => validFrame(frame, d, s, angles[i]))
+    )
+  } catch {
+    return false
+  }
 }
-function validateLinks(d: Desk, tainted: boolean) {
+function validateLinks(d: Desk, tainted: boolean, projectRunIds: Set<string>) {
+  const hash = digest(d.machine)
   const runs = new Map<string, LabRun>()
   const invalid = new Set<string>()
   for (const run of d.runs) {
-    if (pending(run) || runs.has(run.id) || !validRun(run, d.machine)) invalid.add(run.id)
+    if (pending(run) || projectRunIds.has(run.id) || !validRun(run, d, hash)) invalid.add(run.id)
+    projectRunIds.add(run.id)
     runs.set(run.id, run)
   }
   if (invalid.size) {
@@ -197,12 +273,18 @@ function validateLinks(d: Desk, tainted: boolean) {
   }
   const ids = new Set<string>(),
     requests = new Set<string>()
+  const meta = quantities(d.machine.kind)
   for (const [i, row] of d.lab.records.entries()) {
+    if (Object.keys(meta).some((k) => !Object.hasOwn(row.quantities, k))) {
+      tainted = true
+      row.quantities = { ...meta, ...row.quantities }
+    }
     const r = runs.get(row.runId)
     if (
       !r ||
       r.snapshot.analysis !== 'steady' ||
       row.runId !== row.run.id ||
+      row.id !== row.runId + '-' + row.sequence ||
       invalid.has(row.runId) ||
       !steadyResult.optional().safeParse(row.run.result).success ||
       digest(row.run) !== digest(r) ||
@@ -210,7 +292,7 @@ function validateLinks(d: Desk, tainted: boolean) {
       requests.has(row.requestId) ||
       row.sequence !== i + 1 ||
       row.experiment !== d.lab.experiment ||
-      (row.valid && r.status !== 'success')
+      !validObservation(d.machine, row)
     ) {
       tainted = true
       row.run.status = 'failed'
@@ -233,7 +315,29 @@ function validateLinks(d: Desk, tainted: boolean) {
  * deduplicated by SHA-256. No imported path is ever passed to the filesystem. */
 export function encodeProject(work: Workspace): Uint8Array {
   if (work.readOnly) throw new Error('此项目是只读副本，不能覆盖原文件。')
+  // Parse a detached copy of the bookkeeping. z.unknown() retains the
+  // underlying read-only result buffers, avoiding a clone of every mesh.
+  const checked = workspaceSchema.safeParse(work)
+  if (!checked.success) throw new Error('项目数据不完整，未替换原文件。请检查草稿与记录。')
+  const { library, sessions, active } = checked.data
+  const projectRunIds = new Set<string>()
+  if (
+    (active && !Object.hasOwn(sessions, active)) ||
+    new Set(library.map(machineKey)).size !== library.length
+  )
+    throw new Error('设备清单或当前项目引用错误，未替换原文件。')
+  for (const [key, entry] of Object.entries(sessions)) {
+    const machine = lookup(library, key)
+    if (
+      !machine ||
+      key !== machineKey(entry.machine) ||
+      digest(machine) !== digest(entry.machine) ||
+      !validateLinks(entry as Desk, false, projectRunIds)
+    )
+      throw new Error('运行、设备或测点质量校验未通过，未替换原文件。请核对 ' + key + ' 的记录及量程。')
+  }
   const blocks: Zippable = {}
+  let entries = 1
   let total = 0
   const data = JSON.parse(
     JSON.stringify(work, (_key, value) => {
@@ -242,6 +346,7 @@ export function encodeProject(work: Workspace): Uint8Array {
         const hash = digestBytes(bytes)
         const name = 'data/' + hash + '.bin'
         if (!blocks[name]) {
+          if (++entries > maxEntries || bytes.length > maxBlock) throw new Error('场数据分块过多或过大。')
           total += bytes.length
           blocks[name] = [bytes, { level: 0 }]
         }
@@ -251,8 +356,6 @@ export function encodeProject(work: Workspace): Uint8Array {
     }),
   )
   if (total > maxBytes) throw new Error('场数据超过 512 MiB，请先导出历史场或减少扫描帧。')
-  if (!workspaceSchema.safeParse(data).success)
-    throw new Error('项目数据不完整，未替换原文件。请检查草稿与记录。')
   const bytes = strToU8(
     JSON.stringify({
       format,
@@ -267,13 +370,66 @@ export function encodeProject(work: Workspace): Uint8Array {
   if (bytes.length > maxManifest || total + bytes.length > maxBytes)
     throw new Error('项目过大，请分批导出记录。')
   const file = zipSync({ ...blocks, 'project.json': bytes }, { level: 3 })
+  if (file.length > maxBytes) throw new Error('项目文件超过 512 MiB。')
   return file
+}
+
+/** Restore immutable frame buffers once per block. Content pointers are valid
+ * only for the five typed arrays of a stored field, never for user metadata. */
+function restoreBlocks(data: unknown, files: Record<string, Uint8Array>) {
+  const cache = new Map<string, Float64Array | Uint32Array>()
+  const fields: Record<string, string> = { xy: 'f64', az: 'f64', b: 'f64', tri: 'u32', tags: 'u32' }
+  const path: string[] = []
+  function visit(node: unknown): unknown {
+    if (!node || typeof node !== 'object') return node
+    if (Object.hasOwn(node, '$binary')) {
+      const { $binary: hash, type } = node as Record<string, unknown>
+      if (
+        path.length !== 8 ||
+        path[0] !== 'sessions' ||
+        path[2] !== 'runs' ||
+        path[4] !== 'result' ||
+        path[5] !== 'frames' ||
+        !Object.hasOwn(fields, path[7]) ||
+        type !== fields[path[7]] ||
+        typeof hash !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(hash) ||
+        Object.keys(node).length !== 2
+      )
+        throw new Error('项目含有无效的二进制场数据引用。')
+      const previous = cache.get(hash)
+      if (previous) {
+        if ((type === 'f64') !== previous instanceof Float64Array) throw new Error('场数据类型冲突。')
+        return previous
+      }
+      const source = files['data/' + hash + '.bin']
+      if (!source || source.length % (type === 'f64' ? 8 : 4) !== 0)
+        throw new Error('场数据文件缺失或长度非法。请使用完整的项目副本。')
+      if (digestBytes(source) !== hash) throw new Error('场数据 SHA-256 校验失败。')
+      const buffer =
+        source.byteOffset === 0 && source.length === source.buffer.byteLength
+          ? source.buffer
+          : source.slice().buffer
+      const view = type === 'f64' ? new Float64Array(buffer) : new Uint32Array(buffer)
+      cache.set(hash, view)
+      return view
+    }
+    const object = node as Record<string, unknown>
+    for (const key of Object.keys(object)) {
+      path.push(key)
+      object[key] = visit(object[key])
+      path.pop()
+    }
+    return node
+  }
+  visit(data)
+  if (cache.size + 1 !== Object.keys(files).length) throw new Error('项目包含未被引用的场数据文件。')
 }
 
 export function decodeProject(bytes: Uint8Array): Workspace {
   if (bytes.byteLength > maxBytes) throw new Error('项目文件超过 512 MiB。')
   let total = 0
-  const seen = new Set<string>()
+  const seen = new Map<string, number>()
   let files: Record<string, Uint8Array>
   try {
     files = unzipSync(bytes, {
@@ -283,44 +439,53 @@ export function decodeProject(bytes: Uint8Array): Workspace {
         total += entry.originalSize
         if (
           seen.has(entry.name) ||
-          seen.size >= 6000 ||
+          seen.size >= maxEntries ||
+          !Number.isSafeInteger(entry.originalSize) ||
+          entry.originalSize <= 0 ||
+          !Number.isSafeInteger(entry.size) ||
+          entry.size <= 0 ||
+          (entry.compression === 0 && entry.originalSize !== entry.size) ||
           total > maxBytes ||
-          (manifest && entry.originalSize > maxManifest)
+          entry.originalSize > (manifest ? maxManifest : maxBlock)
         )
           throw new Error()
-        seen.add(entry.name)
+        seen.set(entry.name, entry.originalSize)
         return true
       },
     })
+    for (const [name, length] of seen) if (files[name]?.byteLength !== length) throw new Error()
   } catch {
     throw new Error('项目文件损坏、超出容量或含未许可的附加文件。')
   }
   if (!files['project.json']) throw new Error('项目缺少清单文件。')
-  const raw = parseDocument(strFromU8(files['project.json']), maxManifest)
+  const raw = parseDocument(
+    new TextDecoder('utf-8', { fatal: true }).decode(files['project.json']),
+    maxManifest,
+  )
   const envelope = z
     .object({
       format: z.literal(format),
       version: z.number().int().positive(),
-      data: z.unknown(),
-      sha256: z.string(),
+      data: z.record(z.string(), z.unknown()),
+      sha256: z.string().regex(/^[0-9a-f]{64}$/),
     })
     .safeParse(raw)
   if (!envelope.success) throw new Error('无法识别此项目的关键格式。')
   const container = envelope.data
   const corrupt = digest(container.data) !== container.sha256
-  const verified = new Set<string>()
-  const decoded = JSON.parse(JSON.stringify(container.data), (_key, node) => {
-    if (!node || typeof node !== 'object' || !Object.hasOwn(node, '$binary')) return node
-    const hash = node.$binary
-    const source = files['data/' + hash + '.bin']
-    if (!source || !['f64', 'u32'].includes(node.type) || source.length % (node.type === 'f64' ? 8 : 4) !== 0)
-      throw new Error('场数据文件缺失或长度非法。请使用完整的项目副本。')
-    if (!verified.has(hash) && digestBytes(source) !== hash) throw new Error('场数据 SHA-256 校验失败。')
-    verified.add(hash)
-    const buffer = source.slice().buffer
-    return node.type === 'f64' ? new Float64Array(buffer) : new Uint32Array(buffer)
-  })
-  const parsed = workspaceSchema.safeParse(decoded)
+  restoreBlocks(container.data, files)
+  let parsed = workspaceSchema.safeParse(container.data)
+  if (!parsed.success && container.version > version) {
+    // For a future format, ignore only additive keys. Missing or incompatible
+    // required fields remain errors. The projected data cannot be saved.
+    for (const issue of parsed.error.issues) {
+      if (issue.code !== 'unrecognized_keys') continue
+      let target: Record<string, unknown> = container.data
+      for (const key of issue.path) target = target[String(key)] as Record<string, unknown>
+      for (const key of issue.keys) delete target[key]
+    }
+    parsed = workspaceSchema.safeParse(container.data)
+  }
   if (!parsed.success)
     throw new Error('项目关键字段损坏或缺失。请检查 ' + parsed.error.issues[0].path.join('.'))
   const w = project(parsed.data.library)
@@ -333,6 +498,7 @@ export function decodeProject(bytes: Uint8Array): Workspace {
   }
   const local = builtins()
   const keys = new Set<string>()
+  const projectRunIds = new Set<string>()
   for (const m of w.library) {
     const key = machineKey(m)
     if (keys.has(key)) throw new Error('项目设备标识重复。')
@@ -341,8 +507,12 @@ export function decodeProject(bytes: Uint8Array): Workspace {
   }
   for (const [key, entry] of Object.entries(parsed.data.sessions)) {
     const d = entry as Desk
-    if (key !== machineKey(d.machine) || !lookup(w.library, key))
-      throw new Error('项目中的设备或修订引用无效。')
+    if (key !== machineKey(d.machine)) throw new Error('项目中的设备或修订引用无效。')
+    if (!lookup(w.library, key)) {
+      w.library.push(d.machine)
+      w.readOnly = true
+      w.warnings.push(key + ' 在设备目录中缺失，仅按保存的设备快照只读展示。')
+    }
     const current = lookup(local, key)
     const check = inspect(d.machine)
     d.restrictions = check.restricted
@@ -351,7 +521,7 @@ export function decodeProject(bytes: Uint8Array): Workspace {
       d.restrictions.assembly = '设备清单不完整。'
       w.warnings.push(d.readOnlyReason)
     }
-    if (!validateLinks(d, corrupt || digest(lookup(w.library, key)) !== digest(d.machine))) {
+    if (!validateLinks(d, corrupt || digest(lookup(w.library, key)) !== digest(d.machine), projectRunIds)) {
       w.warnings.push(d.readOnlyReason!)
       w.readOnly = true
     }
@@ -361,8 +531,7 @@ export function decodeProject(bytes: Uint8Array): Workspace {
     ) {
       w.warnings.push(key + ' 保存时的模型或求解器不同。历史保留原值，新计算使用当前内核。')
     }
-    if (d.reviewId && !d.lab.records.some((row) => row.id === d.reviewId)) delete d.reviewId
-    if (d.reviewRunId && !d.runs.some((r) => r.id === d.reviewRunId)) delete d.reviewRunId
+    if (restoreViews(d)) w.warnings.push(key + ' 的视图或采样位置无效，已恢复安全的默认显示。')
     for (const [field, u] of Object.entries(d.units)) {
       const spec = d.machine.fields.find((f) => f.key === field)
       if (!spec || !unitOptions(spec.unit).includes(u)) delete d.units[field]
