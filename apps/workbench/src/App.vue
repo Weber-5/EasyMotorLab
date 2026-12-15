@@ -60,6 +60,7 @@ const FieldView = defineAsyncComponent(() => import('./field/FieldView.vue'))
 const ReportView = defineAsyncComponent(() => import('./reports/ReportView.vue'))
 const MigrationView = defineAsyncComponent(() => import('./migration/MigrationView.vue'))
 const PresetView = defineAsyncComponent(() => import('./ui/PresetView.vue'))
+const Guide = defineAsyncComponent(() => import('./ui/Guide.vue'))
 const tabs = [
   { id: 'assembly', label: '三维结构', icon: Boxes },
   { id: 'field', label: '二维磁场', icon: Magnet },
@@ -284,6 +285,10 @@ async function saveBefore(next: () => void) {
 function goHome() {
   home.value = true
   close()
+}
+function goFromGuide(view: ViewId) {
+  close()
+  openPage(view)
 }
 function openNext() {
   if (!opening.value) return
@@ -884,34 +889,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
     </Dialog>
     <Dialog
       v-if="panel === 'help'"
+      wide
       title="操作指南"
       subtitle="EasyMotorLab 1.0 · 电机学交互示教与虚拟实验平台"
       @close="close"
     >
-      <div class="guide-page">
-        <h3>先预测，再记录，最后解释</h3>
-        <p>
-          选择设备，拖动模型或点击部件树。拆装、隐藏和剖切只改变画面。用方向键旋转、加减号缩放、Home 复位。
-        </p>
-        <p>
-          在二维磁场页设置给定电流，点击计算磁场。磁力线是等磁矢势线，颜色表示单元磁密。静磁快照不能代替带载稳态测量。
-        </p>
-        <p>
-          在电路页核对接法与量纲后计算稳态。点击等效元件可以反查实物或磁路。已知功角和相序时仍要区分电角、机械角和时间相位。
-        </p>
-        <p>
-          在模拟实验室填写预测，核对虚拟接线、锁定变量与仪表。检查通过后启动实验，改变自变量，提交并重算，再记录数据。选择历史记录可回看仪表和电路。
-        </p>
-        <h3>快捷操作</h3>
-        <p>
-          Ctrl + 1 至 4 切换页签，Ctrl + Enter 提交工况，Ctrl + S 保存项目，Ctrl + O 打开项目。Tab
-          移到下一个控件，Esc 退出对话框。F6 切换操作区，Shift + F6 反向切换，F8 折叠或展开属性栏。
-        </p>
-        <h3>模型范围</h3>
-        <p>
-          合成教学设备仅用于虚拟实验。没有实机校准数据，不提供实物接线、操作或保护依据。更改几何后，电气参数仍需独立给定。
-        </p>
-      </div>
+      <Guide :work="work" :home="home" @enter="enter" @go="goFromGuide" />
     </Dialog>
     <Dialog v-if="closing" title="退出前保存项目？" @close="closing = false">
       <p>当前项目有未保存的内容，共有 {{ totals.records }} 条实验记录和 {{ totals.drafts }} 份未提交草稿。</p>

@@ -425,15 +425,11 @@
   justify-content: space-between;
   gap: 10px;
 }
-.settings p,
-.guide-page p {
+.settings p {
   margin: 5px 0 16px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.75;
-}
-.guide-page h3 {
-  color: var(--blue);
 }
 @media (min-width: 1600px) {
   .workbench:not(.collapsed) {

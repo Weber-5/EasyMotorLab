@@ -176,6 +176,41 @@ def authoring(page,folder):
     button(page,'确认接入').click()
     expect(page.locator('.machine-label')).to_have_text('课堂六极电机')
 
+def lessons(page,folder):
+    button(page,'操作指南').press('Enter')
+    modal=page.locator('dialog[open]')
+    expect(modal).to_contain_text('第一次做实验',timeout=1600)
+    expect(modal.locator('.lesson-select option')).to_have_count(6)
+    for kind,name in [('dc','直流机工作特性'),('im','异步机负载特性'),('sm','同步机 V 形曲线'),('transformer','变压器空载特性')]:
+        modal.get_by_label('选择导学设备').select_option(key(kind))
+        expect(modal.locator('.lesson-card')).to_contain_text(name)
+        expect(modal.locator('.worked')).to_have_count(0)
+    button(modal,'打开所选设备').click()
+    expect(page.locator('canvas[data-ready=true]')).to_be_visible()
+    tab(page,'lab')
+    button(page,'检查实验').click()
+    button(page,'启动实验').click()
+    button(page,'记录数据').click()
+    param(page,'voltage').fill('145.34')
+    commit(page)
+    button(page,'记录数据').click()
+    button(page,'回看测点 1').click()
+    page.keyboard.press('F1')
+    expect(modal.locator('.worked')).to_contain_text('记录 #1')
+    expect(modal.locator('.worked')).to_contain_text('2200 Ω')
+    screen(page,'edge-guide')
+    button(modal,'文件与预设').click()
+    expect(modal).to_contain_text('.emlab')
+    button(modal,'键盘操作').click()
+    expect(modal).to_contain_text('F8')
+    page.keyboard.press('Escape')
+    button(page.locator('.context'),'退出回看').click()
+    page.keyboard.press('F1')
+    expect(modal.locator('.worked')).to_contain_text('记录 #2')
+    expect(button(modal,'进入模拟实验室')).to_be_enabled()
+    button(modal,'进入模拟实验室').click()
+    expect(param(page,'voltage')).to_have_value('145.34')
+
 def migration(page,folder):
     button(page,'导入设备').click()
     button(page,'只读迁移旧配置').click()
@@ -365,7 +400,7 @@ def recovery(page,folder):
 
 def main():
     parser=ArgumentParser(description=__doc__)
-    checks=[empty_library,pending_edits,library,authoring,migration,editing,dependencies,storage,simultaneous,recovery]
+    checks=[empty_library,pending_edits,library,authoring,lessons,migration,editing,dependencies,storage,simultaneous,recovery]
     parser.add_argument('--only',choices=[f.__name__ for f in checks])
     args=parser.parse_args()
     folder=OUT/('edge-'+uuid4().hex[:10])
