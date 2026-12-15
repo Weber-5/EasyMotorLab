@@ -29,3 +29,21 @@ test('Az contours exclude zero field, B cap does not mutate results, coordinates
   assert.ok(Math.abs(box.mmX(box.px(103)) - 103) < 1e-8)
   assert.ok(Math.abs(box.mmY(box.py(-67)) + 67) < 1e-8)
 })
+
+test('the actual Vue compiler accepts the interaction handlers and typed template expressions', async () => {
+  const { parse, compileScript, compileTemplate } = await import('vue/compiler-sfc')
+  for (const name of ['FieldView', 'Readout']) {
+    const filename = name + '.vue'
+    const source = readFileSync(new URL('../src/field/' + filename, import.meta.url), 'utf8')
+    const { descriptor, errors } = parse(source, { filename })
+    assert.deepEqual(errors, [])
+    const { bindings } = compileScript(descriptor, { id: name })
+    const template = compileTemplate({
+      source: descriptor.template!.content,
+      id: name,
+      filename,
+      compilerOptions: { bindingMetadata: bindings, expressionPlugins: ['typescript'] },
+    })
+    assert.deepEqual(template.errors, [])
+  }
+})

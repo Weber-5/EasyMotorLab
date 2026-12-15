@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, onBeforeUnmount, watch, watchEffect } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount, watch, watchEffect, toRaw } from 'vue'
 import {
   CirclePlay,
   RotateCw,
@@ -19,7 +19,7 @@ import { scanAngles, withAngle, type FieldSequence, type ScanSpec } from './comp
 import { makeSection, type Section } from './section'
 import { draw, range, scaleColors, screen, type Layers } from './drawing'
 import { locate } from './sampling'
-import { fieldRecord, sampleCSV } from './record'
+import { fieldRecord } from './record'
 import Readout from './Readout.vue'
 
 const props = defineProps<{
@@ -40,7 +40,7 @@ const emit = defineEmits<{
   edit: [key: string, value: string | number]
   cancel: [id: string]
   run: [scan?: ScanSpec]
-  samples: [name: string, csv: string]
+  samples: []
 }>()
 
 const kind = computed(() => props.machine.kind)
@@ -95,7 +95,9 @@ const frames = computed(() =>
 const frameIndex = computed<number>(() =>
   Number.isSafeInteger(props.state.frame) && frames.value[props.state.frame] ? props.state.frame : 0,
 )
-const frame = computed(() => frames.value[frameIndex.value])
+// Completed frame data is immutable. Track frame replacement once rather
+// than running Vue dependency tracking on every element in the mesh.
+const frame = computed(() => toRaw(frames.value[frameIndex.value]))
 const frameInput = computed(() =>
   frame.value?.angleDeg === undefined ? props.input : withAngle(props.input, frame.value.angleDeg),
 )
@@ -128,7 +130,7 @@ watch(
 const record = computed(() => {
   if (!frame.value) return
   try {
-    return fieldRecord(props.run, props.state)
+    return fieldRecord(toRaw(props.run), props.state)
   } catch {
     return undefined
   }
@@ -242,6 +244,10 @@ function pause() {
 function move(i: number) {
   props.state.frame = (i + frames.value.length) % frames.value.length
 }
+function seek(i: number) {
+  pause()
+  move(i)
+}
 function play() {
   if (playing.value) {
     pause()
@@ -268,7 +274,7 @@ function submit() {
   if (!blocked.value) emit('run', scanMode.value ? { ...scan.value } : undefined)
 }
 function exportSamples() {
-  if (record.value) emit('samples', 'field-' + (frameIndex.value + 1) + '.csv', sampleCSV(record.value))
+  if (record.value) emit('samples')
 }
 const sources = computed(() => {
   const map: Record<string, string> = {
@@ -496,27 +502,13 @@ const number = (v: number) => Number(v.toFixed(props.digits))
         </div>
       </div>
       <div v-if="frames.length > 1" class="playback">
-        <button
-          class="icon"
-          aria-label="上一帧"
-          @click="
-            pause()
-            move(frameIndex - 1)
-          "
-        >
+        <button class="icon" aria-label="上一帧" @click="seek(frameIndex - 1)">
           <ChevronLeft :size="17" />
         </button>
         <button class="icon" :aria-label="playing ? '暂停' : '播放'" @click="play">
           <Pause v-if="playing" :size="16" /><Play v-else :size="16" />
         </button>
-        <button
-          class="icon"
-          aria-label="下一帧"
-          @click="
-            pause()
-            move(frameIndex + 1)
-          "
-        >
+        <button class="icon" aria-label="下一帧" @click="seek(frameIndex + 1)">
           <ChevronRight :size="17" />
         </button>
         <input
@@ -526,10 +518,7 @@ const number = (v: number) => Number(v.toFixed(props.digits))
           aria-label="扫描帧"
           step="1"
           :value="frameIndex"
-          @input="
-            pause()
-            move(+($event.target as HTMLInputElement).value)
-          "
+          @input="seek(+($event.target as HTMLInputElement).value)"
         />
         <span
           >{{ frameIndex + 1 }} / {{ frames.length }} 帧 · 机械角 {{ number(frame.angleDeg!) }}° ·

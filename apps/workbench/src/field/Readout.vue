@@ -170,6 +170,10 @@ const errorToRef = computed(() =>
 )
 const page = ref(0)
 const pageSize = 24
+function selectRow(i: number) {
+  emit('point', page.value * pageSize + i)
+  table.value?.close()
+}
 const pages = computed(() => Math.ceil(r.value.samples.length / pageSize))
 watch(pages, () => {
   page.value = 0
@@ -378,12 +382,7 @@ function openTable() {
           <tbody>
             <tr v-for="(v, i) in r.samples.slice(page * pageSize, (page + 1) * pageSize)" :key="i">
               <td>
-                <button
-                  @click="
-                    emit('point', page * pageSize + i)
-                    table?.close()
-                  "
-                >
+                <button @click="selectRow(i)">
                   {{ page * pageSize + i + 1 }}
                 </button>
               </td>

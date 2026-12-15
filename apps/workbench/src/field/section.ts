@@ -84,10 +84,10 @@ export function makeSection(kind: SectionKind, input: Input): Section {
         label,
         material: 'copper',
         mu: p.muAir,
-        amp: direction * w.turns * source,
+        amp: source === 0 ? 0 : direction * w.turns * source,
         winding: id,
         direction,
-        slot,
+        ...(slot === undefined ? {} : { slot }),
       }) - 1
     )
   }
