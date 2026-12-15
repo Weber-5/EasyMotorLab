@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="445" viewBox="0 0 1040 445" role="img" aria-label="凸极同步电动机相量图，0.8 A 励磁。左图电压首尾相加，右图电流按正交轴分解。">
+<title>凸极同步电动机相量图，0.8 A 励磁。左图电压首尾相加，右图电流按正交轴分解。</title>
+<defs><marker id="arr0" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#142e4d"/></marker><marker id="arr1" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#145bc1"/></marker><marker id="arr2" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#007b69"/></marker><marker id="arr3" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#ad4b0a"/></marker><marker id="arr4" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#52687f"/></marker><marker id="arr5" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#adbdce"/></marker><marker id="arr6" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#7942af"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fc"/>
+<g font-family="Arial,Microsoft YaHei,Noto Sans SC,sans-serif" fill="#142e4d" stroke-linecap="round" stroke-linejoin="round">
+<text x="23" y="38" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">A   端电压的构造  /  V</text>
+<text x="632" y="38" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">B   电流的正交分解  /  A</text>
+<text x="24" y="72" text-anchor="start" fill="#52687f" font-size="19" font-weight="500">电动机惯例，U 超前 E₀，δ = 14.56°</text>
+<text x="630" y="72" text-anchor="start" fill="#52687f" font-size="18" font-weight="500">每条轴分别按本图的电流尺度绘制</text>
+<path d="M606 24L606 416" fill="none" stroke="#adbdce" stroke-width="1.3"  />
+<path d="M29 150L584 150" fill="none" stroke="#adbdce" stroke-width="1.5" stroke-dasharray="8 4" />
+<path d="M56 98L56 328" fill="none" stroke="#adbdce" stroke-width="1.5" stroke-dasharray="8 4" />
+<path d="M56 150L536.471 150" fill="none" stroke="#145bc1" stroke-width="3.9"  marker-end="url(#arr1)"/>
+<text x="534" y="132" text-anchor="middle" fill="#145bc1" font-size="23" font-weight="500">U</text>
+<path d="M56 150L361.228 229.297" fill="none" stroke="#ad4b0a" stroke-width="3"  marker-end="url(#arr3)"/>
+<path d="M361.228 229.297L369.245 237.69899999999998" fill="none" stroke="#142e4d" stroke-width="3"  marker-end="url(#arr0)"/>
+<path d="M369.245 237.69899999999998L504.555 272.852" fill="none" stroke="#7942af" stroke-width="3"  marker-end="url(#arr6)"/>
+<path d="M504.555 272.852L536.471 149.99999999999997" fill="none" stroke="#007b69" stroke-width="3"  marker-end="url(#arr2)"/>
+<circle cx="56" cy="150" r="3.6" fill="#142e4d" stroke="#142e4d" stroke-width="1.3"/>
+<text x="40" y="141" text-anchor="middle" fill="#52687f" font-size="16" font-weight="500">O</text>
+<path d="M139 150A83 83 0 0 1 136.34 170.87" fill="none" stroke="#142e4d" stroke-width="1.8"  />
+<text x="161" y="171" text-anchor="middle" fill="#142e4d" font-size="21" font-weight="500">δ</text>
+<text x="221" y="222" text-anchor="middle" fill="#ad4b0a" font-size="24" font-weight="500">E₀</text>
+<text x="429" y="300" text-anchor="middle" fill="#7942af" font-size="21" font-weight="500">jXd Id</text>
+<text x="548" y="228" text-anchor="middle" fill="#007b69" font-size="19" font-weight="500">jXq Iq</text>
+<path d="M365 235L325 280H291" fill="none" stroke="#52687f" stroke-width="1.4"  />
+<text x="284" y="286" text-anchor="end" fill="#142e4d" font-size="19" font-weight="500">Ra I</text>
+<text x="300" y="373" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="500">E₀   +   Ra I   +   jXd Id   +   jXq Iq   =   U</text>
+<text x="300" y="406" text-anchor="middle" fill="#52687f" font-size="17.5" font-weight="500">压降箭头依次首尾相接，端点必须落在 U 的箭头处。</text>
+<path d="M658 131L1009 131" fill="none" stroke="#adbdce" stroke-width="1.6" stroke-dasharray="8 4" />
+<path d="M677 121L1018 209" fill="none" stroke="#adbdce" stroke-width="1.8" stroke-dasharray="6 5" />
+<path d="M731 79L652 382" fill="none" stroke="#adbdce" stroke-width="1.8" stroke-dasharray="6 5" />
+<text x="1008" y="236" text-anchor="middle" fill="#52687f" font-size="20" font-weight="500">q</text>
+<text x="645" y="395" text-anchor="middle" fill="#52687f" font-size="20" font-weight="500">d</text>
+<text x="692" y="121" text-anchor="middle" fill="#52687f" font-size="16" font-weight="500">O</text>
+<path d="M956.969 193.34300000000002L918.345 342.014" fill="none" stroke="#7942af" stroke-width="1.7" stroke-dasharray="6 5" />
+<path d="M678.376 279.671L918.345 342.014" fill="none" stroke="#007b69" stroke-width="1.7" stroke-dasharray="6 5" />
+<path d="M717 131L956.969 193.34300000000002" fill="none" stroke="#007b69" stroke-width="3.3"  marker-end="url(#arr2)"/>
+<path d="M717 131L678.376 279.671" fill="none" stroke="#7942af" stroke-width="3.3"  marker-end="url(#arr6)"/>
+<path d="M717 131L918.345 342.014" fill="none" stroke="#142e4d" stroke-width="3.4"  marker-end="url(#arr0)"/>
+<circle cx="717" cy="131" r="3.7" fill="#142e4d" stroke="#142e4d" stroke-width="1.3"/>
+<text x="885" y="155" text-anchor="middle" fill="#007b69" font-size="23" font-weight="500">Iq</text>
+<text x="669" y="217" text-anchor="middle" fill="#7942af" font-size="23" font-weight="500">Id</text>
+<text x="949" y="357" text-anchor="middle" fill="#142e4d" font-size="24" font-weight="500">I</text>
+<path d="M801 131A84 84 0 0 1 775 191.8" fill="none" stroke="#52687f" stroke-width="1.7"  />
+<text x="810" y="195" text-anchor="middle" fill="#52687f" font-size="21" font-weight="500">φ</text>
+<text x="817" y="402" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="500">I = Id + Iq</text>
+</g>
+</svg>

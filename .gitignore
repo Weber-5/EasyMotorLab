@@ -30,3 +30,12 @@ __pycache__/
 *.pdb
 .DS_Store
 Thumbs.db
+
+# Local design-review copies with unverified image redistribution rights
+/docs/figures/concepts/
+/docs/EasyMotorLab-设计说明书.pdf
+# Generated from the reviewed source at build time
+/apps/workbench/src/generated/
+/apps/workbench/src-tauri/gen/
+/apps/workbench/test-results/
+*.emlab

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="483" viewBox="0 0 1040 483" role="img" aria-label="设计草案。四个教学页面共享业务状态。电路计算和场求解各有求解条件，发布前核对工况。">
+<title>设计草案。四个教学页面共享业务状态。电路计算和场求解各有求解条件，发布前核对工况。</title>
+<defs><marker id="arr0" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#142e4d"/></marker><marker id="arr1" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#145bc1"/></marker><marker id="arr2" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#007b69"/></marker><marker id="arr3" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#ad4b0a"/></marker><marker id="arr4" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#52687f"/></marker><marker id="arr5" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#adbdce"/></marker><marker id="arr6" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#7942af"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fc"/>
+<g font-family="Arial,Microsoft YaHei,Noto Sans SC,sans-serif" fill="#142e4d" stroke-linecap="round" stroke-linejoin="round">
+<rect x="26" y="20" width="237" height="76" fill="#fff" stroke="#c5d6e8" stroke-width="1.6" rx="12"/>
+<text x="144.5" y="51" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="660">三维结构</text>
+<text x="144.5" y="78" text-anchor="middle" fill="#52687f" font-size="16.6" font-weight="500">部件与装配关系</text>
+<path d="M144.5 96L144.5 134" fill="none" stroke="#145bc1" stroke-width="2"  marker-end="url(#arr1)"/>
+<path d="M158 134L158 98" fill="none" stroke="#007b69" stroke-width="2"  marker-end="url(#arr2)"/>
+<rect x="276" y="20" width="237" height="76" fill="#fff" stroke="#c5d6e8" stroke-width="1.6" rx="12"/>
+<text x="394.5" y="51" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="660">二维磁场</text>
+<text x="394.5" y="78" text-anchor="middle" fill="#52687f" font-size="16.6" font-weight="500">截面与场解</text>
+<path d="M394.5 96L394.5 134" fill="none" stroke="#145bc1" stroke-width="2"  marker-end="url(#arr1)"/>
+<path d="M408 134L408 98" fill="none" stroke="#007b69" stroke-width="2"  marker-end="url(#arr2)"/>
+<rect x="526" y="20" width="237" height="76" fill="#fff" stroke="#c5d6e8" stroke-width="1.6" rx="12"/>
+<text x="644.5" y="51" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="660">电路与相量</text>
+<text x="644.5" y="78" text-anchor="middle" fill="#52687f" font-size="16.6" font-weight="500">参考方向与矢量</text>
+<path d="M644.5 96L644.5 134" fill="none" stroke="#145bc1" stroke-width="2"  marker-end="url(#arr1)"/>
+<path d="M658 134L658 98" fill="none" stroke="#007b69" stroke-width="2"  marker-end="url(#arr2)"/>
+<rect x="776" y="20" width="237" height="76" fill="#fff" stroke="#c5d6e8" stroke-width="1.6" rx="12"/>
+<text x="894.5" y="51" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="660">模拟实验室</text>
+<text x="894.5" y="78" text-anchor="middle" fill="#52687f" font-size="16.6" font-weight="500">实验动作与读数</text>
+<path d="M894.5 96L894.5 134" fill="none" stroke="#145bc1" stroke-width="2"  marker-end="url(#arr1)"/>
+<path d="M908 134L908 98" fill="none" stroke="#007b69" stroke-width="2"  marker-end="url(#arr2)"/>
+<rect x="26" y="136" width="987" height="76" fill="#e7efff" stroke="#c5d6e8" stroke-width="1.6" rx="12"/>
+<text x="519.5" y="167" text-anchor="middle" fill="#145bc1" font-size="22" font-weight="660">设备状态与视图联动</text>
+<text x="519.5" y="194" text-anchor="middle" fill="#52687f" font-size="16.6" font-weight="500">设备标识  /  模型修订  /  工况  /  选中部件  /  结果来源</text>
+<path d="M180 212L180 253" fill="none" stroke="#145bc1" stroke-width="2"  marker-end="url(#arr1)"/>
+<path d="M180 332L180 380" fill="none" stroke="#007b69" stroke-width="2"  marker-end="url(#arr2)"/>
+<path d="M519 212L519 253" fill="none" stroke="#145bc1" stroke-width="2"  marker-end="url(#arr1)"/>
+<path d="M519 332L519 380" fill="none" stroke="#007b69" stroke-width="2"  marker-end="url(#arr2)"/>
+<path d="M859 212L859 253" fill="none" stroke="#145bc1" stroke-width="2"  marker-end="url(#arr1)"/>
+<path d="M859 332L859 380" fill="none" stroke="#007b69" stroke-width="2"  marker-end="url(#arr2)"/>
+<rect x="26" y="255" width="308" height="76" fill="#fff" stroke="#c5d6e8" stroke-width="1.6" rx="12"/>
+<text x="180" y="286" text-anchor="middle" fill="#145bc1" font-size="22" font-weight="660">资产与几何</text>
+<text x="180" y="313" text-anchor="middle" fill="#52687f" font-size="16.6" font-weight="500">部件树、材料、区域与接线</text>
+<rect x="365" y="255" width="308" height="76" fill="#fff" stroke="#c5d6e8" stroke-width="1.6" rx="12"/>
+<text x="519" y="286" text-anchor="middle" fill="#145bc1" font-size="22" font-weight="660">电气与机械模型</text>
+<text x="519" y="313" text-anchor="middle" fill="#52687f" font-size="16.6" font-weight="500">稳态工作点或动态轨迹</text>
+<rect x="705" y="255" width="308" height="76" fill="#fff" stroke="#c5d6e8" stroke-width="1.6" rx="12"/>
+<text x="859" y="286" text-anchor="middle" fill="#145bc1" font-size="22" font-weight="660">场求解与后处理</text>
+<text x="859" y="313" text-anchor="middle" fill="#52687f" font-size="16.6" font-weight="500">磁矢势、磁密、误差与适用范围</text>
+<rect x="26" y="381" width="987" height="76" fill="#def3ec" stroke="#c5d6e8" stroke-width="1.6" rx="12"/>
+<text x="519.5" y="412" text-anchor="middle" fill="#007b69" font-size="22" font-weight="660">按工况核验并归档</text>
+<text x="519.5" y="439" text-anchor="middle" fill="#52687f" font-size="16.6" font-weight="500">提交时冻结输入，返回时比对修订和物理假设。相同机型可以有不同工况。</text>
+</g>
+</svg>

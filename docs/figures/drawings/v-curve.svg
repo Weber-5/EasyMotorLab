@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="425" viewBox="0 0 1040 425" role="img" aria-label="同步电动机在轴上负载转矩固定时的电枢电流与励磁电流关系，离散采样，阴影处无功换向。">
+<title>同步电动机在轴上负载转矩固定时的电枢电流与励磁电流关系，离散采样，阴影处无功换向。</title>
+<defs><marker id="arr0" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#142e4d"/></marker><marker id="arr1" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#145bc1"/></marker><marker id="arr2" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#007b69"/></marker><marker id="arr3" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#ad4b0a"/></marker><marker id="arr4" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#52687f"/></marker><marker id="arr5" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#adbdce"/></marker><marker id="arr6" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#7942af"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fc"/>
+<g font-family="Arial,Microsoft YaHei,Noto Sans SC,sans-serif" fill="#142e4d" stroke-linecap="round" stroke-linejoin="round">
+<text x="27" y="39" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">A   定子电流随励磁电流变化</text>
+<text x="638" y="39" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">B   同一组采样点的无功功率</text>
+<rect x="80" y="67" width="479" height="261" fill="#fff" stroke="#d9e4f0" stroke-width="1" rx="0"/>
+<rect x="343.45000000000005" y="68" width="23.94999999999999" height="259" fill="#f5e6cd" stroke="none" stroke-width="0" rx="0"/>
+<path d="M80 328L559 328" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="70" y="335" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">2.4</text>
+<path d="M80 276L559 276" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="70" y="283" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">2.8</text>
+<path d="M80 223.99999999999997L559 223.99999999999997" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="70" y="230.99999999999997" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">3.2</text>
+<path d="M80 171.99999999999997L559 171.99999999999997" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="70" y="178.99999999999997" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">3.6</text>
+<path d="M80 120L559 120" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="70" y="127" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">4.0</text>
+<path d="M80 67.99999999999994L559 67.99999999999994" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="70" y="74.99999999999994" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">4.4</text>
+<path d="M80 328L80 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="80" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">0.7</text>
+<path d="M175.8 328L175.8 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="175.8" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">0.9</text>
+<path d="M271.6 328L271.6 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="271.6" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">1.1</text>
+<path d="M367.40000000000003 328L367.40000000000003 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="367.40000000000003" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">1.3</text>
+<path d="M463.20000000000005 328L463.20000000000005 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="463.20000000000005" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">1.5</text>
+<path d="M559 328L559 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="559" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">1.7</text>
+<text x="26" y="77" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">A</text>
+<text x="319.5" y="397" text-anchor="middle" fill="#142e4d" font-size="18" font-weight="500">励磁电流 If  /  A</text>
+<path d="M80.00 86.32 L127.90 147.58 L175.80 202.21 L223.70 248.14 L271.60 282.61 L295.55 294.56 L319.50 302.51 L343.45 306.23 L367.40 305.61 L415.30 291.69 L463.20 262.82 L511.10 222.21 L559.00 173.02" fill="none" stroke="#145bc1" stroke-width="3"  />
+<circle cx="80" cy="86.31795095454603" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="127.90000000000003" cy="147.58372030388048" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="175.8" cy="202.20910851465737" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="223.70000000000002" cy="248.1445388717633" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="271.6" cy="282.60564689541974" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="295.54999999999995" cy="294.5565121383772" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="319.5" cy="302.51442069588205" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="343.45000000000005" cy="306.23350909403337" r="6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="2.5"/>
+<circle cx="367.40000000000003" cy="305.60718566981967" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="415.29999999999995" cy="291.6888596961438" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="463.20000000000005" cy="262.81897482342936" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="511.1000000000001" cy="222.21432970420489" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<circle cx="559" cy="173.01787601933665" r="4.4" fill="white" stroke="#145bc1" stroke-width="2.5"/>
+<rect x="695" y="67" width="307" height="261" fill="#fff" stroke="#d9e4f0" stroke-width="1" rx="0"/>
+<rect x="863.85" y="68" width="15.350000000000023" height="259" fill="#f5e6cd" stroke="none" stroke-width="0" rx="0"/>
+<path d="M695 328L1002 328" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="685" y="335" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">-2000</text>
+<path d="M695 272L1002 272" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="685" y="279" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">-1000</text>
+<path d="M695 216L1002 216" fill="none" stroke="#52687f" stroke-width="2"  />
+<text x="685" y="223" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">0</text>
+<path d="M695 160L1002 160" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="685" y="167" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">1000</text>
+<path d="M695 104L1002 104" fill="none" stroke="#dae4ee" stroke-width="1.3"  />
+<text x="685" y="111" text-anchor="end" fill="#52687f" font-size="17" font-weight="500">2000</text>
+<path d="M695 328L695 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="695" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">0.7</text>
+<path d="M756.4 328L756.4 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="756.4" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">0.9</text>
+<path d="M817.8000000000001 328L817.8000000000001 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="817.8000000000001" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">1.1</text>
+<path d="M879.2 328L879.2 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="879.2" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">1.3</text>
+<path d="M940.6 328L940.6 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="940.6" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">1.5</text>
+<path d="M1002 328L1002 334" fill="none" stroke="#52687f" stroke-width="1.5"  />
+<text x="1002" y="356" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">1.7</text>
+<text x="643" y="72" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">var</text>
+<text x="848.5" y="397" text-anchor="middle" fill="#142e4d" font-size="18" font-weight="500">励磁电流 If  /  A</text>
+<path d="M695.00 92.79 L725.70 114.99 L756.40 136.92 L787.10 158.63 L817.80 180.17 L833.15 190.88 L848.50 201.56 L863.85 212.22 L879.20 222.84 L909.90 244.03 L940.60 265.13 L971.30 286.17 L1002.00 307.14" fill="none" stroke="#007b69" stroke-width="3"  />
+<circle cx="695" cy="92.78626500680693" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="725.7" cy="114.9928623732585" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="756.4" cy="136.92009366323498" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="787.1" cy="158.6298748256301" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="817.8000000000001" cy="180.16668658626264" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="833.15" cy="190.88083345320825" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="848.5" cy="201.56335240649253" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="863.85" cy="212.2171109183488" r="6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="2.5"/>
+<circle cx="879.2" cy="222.84462249960131" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="909.9" cy="244.02949179403785" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="940.6" cy="265.1327515898421" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="971.3000000000001" cy="286.1660587085098" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<circle cx="1002" cy="307.13869055915234" r="4.4" fill="white" stroke="#007b69" stroke-width="2.5"/>
+<path d="M342 294L284 226H206" fill="none" stroke="#52687f" stroke-width="1.45"  />
+<text x="210" y="212" text-anchor="start" fill="#ad4b0a" font-size="18" font-weight="500">1.25 A 时为 2.567 A</text>
+<text x="850" y="90" text-anchor="middle" fill="#007b69" font-size="18" font-weight="500">欠励</text>
+<text x="949" y="310" text-anchor="middle" fill="#007b69" font-size="18" font-weight="500">过励</text>
+</g>
+</svg>

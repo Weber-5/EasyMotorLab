@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="384" viewBox="0 0 1040 384" role="img" aria-label="同步电动机功率端口的定子相电压平衡与独立转子励磁回路。菱形表示依赖轴电流的相量压降。">
+<title>同步电动机功率端口的定子相电压平衡与独立转子励磁回路。菱形表示依赖轴电流的相量压降。</title>
+<defs><marker id="arr0" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#142e4d"/></marker><marker id="arr1" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#145bc1"/></marker><marker id="arr2" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#007b69"/></marker><marker id="arr3" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#ad4b0a"/></marker><marker id="arr4" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#52687f"/></marker><marker id="arr5" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#adbdce"/></marker><marker id="arr6" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#7942af"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fc"/>
+<g font-family="Arial,Microsoft YaHei,Noto Sans SC,sans-serif" fill="#142e4d" stroke-linecap="round" stroke-linejoin="round">
+<text x="28" y="36" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">A   定子每相 · 电流流入正端</text>
+<text x="700" y="36" text-anchor="start" fill="#007b69" font-size="21" font-weight="680">B   转子直流励磁</text>
+<path d="M672 20L672 339" fill="none" stroke="#adbdce" stroke-width="1.3"  />
+<path d="M72 131H172 M244 131H313 M397 131H468 M552 131H590V168 M590 230V268H72" fill="none" stroke="#142e4d" stroke-width="2.4"  />
+<path d="M93 107L156 107" fill="none" stroke="#145bc1" stroke-width="2.8"  marker-end="url(#arr1)"/>
+<text x="120" y="90" text-anchor="middle" fill="#145bc1" font-size="21" font-weight="500">I</text>
+<rect x="172" y="120" width="72" height="22" fill="white" stroke="#142e4d" stroke-width="2.5" rx="0"/>
+<text x="208" y="105" text-anchor="middle" fill="#142e4d" font-size="21" font-weight="500">Ra</text>
+<path d="M313 131l42 -26 42 26 -42 26z" fill="white" stroke="#7942af" stroke-width="2.8"  />
+<text x="340" y="138" text-anchor="middle" fill="#7942af" font-size="19" font-weight="500">+</text>
+<text x="370" y="138" text-anchor="middle" fill="#7942af" font-size="20" font-weight="500">−</text>
+<text x="355" y="86" text-anchor="middle" fill="#7942af" font-size="22" font-weight="500">jXd Id</text>
+<path d="M468 131l42 -26 42 26 -42 26z" fill="white" stroke="#007b69" stroke-width="2.8"  />
+<text x="495" y="138" text-anchor="middle" fill="#007b69" font-size="19" font-weight="500">+</text>
+<text x="525" y="138" text-anchor="middle" fill="#007b69" font-size="20" font-weight="500">−</text>
+<text x="510" y="86" text-anchor="middle" fill="#007b69" font-size="22" font-weight="500">jXq Iq</text>
+<circle cx="590" cy="199" r="31" fill="white" stroke="#ad4b0a" stroke-width="2.6"/>
+<text x="590" y="194" text-anchor="middle" fill="#ad4b0a" font-size="20" font-weight="500">+</text>
+<text x="590" y="219" text-anchor="middle" fill="#ad4b0a" font-size="23" font-weight="500">−</text>
+<text x="635" y="205" text-anchor="start" fill="#ad4b0a" font-size="21" font-weight="500">E₀</text>
+<circle cx="72" cy="131" r="5" fill="#fff" stroke="#142e4d" stroke-width="2.5"/>
+<circle cx="72" cy="268" r="5" fill="#fff" stroke="#142e4d" stroke-width="2.5"/>
+<text x="72" y="109" text-anchor="middle" fill="#142e4d" font-size="20" font-weight="500">+</text>
+<text x="72" y="295" text-anchor="middle" fill="#142e4d" font-size="21" font-weight="500">−</text>
+<path d="M46 133L46 264" fill="none" stroke="#145bc1" stroke-width="2.8"  marker-end="url(#arr1)"/>
+<text x="29" y="203" text-anchor="middle" fill="#145bc1" font-size="21" font-weight="500">U</text>
+<text x="345" y="320" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="500">U = E₀ + Ra I + jXd Id + jXq Iq</text>
+<path d="M749 131H784 M856 131H904 M976 131H1002V268H749V230 M749 168V131" fill="none" stroke="#142e4d" stroke-width="2.4"  />
+<circle cx="749" cy="199" r="31" fill="white" stroke="#ad4b0a" stroke-width="2.6"/>
+<text x="749" y="194" text-anchor="middle" fill="#ad4b0a" font-size="20" font-weight="500">+</text>
+<text x="749" y="219" text-anchor="middle" fill="#ad4b0a" font-size="23" font-weight="500">−</text>
+<text x="704" y="205" text-anchor="end" fill="#ad4b0a" font-size="21" font-weight="500">Uf</text>
+<rect x="784" y="120" width="72" height="22" fill="white" stroke="#007b69" stroke-width="2.5" rx="0"/>
+<text x="820" y="105" text-anchor="middle" fill="#007b69" font-size="21" font-weight="500">Rf</text>
+<path d="M904 131 a9 11 0 0 1 18 0 a9 11 0 0 1 18 0 a9 11 0 0 1 18 0 a9 11 0 0 1 18 0 " fill="none" stroke="#007b69" stroke-width="2.8"  />
+<text x="940" y="105" text-anchor="middle" fill="#007b69" font-size="21" font-weight="500">Lf</text>
+<path d="M959 268L895 268" fill="none" stroke="#007b69" stroke-width="2.7"  marker-end="url(#arr2)"/>
+<text x="926" y="250" text-anchor="middle" fill="#007b69" font-size="21" font-weight="500">If</text>
+<text x="851" y="320" text-anchor="middle" fill="#142e4d" font-size="21" font-weight="500">Uf = Rf If + dλf/dt</text>
+<text x="519" y="362" text-anchor="middle" fill="#52687f" font-size="18.5" font-weight="500">菱形表示由电枢电流投影决定的压降。A 与 B 通过主磁场耦合，端子不直接相连。</text>
+</g>
+</svg>

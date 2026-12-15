@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="565" viewBox="0 0 1040 565" role="img" aria-label="四极凸极与两极隐极转子横截面结构识别图。角度以正 x 轴为基准，q 超前 d 轴九十度电角。">
+<title>四极凸极与两极隐极转子横截面结构识别图。角度以正 x 轴为基准，q 超前 d 轴九十度电角。</title>
+<defs><marker id="arr0" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#142e4d"/></marker><marker id="arr1" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#145bc1"/></marker><marker id="arr2" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#007b69"/></marker><marker id="arr3" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#ad4b0a"/></marker><marker id="arr4" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#52687f"/></marker><marker id="arr5" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#adbdce"/></marker><marker id="arr6" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#7942af"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fc"/>
+<g font-family="Arial,Microsoft YaHei,Noto Sans SC,sans-serif" fill="#142e4d" stroke-linecap="round" stroke-linejoin="round">
+<text x="26" y="40" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">A   四极凸极  /  机械角 45° 对应电角 90°</text>
+<text x="541" y="40" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">B   两极隐极  /  机械角 90° 对应电角 90°</text>
+<path d="M520 28L520 534" fill="none" stroke="#adbdce" stroke-width="1.4"  />
+<circle cx="241" cy="277" r="182" fill="#ffffff" stroke="#52687f" stroke-width="1.7"/>
+<circle cx="241" cy="277" r="80" fill="#ccdef6" stroke="#142e4d" stroke-width="1.6"/>
+<path d="M318.8,290.72L393.65,303.92A155,155 0 0 0 393.65,250.08L318.8,263.28A79,79 0 0 1 318.8,290.72Z" fill="#ccdef6" stroke="#142e4d" stroke-width="1.4"  />
+<path d="M371.73,360.28L390.7,372.37A177.5,177.5 0 0 0 390.7,181.63L371.73,193.72A155,155 0 0 1 371.73,360.28Z" fill="#a5c3e8" stroke="#142e4d" stroke-width="1.4"  />
+<path d="M316.4,316.25L374.05,346.26A150,150 0 0 0 388.72,303.05L324.71,291.76A85,85 0 0 1 316.4,316.25Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M324.71,262.24L388.72,250.95A150,150 0 0 0 374.05,207.74L316.4,237.75A85,85 0 0 1 324.71,262.24Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="352.74" cy="314.93" r="9" fill="#fff" stroke="#ad4b0a" stroke-width="1.6"/>
+<path d="M348.74 310.93L356.74 318.93" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M348.74 318.93L356.74 310.93" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<circle cx="352.74" cy="239.07" r="9" fill="#fff" stroke="#ad4b0a" stroke-width="1.6"/>
+<circle cx="352.74" cy="239.07" r="3" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<text x="380" y="270" text-anchor="middle" fill="#142e4d" font-size="17" font-weight="650">N</text>
+<path d="M254.72,199.2L267.92,124.35A155,155 0 0 0 214.08,124.35L227.28,199.2A79,79 0 0 1 254.72,199.2Z" fill="#ccdef6" stroke="#142e4d" stroke-width="1.4"  />
+<path d="M324.28,146.27L336.37,127.3A177.5,177.5 0 0 0 145.63,127.3L157.72,146.27A155,155 0 0 1 324.28,146.27Z" fill="#a5c3e8" stroke="#142e4d" stroke-width="1.4"  />
+<path d="M280.25,201.6L310.26,143.95A150,150 0 0 0 267.05,129.28L255.76,193.29A85,85 0 0 1 280.25,201.6Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M226.24,193.29L214.95,129.28A150,150 0 0 0 171.74,143.95L201.75,201.6A85,85 0 0 1 226.24,193.29Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="278.93" cy="165.26" r="9" fill="#fff" stroke="#ad4b0a" stroke-width="1.6"/>
+<circle cx="278.93" cy="165.26" r="3" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<circle cx="203.07" cy="165.26" r="9" fill="#fff" stroke="#ad4b0a" stroke-width="1.6"/>
+<path d="M199.07 161.26L207.07 169.26" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M199.07 169.26L207.07 161.26" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<text x="241" y="144" text-anchor="middle" fill="#142e4d" font-size="17" font-weight="650">S</text>
+<path d="M163.2,263.28L88.35,250.08A155,155 0 0 0 88.35,303.92L163.2,290.72A79,79 0 0 1 163.2,263.28Z" fill="#ccdef6" stroke="#142e4d" stroke-width="1.4"  />
+<path d="M110.27,193.72L91.3,181.63A177.5,177.5 0 0 0 91.3,372.37L110.27,360.28A155,155 0 0 1 110.27,193.72Z" fill="#a5c3e8" stroke="#142e4d" stroke-width="1.4"  />
+<path d="M165.6,237.75L107.95,207.74A150,150 0 0 0 93.28,250.95L157.29,262.24A85,85 0 0 1 165.6,237.75Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M157.29,291.76L93.28,303.05A150,150 0 0 0 107.95,346.26L165.6,316.25A85,85 0 0 1 157.29,291.76Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="129.26" cy="239.07" r="9" fill="#fff" stroke="#ad4b0a" stroke-width="1.6"/>
+<path d="M125.25999999999999 235.07L133.26 243.07" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M125.25999999999999 243.07L133.26 235.07" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<circle cx="129.26" cy="314.93" r="9" fill="#fff" stroke="#ad4b0a" stroke-width="1.6"/>
+<circle cx="129.26" cy="314.93" r="3" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<text x="102" y="270" text-anchor="middle" fill="#142e4d" font-size="17" font-weight="650">N</text>
+<path d="M227.28,354.8L214.08,429.65A155,155 0 0 0 267.92,429.65L254.72,354.8A79,79 0 0 1 227.28,354.8Z" fill="#ccdef6" stroke="#142e4d" stroke-width="1.4"  />
+<path d="M157.72,407.73L145.63,426.7A177.5,177.5 0 0 0 336.37,426.7L324.28,407.73A155,155 0 0 1 157.72,407.73Z" fill="#a5c3e8" stroke="#142e4d" stroke-width="1.4"  />
+<path d="M201.75,352.4L171.74,410.05A150,150 0 0 0 214.95,424.72L226.24,360.71A85,85 0 0 1 201.75,352.4Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M255.76,360.71L267.05,424.72A150,150 0 0 0 310.26,410.05L280.25,352.4A85,85 0 0 1 255.76,360.71Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="203.07" cy="388.74" r="9" fill="#fff" stroke="#ad4b0a" stroke-width="1.6"/>
+<circle cx="203.07" cy="388.74" r="3" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<circle cx="278.93" cy="388.74" r="9" fill="#fff" stroke="#ad4b0a" stroke-width="1.6"/>
+<path d="M274.93 384.74L282.93 392.74" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M274.93 392.74L282.93 384.74" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<text x="241" y="422" text-anchor="middle" fill="#142e4d" font-size="17" font-weight="650">S</text>
+<circle cx="241" cy="277" r="30" fill="#fefefe" stroke="#142e4d" stroke-width="1.9"/>
+<path d="M241 277L458 277" fill="none" stroke="#145bc1" stroke-width="2.6" stroke-dasharray="7 3" marker-end="url(#arr1)"/>
+<path d="M241 277L395.15 122.85" fill="none" stroke="#007b69" stroke-width="2.6" stroke-dasharray="7 3" marker-end="url(#arr2)"/>
+<text x="409.15" y="125.85" text-anchor="middle" fill="#007b69" font-size="21" font-weight="500">q</text>
+<text x="470" y="283" text-anchor="middle" fill="#145bc1" font-size="21" font-weight="500">d</text>
+<path d="M299 277A58 58 0 0 0 282.01 235.99" fill="none" stroke="#145bc1" stroke-width="1.7"  />
+<text x="301" y="255" text-anchor="middle" fill="#145bc1" stroke="#ccdef6" stroke-width="4" paint-order="stroke" font-size="16" font-weight="650">45°</text>
+<circle cx="241" cy="277" r="3" fill="#142e4d" stroke="#142e4d" stroke-width="1.3"/>
+<circle cx="756" cy="277" r="182" fill="#ffffff" stroke="#52687f" stroke-width="1.7"/>
+<circle cx="756" cy="277" r="176" fill="#c6daf3" stroke="#142e4d" stroke-width="1.6"/>
+<path d="M850.71,196.96L885.85,167.27A170,170 0 0 0 870.19,151.06L839.29,185.14A124,124 0 0 1 850.71,196.96Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="860.3" cy="176.27" r="3.6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<path d="M830.28,177.71L857.83,140.88A170,170 0 0 0 838.94,128.6L816.49,168.76A124,124 0 0 1 830.28,177.71Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="834.97" cy="155.39" r="3.6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<path d="M806.04,163.55L824.6,121.46A170,170 0 0 0 803.43,113.75L790.59,157.92A124,124 0 0 1 806.04,163.55Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="805.59" cy="140.74" r="3.6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<path d="M779.24,155.2L787.85,110.01A170,170 0 0 0 765.49,107.27L762.92,153.19A124,124 0 0 1 779.24,155.2Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="773.67" cy="133.08" r="3.6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<path d="M749.08,153.19L746.51,107.27A170,170 0 0 0 724.15,110.01L732.76,155.2A124,124 0 0 1 749.08,153.19Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="738.33" cy="133.08" r="3.6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<path d="M721.41,157.92L708.57,113.75A170,170 0 0 0 687.4,121.46L705.96,163.55A124,124 0 0 1 721.41,157.92Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="706.41" cy="140.74" r="3.6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<path d="M695.51,168.76L673.06,128.6A170,170 0 0 0 654.17,140.88L681.72,177.71A124,124 0 0 1 695.51,168.76Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="677.03" cy="155.39" r="3.6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<path d="M672.71,185.14L641.81,151.06A170,170 0 0 0 626.15,167.27L661.29,196.96A124,124 0 0 1 672.71,185.14Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<circle cx="651.7" cy="176.27" r="3.6" fill="#ad4b0a" stroke="#ad4b0a" stroke-width="1.3"/>
+<path d="M661.29,357.04L626.15,386.73A170,170 0 0 0 641.81,402.94L672.71,368.86A124,124 0 0 1 661.29,357.04Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M647.7 373.73L655.7 381.73" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M647.7 381.73L655.7 373.73" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M681.72,376.29L654.17,413.12A170,170 0 0 0 673.06,425.4L695.51,385.24A124,124 0 0 1 681.72,376.29Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M673.03 394.61L681.03 402.61" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M673.03 402.61L681.03 394.61" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M705.96,390.45L687.4,432.54A170,170 0 0 0 708.57,440.25L721.41,396.08A124,124 0 0 1 705.96,390.45Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M702.41 409.26L710.41 417.26" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M702.41 417.26L710.41 409.26" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M732.76,398.8L724.15,443.99A170,170 0 0 0 746.51,446.73L749.08,400.81A124,124 0 0 1 732.76,398.8Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M734.33 416.92L742.33 424.92" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M734.33 424.92L742.33 416.92" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M762.92,400.81L765.49,446.73A170,170 0 0 0 787.85,443.99L779.24,398.8A124,124 0 0 1 762.92,400.81Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M769.67 416.92L777.67 424.92" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M769.67 424.92L777.67 416.92" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M790.59,396.08L803.43,440.25A170,170 0 0 0 824.6,432.54L806.04,390.45A124,124 0 0 1 790.59,396.08Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M801.59 409.26L809.59 417.26" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M801.59 417.26L809.59 409.26" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M816.49,385.24L838.94,425.4A170,170 0 0 0 857.83,413.12L830.28,376.29A124,124 0 0 1 816.49,385.24Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M830.97 394.61L838.97 402.61" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M830.97 402.61L838.97 394.61" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M839.29,368.86L870.19,402.94A170,170 0 0 0 885.85,386.73L850.71,357.04A124,124 0 0 1 839.29,368.86Z" fill="#ffd5a3" stroke="#ad4b0a" stroke-width="1.6"  />
+<path d="M856.3 373.73L864.3 381.73" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<path d="M856.3 381.73L864.3 373.73" fill="none" stroke="#ad4b0a" stroke-width="1.8"  />
+<text x="885" y="264" text-anchor="middle" fill="#142e4d" font-size="20" font-weight="500">N</text>
+<text x="627" y="264" text-anchor="middle" fill="#142e4d" font-size="20" font-weight="500">S</text>
+<circle cx="756" cy="277" r="30" fill="#fefefe" stroke="#142e4d" stroke-width="1.9"/>
+<path d="M756 277L973 277" fill="none" stroke="#145bc1" stroke-width="2.6" stroke-dasharray="7 3" marker-end="url(#arr1)"/>
+<path d="M756 277L756 59" fill="none" stroke="#007b69" stroke-width="2.6" stroke-dasharray="7 3" marker-end="url(#arr2)"/>
+<text x="770" y="62" text-anchor="middle" fill="#007b69" font-size="21" font-weight="500">q</text>
+<text x="985" y="283" text-anchor="middle" fill="#145bc1" font-size="21" font-weight="500">d</text>
+<path d="M814 277A58 58 0 0 0 756 219" fill="none" stroke="#145bc1" stroke-width="1.7"  />
+<text x="813.98" y="225.02" text-anchor="middle" fill="#145bc1" font-size="17" font-weight="650">90°</text>
+<circle cx="756" cy="277" r="3" fill="#142e4d" stroke="#142e4d" stroke-width="1.3"/>
+<text x="247" y="495" text-anchor="middle" fill="#142e4d" font-size="19.5" font-weight="500">极身两侧为集中励磁线圈的轴向截面</text>
+<text x="760" y="495" text-anchor="middle" fill="#142e4d" font-size="19.5" font-weight="500">槽内导体成组分布，外缘接近圆柱</text>
+<text x="520" y="544" text-anchor="middle" fill="#52687f" font-size="17.2" font-weight="500">蓝色为磁性部件，橙色为导体，点和叉分别表示电流沿 +z 与 −z。灰圆表示定子内边界。</text>
+</g>
+</svg>

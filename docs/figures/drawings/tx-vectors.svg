@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="466" viewBox="0 0 1040 466" role="img" aria-label="变压器有载电压与电流构造，采用感性负载与二次端电压参考。">
+<title>变压器有载电压与电流构造，采用感性负载与二次端电压参考。</title>
+<defs><marker id="arr0" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#142e4d"/></marker><marker id="arr1" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#145bc1"/></marker><marker id="arr2" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#007b69"/></marker><marker id="arr3" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#ad4b0a"/></marker><marker id="arr4" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#52687f"/></marker><marker id="arr5" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#adbdce"/></marker><marker id="arr6" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#7942af"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fc"/>
+<g font-family="Arial,Microsoft YaHei,Noto Sans SC,sans-serif" fill="#142e4d" stroke-linecap="round" stroke-linejoin="round">
+<text x="27" y="39" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">A   电压多边形  /  二次端折算值为参考</text>
+<text x="662" y="39" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">B   电流相加  /  I₁ = I₂′ + I₀</text>
+<path d="M632 18L632 440" fill="none" stroke="#adbdce" stroke-width="1.45"  />
+<path d="M24 210L606 210" fill="none" stroke="#adbdce" stroke-width="1.4" stroke-dasharray="5 5" />
+<path d="M52 89L52 394" fill="none" stroke="#adbdce" stroke-width="1.5" stroke-dasharray="5 5" />
+<text x="42" y="234" text-anchor="middle" fill="#52687f" font-size="16" font-weight="500">O</text>
+<path d="M52 210L582.09672 196.32304" fill="none" stroke="#145bc1" stroke-width="3.1"  marker-end="url(#arr1)"/>
+<text x="325" y="174" text-anchor="middle" fill="#145bc1" font-size="21" font-weight="500">U₁</text>
+<path d="M52 210L461 210" fill="none" stroke="#142e4d" stroke-width="3.2"  marker-end="url(#arr0)"/>
+<text x="200" y="241" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="500">U₂′</text>
+<path d="M461 210L493.72 234.54" fill="none" stroke="#ad4b0a" stroke-width="3"  marker-end="url(#arr3)"/>
+<path d="M493.72 234.54L518.26 201.82" fill="none" stroke="#007b69" stroke-width="3"  marker-end="url(#arr2)"/>
+<path d="M518.26 201.82L552.9268400000001 230.98988" fill="none" stroke="#ad4b0a" stroke-width="3"  marker-end="url(#arr3)"/>
+<path d="M552.9268400000001 230.98988L582.09672 196.32304" fill="none" stroke="#007b69" stroke-width="3"  marker-end="url(#arr2)"/>
+<path d="M477.36 222.26999999999998L441 289" fill="none" stroke="#52687f" stroke-width="1.35"  />
+<text x="441" y="311" text-anchor="middle" fill="#ad4b0a" font-size="18" font-weight="500">R₂′ I₂′</text>
+<path d="M505.99 218.18L475 110" fill="none" stroke="#52687f" stroke-width="1.35"  />
+<text x="475" y="102" text-anchor="middle" fill="#007b69" font-size="18" font-weight="500">jXσ₂′ I₂′</text>
+<path d="M535.59342 216.40494L573 289" fill="none" stroke="#52687f" stroke-width="1.35"  />
+<text x="573" y="311" text-anchor="middle" fill="#ad4b0a" font-size="18" font-weight="500">R₁ I₁</text>
+<path d="M567.51178 213.65645999999998L580 150" fill="none" stroke="#52687f" stroke-width="1.35"  />
+<text x="580" y="142" text-anchor="middle" fill="#007b69" font-size="18" font-weight="500">jXσ₁ I₁</text>
+<circle cx="518.26" cy="201.82" r="3" fill="#142e4d" stroke="#142e4d" stroke-width="1.3"/>
+<path d="M518 202L527 164H539" fill="none" stroke="#52687f" stroke-width="1.2"  />
+<text x="537" y="155" text-anchor="middle" fill="#142e4d" font-size="17" font-weight="500">Vm</text>
+<text x="302" y="377" text-anchor="middle" fill="#142e4d" font-size="18" font-weight="500">U₂′ 加二次侧压降得到 Vm，再加一次侧压降得到 U₁。</text>
+<path d="M671 109L1006 109" fill="none" stroke="#adbdce" stroke-width="1.4" stroke-dasharray="6 4" />
+<path d="M699 79L699 388" fill="none" stroke="#adbdce" stroke-width="1.4" stroke-dasharray="6 4" />
+<path d="M699 109L967.6892 335.08439999999996" fill="none" stroke="#142e4d" stroke-width="3.3"  marker-end="url(#arr0)"/>
+<path d="M699 109L952.6 299.2" fill="none" stroke="#145bc1" stroke-width="3.2"  marker-end="url(#arr1)"/>
+<path d="M952.6 299.2L967.6892 335.08439999999996" fill="none" stroke="#007b69" stroke-width="3.3"  marker-end="url(#arr2)"/>
+<circle cx="699" cy="109" r="3" fill="#142e4d" stroke="#142e4d" stroke-width="1.3"/>
+<text x="682" y="97" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">O</text>
+<text x="878" y="210" text-anchor="middle" fill="#145bc1" font-size="22" font-weight="500">I₂′</text>
+<text x="817" y="276" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="500">I₁</text>
+<text x="995" y="323" text-anchor="middle" fill="#007b69" font-size="21" font-weight="500">I₀</text>
+<text x="851" y="398" text-anchor="middle" fill="#007b69" font-size="19" font-weight="500">I₀ = 0.0476 − j0.1132</text>
+<text x="851" y="428" text-anchor="middle" fill="#142e4d" font-size="19" font-weight="500">I₁ = 0.8476 − j0.7132</text>
+</g>
+</svg>

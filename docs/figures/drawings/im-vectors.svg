@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="466" viewBox="0 0 1040 466" role="img" aria-label="异步机折至定子侧的转子支路压降和电流构造。">
+<title>异步机折至定子侧的转子支路压降和电流构造。</title>
+<defs><marker id="arr0" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#142e4d"/></marker><marker id="arr1" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#145bc1"/></marker><marker id="arr2" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#007b69"/></marker><marker id="arr3" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#ad4b0a"/></marker><marker id="arr4" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#52687f"/></marker><marker id="arr5" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#adbdce"/></marker><marker id="arr6" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 5 0 10 2 5Z" fill="#7942af"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fc"/>
+<g font-family="Arial,Microsoft YaHei,Noto Sans SC,sans-serif" fill="#142e4d" stroke-linecap="round" stroke-linejoin="round">
+<text x="27" y="39" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">A   转子支路与定子侧压降  /  Vg 为参考</text>
+<text x="662" y="39" text-anchor="start" fill="#145bc1" font-size="21" font-weight="680">B   电流相加  /  I₁ = I₂′ + I₀</text>
+<path d="M632 18L632 440" fill="none" stroke="#adbdce" stroke-width="1.45"  />
+<path d="M24 174L606 174" fill="none" stroke="#adbdce" stroke-width="1.4" stroke-dasharray="5 5" />
+<path d="M52 89L52 394" fill="none" stroke="#adbdce" stroke-width="1.5" stroke-dasharray="5 5" />
+<text x="42" y="198" text-anchor="middle" fill="#52687f" font-size="16" font-weight="500">O</text>
+<path d="M52 174L578.476 117.936" fill="none" stroke="#145bc1" stroke-width="3.3"  marker-end="url(#arr1)"/>
+<text x="353" y="119" text-anchor="middle" fill="#145bc1" font-size="21" font-weight="500">U₁</text>
+<path d="M52 174L490 174" fill="none" stroke="#142e4d" stroke-width="3"  marker-end="url(#arr0)"/>
+<text x="292" y="207" text-anchor="middle" fill="#142e4d" font-size="21" font-weight="500">Vg</text>
+<path d="M52 174L332.32 384.24" fill="none" stroke="#ad4b0a" stroke-width="3"  marker-end="url(#arr3)"/>
+<text x="144" y="306" text-anchor="middle" fill="#ad4b0a" font-size="20" font-weight="500">(R₂′/s) I₂′</text>
+<path d="M332.32 384.24L490 174" fill="none" stroke="#007b69" stroke-width="3"  marker-end="url(#arr2)"/>
+<text x="462" y="302" text-anchor="middle" fill="#007b69" font-size="19" font-weight="500">jXσ₂′ I₂′</text>
+<path d="M490 174L508.396 191.52" fill="none" stroke="#ad4b0a" stroke-width="3"  marker-end="url(#arr3)"/>
+<path d="M508.396 191.52L578.476 117.936" fill="none" stroke="#007b69" stroke-width="3"  marker-end="url(#arr2)"/>
+<path d="M501 184L499 242H526" fill="none" stroke="#52687f" stroke-width="1.4"  />
+<text x="556" y="249" text-anchor="middle" fill="#ad4b0a" font-size="18" font-weight="500">R₁ I₁</text>
+<path d="M547 152L522 104" fill="none" stroke="#52687f" stroke-width="1.4"  />
+<text x="511" y="88" text-anchor="middle" fill="#007b69" font-size="18" font-weight="500">jXσ₁ I₁</text>
+<text x="340" y="418" text-anchor="middle" fill="#142e4d" font-size="18" font-weight="500">转子支路的两项压降相加，终点落在 Vg。</text>
+<path d="M671 109L1006 109" fill="none" stroke="#adbdce" stroke-width="1.4" stroke-dasharray="6 4" />
+<path d="M699 79L699 388" fill="none" stroke="#adbdce" stroke-width="1.4" stroke-dasharray="6 4" />
+<path d="M699 109L965.28 362.6" fill="none" stroke="#142e4d" stroke-width="3.3"  marker-end="url(#arr0)"/>
+<path d="M699 109L952.6 299.2" fill="none" stroke="#145bc1" stroke-width="3.2"  marker-end="url(#arr1)"/>
+<path d="M952.6 299.2L965.28 362.6" fill="none" stroke="#007b69" stroke-width="3.3"  marker-end="url(#arr2)"/>
+<circle cx="699" cy="109" r="3" fill="#142e4d" stroke="#142e4d" stroke-width="1.3"/>
+<text x="682" y="97" text-anchor="middle" fill="#52687f" font-size="17" font-weight="500">O</text>
+<text x="878" y="210" text-anchor="middle" fill="#145bc1" font-size="22" font-weight="500">I₂′</text>
+<text x="817" y="276" text-anchor="middle" fill="#142e4d" font-size="22" font-weight="500">I₁</text>
+<text x="995" y="342" text-anchor="middle" fill="#007b69" font-size="21" font-weight="500">I₀</text>
+<text x="851" y="398" text-anchor="middle" fill="#007b69" font-size="19" font-weight="500">I₀ = 0.04 − j0.20</text>
+<text x="851" y="428" text-anchor="middle" fill="#142e4d" font-size="19" font-weight="500">I₁ = 0.84 − j0.80</text>
+</g>
+</svg>

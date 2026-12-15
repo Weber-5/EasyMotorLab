@@ -1,0 +1,142 @@
+{
+  "case": "sm.salient.4p",
+  "field_a": 1.2,
+  "oracle_max_abs_xy_delta": [
+    8.881784197001252e-16,
+    2.095545958979983e-15,
+    1.3877787807814457e-16
+  ],
+  "strip": {
+    "strip_sample_count": 9,
+    "femm_az_abs": 3.6400510278504147e-09,
+    "femm_by_abs_T": 2.0813135494098314e-05,
+    "femm_bx_abs_T": 7.231842406769392e-06,
+    "tri_az_abs": 1.9651164376299768e-18,
+    "relative_residual": 4.378687100041532e-13
+  },
+  "manufactured": [
+    {
+      "n": 8,
+      "az_l2": 0.024438182910347456,
+      "b_l2": 0.43238852796069605,
+      "residual": 1.861701146531692e-15
+    },
+    {
+      "n": 16,
+      "az_l2": 0.00622251773650994,
+      "b_l2": 0.21761044247595784,
+      "residual": 7.748999453148668e-15
+    },
+    {
+      "n": 32,
+      "az_l2": 0.0015629137277750347,
+      "b_l2": 0.10898469779943556,
+      "residual": 3.7243532040946616e-14
+    },
+    {
+      "n": 64,
+      "az_l2": 0.00039118778798215493,
+      "b_l2": 0.05451486417430012,
+      "residual": 1.5118351706773406e-13
+    }
+  ],
+  "femm_peak_T": 0.5799624567769663,
+  "meshes": [
+    {
+      "factor": 1,
+      "nodes": 4897,
+      "triangles": 9648,
+      "peak_T": 0.5226301081337624,
+      "relative_error": 0.09885527584288434,
+      "relative_residual": 2.2525393038417527e-12,
+      "max_raw_T": 4.684285899565572,
+      "run_ms": 17.578,
+      "gap_b1_peak_T": 0.5225492745405091,
+      "gap_b1_phase_rad": -6.600649739305566e-05,
+      "imbalance_T": 3.801560831401936e-17
+    },
+    {
+      "factor": 2,
+      "nodes": 19585,
+      "triangles": 38880,
+      "peak_T": 0.5518079761513761,
+      "relative_error": 0.048545350300868706,
+      "relative_residual": 1.0425205507382317e-11,
+      "max_raw_T": 6.118106111294774,
+      "run_ms": 85.312,
+      "gap_b1_peak_T": 0.5518002798215055,
+      "gap_b1_phase_rad": -1.6590535675912186e-05,
+      "imbalance_T": 1.306954320813274e-16
+    },
+    {
+      "factor": 3,
+      "nodes": 44065,
+      "triangles": 87696,
+      "peak_T": 0.5630643024044041,
+      "relative_error": 0.029136634923699445,
+      "relative_residual": 2.3826903426464593e-11,
+      "max_raw_T": 7.113176907452458,
+      "run_ms": 242.613,
+      "gap_b1_peak_T": 0.5630711525460685,
+      "gap_b1_phase_rad": -7.383054693961388e-06,
+      "imbalance_T": -8.296260527054046e-17
+    },
+    {
+      "factor": 4,
+      "nodes": 78337,
+      "triangles": 156096,
+      "peak_T": 0.5687445188750073,
+      "relative_error": 0.01934252428045191,
+      "relative_residual": 4.338345047078228e-11,
+      "max_raw_T": 7.891687817087184,
+      "run_ms": 627.908,
+      "gap_b1_peak_T": 0.5687566409929125,
+      "gap_b1_phase_rad": -4.155216138715698e-06,
+      "imbalance_T": 1.084153686637386e-17
+    },
+    {
+      "factor": 6,
+      "nodes": 176257,
+      "triangles": 351648,
+      "peak_T": 0.5742098487790034,
+      "relative_error": 0.009918931701082823,
+      "relative_residual": 9.93467477534691e-11,
+      "max_raw_T": 9.103264828365166,
+      "run_ms": 1934.577,
+      "gap_b1_peak_T": 0.5742258413318303,
+      "gap_b1_phase_rad": -1.8476203821349725e-06,
+      "imbalance_T": -9.262341402365574e-17
+    }
+  ],
+  "femm_fine_peak_T": 0.5807410709570465,
+  "cached_max_abs_Wb_m": 6.938893903907228e-17,
+  "timing": {
+    "factor": 2,
+    "direct_includes_assembly": {
+      "count": 10,
+      "median_ms": 74.1502,
+      "p95_ms": 75.78901
+    },
+    "lu_reuse_only": {
+      "count": 30,
+      "median_ms": 1.99615,
+      "p95_ms": 2.50398
+    },
+    "numpy_b": {
+      "count": 30,
+      "median_ms": 0.49705,
+      "p95_ms": 0.56414
+    },
+    "c_b_ffi": {
+      "count": 30,
+      "median_ms": 0.106,
+      "p95_ms": 0.11058
+    }
+  },
+  "native_max_abs_T": 0.0,
+  "fixture_sha256": {
+    "femm-rotor-4.2.csv": "d8f0fc234d8d31498abf5d95eeb77922dac6f4798e85fa2688c7995483622374",
+    "femm-rotor-fine-4.2.csv": "74947c31cd1f530e219aa9749e9d080dadf7d7b0e5220cf993cbc58faed7706d",
+    "femm-strip-4.2.csv": "c681d679280b2876baec28e9b6f5eb0420fdf8e62a3a4caf2a3ed0b4c352cbcc"
+  }
+}
