@@ -10,6 +10,13 @@
 }
 .assembly .floor {
   position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.assembly .floor::before {
+  content: '';
+  position: absolute;
   inset: 0 -50% -28%;
   background:
     linear-gradient(#fff7 1px, transparent 1px), linear-gradient(90deg, #fff7 1px, transparent 1px);

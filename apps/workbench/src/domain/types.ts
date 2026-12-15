@@ -93,6 +93,7 @@ export interface Machine {
   family: Family
   kind: SectionKind
   name: string
+  shortName?: string
   topology: string
   variant: string
   source: string

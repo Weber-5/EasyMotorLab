@@ -1,31 +1,31 @@
 [
   {
-    "id":"dc.wound", "revision":"1.0", "kind":"dc",
+    "id":"dc.wound", "revision":"1.0", "kind":"dc", "shortName":"有刷直流机",
     "name":"电励磁有刷直流机","variant":"四极 · 24 槽 · 他励 / 并励",
     "assumptions":["恒定刷对压降和损耗转矩，线性励磁，按电动参考方向求稳态。","场例只给定主极电流，电枢电流为 0 A。"],
     "limits":["没有串励绕组，不能切换串励、复励或推断换向暂态。"]
   },
   {
-    "id":"im.cage", "revision":"1.0", "kind":"im",
+    "id":"im.cage", "revision":"1.0", "kind":"im", "shortName":"笼型异步机",
     "name":"三相笼型异步机","variant":"四极 · 36 槽 · 28 根导条",
     "assumptions":["平衡三相、每相有效值，转子等效参数折算至定子侧。","独立场例采用给定的瞬时相电流和导条空间分布。"],
     "limits":["闭合导电笼没有外部端子。未计算感应瞬态和超同步发电。"]
   },
   {
-    "id":"sm.salient.4p", "revision":"1.0", "kind":"sm",
+    "id":"sm.salient.4p", "revision":"1.0", "kind":"sm", "shortName":"凸极同步机",
     "name":"凸极同步电动机","variant":"四极 · 36 槽 · 集中励磁",
     "assumptions":["已同步电动稳态，按双反应理论计算每相有效值。","参考静磁场仅转子励磁，定子为 0 A。"],
     "limits":["不能用独立静磁场推断带载磁密或实际失步过程。"],
     "comparison":"仅在四极 36 槽、转子 1.20 A、定子 0 A、参考几何及线性材料条件下与 FEMM 4.2 对照。"
   },
   {
-    "id":"sm.round.2p", "revision":"1.0", "kind":"round",
+    "id":"sm.round.2p", "revision":"1.0", "kind":"round", "shortName":"隐极同步机",
     "name":"隐极同步电动机","variant":"两极 · 36 槽 · 分布励磁",
     "assumptions":["转子为带励磁槽的圆柱结构。取 Xd = Xq = Xs，按已同步电动支路求解。","静磁场为独立给定电流截面。"],
     "limits":["不由磁极数判断转子结构。未建模失步、护环涡流或起动。"]
   },
   {
-    "id":"tx.single.shell", "revision":"1.0", "kind":"transformer",
+    "id":"tx.single.shell", "revision":"1.0", "kind":"transformer", "shortName":"壳式变压器",
     "name":"单相壳式变压器","variant":"单相 · 壳式 · 同心绕组 · 干式",
     "assumptions":["绕组围绕中柱，左右两条旁柱回磁。单相正弦稳态，参数折至当前供电侧。","空载反算考虑一次铜损和压降。静磁场另用给定瞬时电流。"],
     "limits":["没有三相联结组、机械轴和油冷系统。单帧磁场不能测量交流输入功率。"]

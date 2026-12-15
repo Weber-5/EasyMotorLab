@@ -501,7 +501,7 @@ function reset() {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  container-type: inline-size;
+  container-type: size;
 }
 .laboratory > * {
   flex-shrink: 0;
@@ -545,7 +545,7 @@ header strong {
   overflow: hidden;
 }
 .art {
-  height: clamp(188px, 25.65cqw, 356px);
+  height: clamp(144px, min(25.65cqw, 100cqh - 392px), 356px);
   position: relative;
 }
 .warning {
@@ -592,9 +592,10 @@ header strong {
 .results {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  flex-grow: 1;
+  flex: 1 1 0;
   gap: 10px;
-  min-height: 224px;
+  min-height: 248px;
+  grid-template-rows: minmax(0, 1fr);
 }
 .records,
 .config,
@@ -611,7 +612,7 @@ header strong {
   position: relative;
   overflow: auto;
   flex: 1 1 0;
-  min-height: 165px;
+  min-height: 125px;
   max-height: 398px;
   scrollbar-width: thin;
 }
@@ -760,12 +761,40 @@ summary {
 @container (max-width:740px) {
   .results {
     grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(240px, auto));
+    flex: none;
   }
   .readings button {
     font-size: 12px;
   }
   .art {
     height: 26cqw;
+  }
+}
+@container (max-height: 630px) {
+  .toolbar {
+    padding: 5px 10px;
+  }
+  .art {
+    height: clamp(138px, min(25.65cqw, 100cqh - 368px), 220px);
+  }
+  .readings {
+    margin: 0 9px 7px;
+  }
+  .readings button {
+    padding: 3px 2px;
+    gap: 0;
+  }
+  .records {
+    padding: 7px 10px;
+    gap: 4px;
+  }
+  .records td,
+  .records th {
+    padding-block: 3px;
+  }
+  .results {
+    min-height: 236px;
   }
 }
 </style>

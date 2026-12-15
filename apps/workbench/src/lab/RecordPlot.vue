@@ -245,7 +245,8 @@ select {
 }
 .plot > svg {
   width: 100%;
-  min-height: 135px;
+  height: 0;
+  min-height: 124px;
   max-height: 340px;
   flex: 1;
 }
@@ -266,7 +267,21 @@ line {
 footer {
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.65;
+  line-height: 1.45;
+  overflow: auto;
+  max-height: 82px;
+  flex-shrink: 0;
+}
+@container (max-height:630px) {
+  .plot {
+    padding: 7px 10px;
+  }
+  .plot > svg {
+    min-height: 123px;
+  }
+  footer {
+    max-height: 54px;
+  }
 }
 .empty {
   display: flex;

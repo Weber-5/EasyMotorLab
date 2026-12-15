@@ -68,6 +68,7 @@ export const machineSchema: z.ZodType<Machine> = z.strictObject({
   family: z.enum(['dc', 'im', 'sm', 'tx']),
   kind: z.enum(['dc', 'im', 'sm', 'round', 'transformer']),
   name: text,
+  shortName: text.optional(),
   topology: id,
   variant: text,
   source: text,

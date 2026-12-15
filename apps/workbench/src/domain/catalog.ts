@@ -39,7 +39,7 @@ const ambient: ParamSpec = {
 }
 
 export function builtins(): Machine[] {
-  return seeds.map(({ id, revision, name, kind: key, variant, assumptions, limits, comparison }) => {
+  return seeds.map(({ id, revision, name, shortName, kind: key, variant, assumptions, limits, comparison }) => {
     const kind = key as SectionKind
     const defaults = {
       ...defaultGeometry(kind),
@@ -58,6 +58,7 @@ export function builtins(): Machine[] {
       revision,
       kind,
       name,
+      shortName,
       variant,
       ...profiles[kind],
       source: 'EasyMotorLab 教学合成 · 尺寸与额定量为示教设定，等效参数独立给定，未经台架标定。',
