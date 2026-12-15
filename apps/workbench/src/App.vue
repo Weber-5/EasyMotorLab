@@ -45,6 +45,7 @@ import Parameters from './ui/Parameters.vue'
 import Coils from './ui/Coils.vue'
 import Related from './ui/Related.vue'
 import RunHistory from './ui/RunHistory.vue'
+import LicenseText from './ui/LicenseText.vue'
 import './workbench.css'
 
 const AssemblyView = defineAsyncComponent(() => import('./assembly/AssemblyView.vue'))
@@ -79,7 +80,10 @@ const {
   readOnly,
   isDraft,
   issues,
-  visibleInput,
+  health,
+  verifying,
+  checkKernels,
+  availability,
   activeSteady,
   activeField,
   current,
@@ -544,7 +548,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
       <footer class="statusline">
         <span
           ><CircleCheck v-if="!issues.length" :size="14" /><CircleAlert v-else :size="14" />
-          <button v-if="issues.length" class="quiet error" @click="editor">{{ issues[0].message }}</button>
+          <button v-if="availability" class="quiet error" @click="options">{{ availability.message }}</button>
+          <button v-else-if="issues.length" class="quiet error" @click="editor">
+            {{ issues[0].message }}
+          </button>
           <template v-else>{{
             work.readOnly || desk.readOnlyReason
               ? '只读 · 请检查项目提示'
@@ -700,9 +707,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
     <Dialog v-if="panel === 'open' && opening" title="打开本地项目" @close="close">
       <p>
         已检查 {{ Object.keys(opening.sessions).length }} 台设备的工况，包含
-        {{
-          Object.values(opening.sessions).reduce((n, v) => n + v.lab.records.length, 0)
-        }}
+        {{ Object.values(opening.sessions).reduce((n, v) => n + v.lab.records.length, 0) }}
         条历史记录。重开后须重新检查实验。
       </p>
       <p v-for="w of opening.warnings" :key="w" role="alert" class="dialog-note">{{ w }}</p>
@@ -729,9 +734,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
         <p>只改变显示，记录、导出和换向判读使用原始数值。</p>
         <label>使用软件正投影 <input type="checkbox" v-model="work.fallback" /></label>
         <p>无 WebGL 时自动启用。关闭此选项可重试图形加速。</p>
+        <div class="resource-check">离线计算模块 <button :disabled="verifying" @click="checkKernels">重新检查</button></div>
+        <p v-if="verifying">正在核对 SHA-256 与 WebAssembly 格式…</p>
+        <p v-else-if="health" :class="{ 'dialog-note': !health.field || !health.steady }">
+          稳态电气 · {{ health.steady ? '校验通过' : '不可用' }}　二维静磁场 ·
+          {{ health.field ? '校验通过' : '不可用' }}<br />
+          本机计算无需外部求解器。校验失败时请使用完整包修复。
+        </p>
+        <button @click="panel = 'licenses'">第三方组件与许可</button>
         <p v-for="w of work.warnings" :key="w" role="alert" class="dialog-note">{{ w }}</p>
       </div>
       <template #actions><button class="primary" @click="close">完成</button></template>
+    </Dialog>
+    <Dialog v-if="panel === 'licenses'" title="第三方组件与许可" wide @close="options">
+      <LicenseText />
     </Dialog>
     <Dialog
       v-if="panel === 'help'"

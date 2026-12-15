@@ -2,7 +2,7 @@ import type { Request, ResultEvent } from './jobs'
 import { instantiateSteady } from './steady'
 import { fieldTransfers, scanAngles, withAngle, type FieldResult } from '../field/compute'
 import { solveField } from '../field/solver'
-import steadyUrl from '../generated/em_web.wasm?url'
+import { loadKernel } from './artifacts'
 
 let steady: Awaited<ReturnType<typeof instantiateSteady>> | undefined
 
@@ -19,9 +19,7 @@ self.onmessage = async ({ data }: MessageEvent<Request>) => {
     if (s.analysis === 'steady') {
       if (!steady) {
         progress('载入稳态求解器')
-        const response = await fetch(steadyUrl)
-        if (!response.ok) throw new Error('kernel')
-        steady = await instantiateSteady(await response.arrayBuffer())
+        steady = await instantiateSteady(await loadKernel('steady'))
       }
       progress('求解工作点与复核功率')
       const result = steady(family, kind, s.input)

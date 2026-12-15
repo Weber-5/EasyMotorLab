@@ -1,5 +1,5 @@
 import type { Input, SectionKind } from '../domain/types'
-import wasmURL from '../generated/em_field.wasm?url'
+import { loadKernel } from '../runtime/artifacts'
 import { makeEngine, type Engine } from './engine'
 import { runField, type FieldResult } from './compute'
 
@@ -12,9 +12,7 @@ export async function solveField(
   if (!resident) {
     progress('载入离线场求解器')
     try {
-      const response = await fetch(wasmURL)
-      if (!response.ok) throw new Error()
-      resident = await makeEngine(await response.arrayBuffer())
+      resident = await makeEngine(await loadKernel('field'))
     } catch {
       throw {
         field: 'solver',

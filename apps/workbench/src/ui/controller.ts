@@ -1,4 +1,4 @@
-import { computed, ref, onBeforeUnmount, nextTick, watch } from 'vue'
+import { computed, ref, onBeforeUnmount, onMounted, nextTick, watch } from 'vue'
 import { type Machine, type Selection, type Run, type ViewId, type Wire } from '../domain/types'
 import {
   activate,
@@ -7,13 +7,11 @@ import {
   shown,
   project,
   link,
-  reviewing,
   openReview,
   review,
   reviewedRun,
   ensureWritable,
   rewire,
-  type Desk,
   type SwitchPolicy,
   type Workspace,
 } from '../domain/workspace'
@@ -24,6 +22,7 @@ import { suggestedRanges } from '../lab'
 import type { FieldSequence, ScanSpec } from '../field'
 import { latest, pending, prepare } from '../runtime/jobs'
 import { workPool } from '../runtime/workers'
+import { verifyKernels } from '../runtime/artifacts'
 import { storageNotice, writeFile } from '../io/files'
 import { libraryImports, storeImport } from '../io/library'
 
@@ -41,7 +40,7 @@ type Panel =
   | 'new'
   | 'migrate'
   | 'open'
-  | 'save'
+  | 'licenses'
 export function controller() {
   let pool = workPool()
   const work = ref<Workspace>(project())
@@ -55,6 +54,20 @@ export function controller() {
   const message = ref('')
   const danger = ref(false)
   const changed = ref(false)
+  const health = ref<{ field: boolean; steady: boolean }>()
+  const verifying = ref(false)
+  async function checkKernels() {
+    if (verifying.value) return
+    verifying.value = true
+    try {
+      health.value = await verifyKernels()
+      if (!health.value.field || !health.value.steady)
+        notice('有计算模块未通过完整性检查。可查看既有记录，请在设置中检查详情。', true)
+    } finally {
+      verifying.value = false
+    }
+  }
+  onMounted(checkKernels)
   let timeout: number
   function notice(text: string, alert = false) {
     message.value = text
@@ -83,10 +96,22 @@ export function controller() {
   const record = computed(() => desk.value && review(desk.value))
   const readOnly = computed(() => work.value.readOnly || !!desk.value?.readOnlyReason || !!history.value)
   const isDraft = computed(() => !!desk.value && !history.value && dirty(desk.value.c))
-  const issues = computed(() =>
-    desk.value && !history.value ? diagnostics(desk.value.machine, desk.value.c) : [],
-  )
-  const visibleInput = computed(() => (desk.value ? shown(desk.value) : undefined))
+  const issues = computed(() => {
+    const d = desk.value
+    return d && !history.value ? diagnostics(d.machine, d.c) : []
+  })
+  const availability = computed(() => {
+    const view = desk.value?.view
+    if (!view || view === 'assembly' || history.value) return
+    const name = view === 'field' ? 'field' : 'steady'
+    if (health.value?.[name] === false)
+      return {
+        field: 'solver',
+        code: 'DEP-' + name.toUpperCase(),
+        message:
+          (name === 'field' ? '静磁场' : '稳态') + '内核缺失或版本不匹配。请在设置中复查或用完整包修复。',
+      }
+  })
   const activeSteady = computed(() => {
     const d = desk.value
     if (!d) return
@@ -119,7 +144,7 @@ export function controller() {
       dirty: isDraft.value,
       readonly: readOnly.value,
       digits: work.value.digits,
-      issues: issues.value,
+      issues: availability.value ? [availability.value, ...issues.value] : issues.value,
     }
   })
   const alternatives = computed(() =>
@@ -210,16 +235,18 @@ export function controller() {
       changed.value = true
     })
   }
-  function run(scan?: ScanSpec) {
+  function run(scan?: ScanSpec, forLab = false) {
     const d = desk.value
     if (!d || readOnly.value) return
     act(() => {
       ensureWritable(d)
-      const type = d.view === 'field' ? (scan ? 'scan' : 'field') : 'steady'
+      const type = d.view === 'field' && !forLab ? (scan ? 'scan' : 'field') : 'steady'
       const reason = d.restrictions[type === 'steady' ? 'electrical' : 'field']
       if (reason) throw new Error(reason)
+      if (health.value?.[type === 'steady' ? 'steady' : 'field'] === false)
+        throw new Error('离线内核缺失，请在设置中重新检查。')
       const snapshot = prepare(d.machine, d.c, type, scan)
-      if (d.view === 'field') {
+      if (type !== 'steady') {
         d.states.field.frame = 0
         d.states.field.point = 0
       }
@@ -236,12 +263,7 @@ export function controller() {
       if (changedSide) d.lab.ranges = suggestedRanges(d.machine, d.c.committed.params)
       panel.value = undefined
       changed.value = true
-      if (d.lab.phase === 'running') {
-        const view = d.view
-        d.view = 'lab'
-        run()
-        d.view = view
-      }
+      if (d.lab.phase === 'running') run(undefined, true)
       notice('已提交工况 r' + d.c.revision + (changedSide ? ' · 供电侧与建议量程已更新' : ''))
     })
   }
@@ -338,7 +360,10 @@ export function controller() {
     readOnly,
     isDraft,
     issues,
-    visibleInput,
+    health,
+    verifying,
+    checkKernels,
+    availability,
     activeSteady,
     activeField,
     current,

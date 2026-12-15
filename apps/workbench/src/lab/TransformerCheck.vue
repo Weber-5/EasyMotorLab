@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import type { Diagnostic, SteadyResult } from '../domain/types'
 import { quantities } from '../electrical/quantities'
 import { instantiateSteady } from '../runtime/steady'
+import { loadKernel } from '../runtime/artifacts'
 
 defineProps<{ digits: number }>()
 const measurements = [
@@ -27,9 +28,7 @@ async function estimate() {
   busy.value = true
   try {
     if (!kernel) {
-      const response = await fetch(new URL('../generated/em_web.wasm', import.meta.url))
-      if (!response.ok) throw new Error()
-      kernel = await instantiateSteady(await response.arrayBuffer())
+      kernel = await instantiateSteady(await loadKernel('steady'))
     }
     result.value = kernel('tx', 'transformer', {
       params: { secondary: 'estimate', ...input.value },
