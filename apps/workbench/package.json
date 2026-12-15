@@ -1,24 +1,38 @@
 {
   "name": "@easymotorlab/workbench",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "tauri": "tauri",
+    "kernels": "node scripts/kernels.mjs",
+    "predev": "npm run kernels",
+    "prebuild": "npm run kernels",
+    "pretest": "npm run kernels",
+    "test": "node --import tsx --test --test-concurrency=2 \"tests/*.test.*\"",
     "dev": "vite --host 127.0.0.1",
     "check": "vue-tsc --noEmit",
     "build": "npm run check && vite build",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
-    "vue": "3.5.40",
-    "three": "0.185.1"
+    "@lucide/vue": "1.92.0",
+    "@noble/hashes": "2.5.0",
+    "@tauri-apps/api": "2.13.0",
+    "fflate": "0.8.4",
+    "three": "0.185.1",
+    "vue": "3.5.47",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
     "@types/node": "22.20.3",
     "@types/three": "0.185.0",
     "@vitejs/plugin-vue": "6.1.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
     "typescript": "5.9.3",
-    "vite": "7.3.6",
+    "vite": "7.3.8",
     "vue-tsc": "3.2.6"
   }
 }
