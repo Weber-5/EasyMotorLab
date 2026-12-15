@@ -40,7 +40,9 @@ const changed = computed(() => new Set(changedKeys(props.desk.c)))
 const rows = computed(() =>
   selected.value
     .map((key) => {
-      const entries = props.desk.machine.fields.filter((f) => f.group === key && applies(f.when, p.value))
+      const entries = props.desk.machine.fields.filter(
+        (f) => f.group === key && (applies(f.when, p.value) || props.issues.some((e) => e.field === f.key)),
+      )
       if (props.desk.view === 'lab' && !props.full) {
         const variable = labTask(props.desk.machine).variable
         entries.sort((a, b) => Number(b.key === variable) - Number(a.key === variable))
@@ -68,6 +70,10 @@ function edit(f: ParamSpec, ev: Event) {
   const text = (ev.target as HTMLInputElement).value
   if (!f.options) raw.value[f.key] = text
   emit('edit', f.key, text, unit(f), props.desk.c.revision)
+}
+function revertField(f: ParamSpec) {
+  delete raw.value[f.key]
+  emit('edit', f.key, String(props.desk.c.committed.params[f.key]), f.unit, props.desk.c.revision)
 }
 function nudge(f: ParamSpec, sign: number) {
   const v = p.value[f.key]
@@ -177,6 +183,10 @@ function reveal() {
             原值 {{ desk.c.committed.params[f.key] }} {{ f.unit }}
           </p>
           <p v-if="full && f.note" class="annotation">{{ f.note }}</p>
+          <div v-if="problem(f) && !applies(f.when, p)" class="inactive-error">
+            当前模式不使用此项，先前的无效输入仍在草稿中。
+            <button :disabled="locked(f)" @click="revertField(f)">恢复{{ f.label }}原值</button>
+          </div>
         </div>
       </details>
     </div>
@@ -190,6 +200,16 @@ function reveal() {
 .parameters {
   padding: 0 14px 14px;
   background: white;
+}
+.inactive-error {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0;
+}
+.inactive-error button {
+  font-size: 12px;
+  color: var(--blue);
+  min-height: 28px;
 }
 .parameter-heading,
 .parameter-heading h3,

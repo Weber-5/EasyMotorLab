@@ -3,6 +3,7 @@ import type { Diagnostic, Input, Machine, ParamSpec, SectionKind, ViewId } from 
 import { assemblyParts, defaultWindings } from '../assembly'
 import { electricalDefaults, electricalFields, elements, quantities, validateElectrical } from '../electrical'
 import { defaultGeometry, fieldDefaults, fieldFields, fieldRegions, validateField } from '../field'
+import { validateWindings } from '../field/parameters'
 import { defaultWires, devicePorts, experimentIds, teachingRatings } from '../lab'
 import { digest, lookup, machineKey } from './identity'
 import { bindingsFor } from './links'
@@ -264,6 +265,14 @@ export function inspect(machine: Machine): Inspection {
     }
   }
   const input = initialInput(m)
+  if (!missingCoils) {
+    const topology = validateWindings(k, input)
+    if (topology.length) {
+      errors.push(...topology)
+      reduce('electrical', '槽边、回边或绕组端子不完整。')
+      reduce('field', '绕组拓扑未通过核验。')
+    }
+  }
   if (!restricted.field) errors.push(...validateField(k, input))
   if (!restricted.electrical) errors.push(...validateElectrical(k, input))
   if (!m.evidence.some((e) => ['L2', 'L3', 'L4'].includes(e.level))) {

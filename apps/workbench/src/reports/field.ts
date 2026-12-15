@@ -140,6 +140,8 @@ export function fieldReport(d: Desk, runId: string, frame: number, path?: Sample
     ...info,
     analysis: snap.analysis,
     source: 'independent static current',
+    currentReference:
+      'Given winding current enters the first listed terminal. Sign refers to winding orientation. Cage currents use the specified spatial distribution.',
     inputDefinitions: ctx.inputDefinitions,
     input,
     frameIndex: frame,

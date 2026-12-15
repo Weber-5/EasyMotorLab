@@ -205,6 +205,26 @@ export function validateField(kind: SectionKind, input: Input): Diagnostic[] {
         issue('rotorSlotHalf', '转子相邻槽之间没有齿宽。')
     }
   }
+  return [...problems, ...validateWindings(kind, input, true)]
+}
+
+/** Coil connectivity remains checkable even for a drawing with no material
+ * data. Absolute dimensions are required only for the fill test. */
+export function validateWindings(kind: SectionKind, input: Input, checkFill = false): Diagnostic[] {
+  const problems: Diagnostic[] = []
+  const p = input.params as Geometry
+  const fixed = kind === 'transformer',
+    dc = kind === 'dc'
+  function issue(field: string, message: string, remedy = '检查绕组表、槽边和实际引出端。') {
+    problems.push({ field, message, remedy, code: 'WINDING' })
+  }
+  if (
+    !fixed &&
+    (!Number.isSafeInteger(p.slots) || !Number.isSafeInteger(p.poles) || p.poles < 2 || p.slots < 2)
+  ) {
+    issue('slots', '无法核验绕组，槽数及极数须为有效整数。')
+    return problems
+  }
   const ids = fixed
     ? ['winding.hv', 'winding.lv']
     : dc
@@ -302,7 +322,7 @@ export function validateField(kind: SectionKind, input: Input): Diagnostic[] {
     } else if (kind === 'round') {
       area = ((p.rotorR ** 2 - p.rotorSlotR ** 2) * p.rotorSlotHalf * Math.PI) / 180
     } else area = ((p.coilOuterR ** 2 - p.coilInnerR ** 2) * (p.coilHalf - p.neckHalf) * Math.PI) / 360
-    if (w.turns * p.wireArea > area * p.fillLimit)
+    if (checkFill && w.turns * p.wireArea > area * p.fillLimit)
       issue('wireArea', w.name + ' 超出导体窗口的允许槽满率。', '减小导线截面或匝数，或扩大导体窗口。')
   }
   if (!fixed && slots.size !== p.slots * (dc ? 2 : 1))

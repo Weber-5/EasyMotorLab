@@ -5,7 +5,6 @@ import { inputHash, models } from '../runtime/jobs'
 import { digest } from '../domain/identity'
 import { builtins } from '../domain/catalog'
 import { fieldFields } from '../field'
-import { electricalFields } from '../electrical'
 import { benchNetwork } from '../lab/wiring'
 import { applies } from '../domain/links'
 
@@ -47,7 +46,7 @@ export function context(desk: Desk, field: boolean) {
   }
   const specs = field
     ? fieldFields(known.kind)
-    : [...electricalFields(known.kind), ...fieldFields(known.kind).filter((f) => f.group === 'geometry')]
+    : known.fields.filter((f) => ['operation', 'model', 'geometry'].includes(f.group))
   const inputDefinitions = Object.fromEntries(
     specs.map((f) => [
       f.key,
@@ -62,7 +61,7 @@ type Context = ReturnType<typeof context>
 function parameters(specs: ParamSpec[], input: Input) {
   return Object.fromEntries(
     specs
-      .filter((f) => applies(f.when, input.params))
+      .filter((f) => applies(f.when, input.params) && (f.key !== 'ambient' || f.key in input.params))
       .map((f) => {
         const value = input.params[f.key]
         if (f.options) ensure(f.options.some((o) => o.value === value))

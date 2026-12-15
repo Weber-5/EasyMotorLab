@@ -22,7 +22,15 @@ export function convert(value: number, source: string, target: string) {
   if (!group) throw new Error('量纲不兼容：' + source + ' → ' + target)
   const [from, add = 0] = group[source],
     [to, subtract = 0] = group[target]
-  const answer = (value * from + add - subtract) / to
+  // Move the exponent through the decimal representation for SI prefixes.
+  // A binary multiplication like 1150 * .001 can otherwise change the very
+  // last bit of a committed 1.15 A value and invalidate its observation.
+  const scale = Math.log10(from / to)
+  const [mantissa, power = '0'] = String(value).split('e')
+  const answer =
+    !add && !subtract && Number.isInteger(scale)
+      ? Number(mantissa + 'e' + (Number(power) + scale))
+      : (value * from + add - subtract) / to
   if (!Number.isFinite(answer)) throw new Error('数值超出允许范围')
   // Cancel floating point round-off at exact integral inputs (293.15 K etc.).
   const nearest = Math.round(answer)

@@ -60,7 +60,8 @@ export function editWinding(
 }
 function refreshLayout(m: Machine, c: Case) {
   try {
-    const coils = defaultWindings(m.kind, c.draft.params)
+    const { slots, poles } = c.draft.params
+    const coils = defaultWindings(m.kind, { slots, poles })
     for (const winding of c.draft.windings) {
       const updated = coils.find((w) => w.id === winding.id)
       if (updated?.sides) {
@@ -83,6 +84,15 @@ export function change(m: Machine, c: Case, key: string, raw: string | number, u
   if (spec.options || value === undefined) next = String(raw)
   else next = convert(value, unit ?? spec.unit, spec.unit)
   const input = c.draft
+  const prior = c.committed.params[key]
+  if (
+    unit &&
+    unit !== spec.unit &&
+    typeof prior === 'number' &&
+    typeof next === 'number' &&
+    Math.abs(next - prior) <= 4 * Number.EPSILON * Math.abs(prior)
+  )
+    next = prior
   if (input.params[key] === next) return
   const guided =
     connectionKeys.includes(key) &&

@@ -19,6 +19,7 @@ import { scanAngles, withAngle, type FieldSequence, type ScanSpec } from './comp
 import { makeSection, type Section } from './section'
 import { draw, range, scaleColors, screen, type Layers } from './drawing'
 import { locate } from './sampling'
+import { zonesFor } from './selection'
 import { fieldRecord } from './record'
 import { defaultScan, matchesFieldPlan } from './history'
 import Readout from './Readout.vue'
@@ -153,18 +154,9 @@ const sampleIndex = computed(() =>
   ),
 )
 const sample = computed(() => record.value?.samples[sampleIndex.value])
-const highlight = computed(() => {
-  const list: number[] = []
-  for (const [tag, z] of section.value?.zones.entries() ?? []) {
-    if (
-      (props.selection?.kind === 'winding' && props.selection.id === z.winding) ||
-      (props.selection?.kind === 'region' && props.selection.id === z.id) ||
-      (props.selection?.kind !== 'winding' && props.linked.regions.includes(z.id))
-    )
-      list.push(tag)
-  }
-  return list
-})
+const highlight = computed(() =>
+  zonesFor(props.machine, props.input, section.value?.zones ?? [], props.selection, props.linked),
+)
 const selected = computed(() => {
   const i = props.state.zone
   return section.value?.zones[i] && highlight.value.includes(i) ? i : highlight.value[0]
@@ -588,6 +580,15 @@ const number = (v: number) => Number(v.toFixed(props.digits))
           <p v-if="frame">截面面积 {{ number(frame.areas[selected] * 1e6) }} mm²</p>
         </div>
         <p v-if="frame">{{ sources.map(([k, v]) => k + ' ' + v + ' A').join(' · ') }}。{{ label }}</p>
+        <details class="source-basis">
+          <summary>给定电流的参考方向</summary>
+          <p>
+            独立场电流按当前绕组表的首端流入为正。若对调引出端，相同给定值会对应不同的实际流向。稳态实验仍按外部端号定向。
+          </p>
+          <p v-for="w in input.windings" :key="w.id">
+            {{ w.name }} · {{ w.terminals.join(' → ') || '给定的导条空间分布' }}
+          </p>
+        </details>
         <p v-if="scanMode && (kind === 'sm' || kind === 'round') && p.frequency > 0">
           同步运行换算例 · {{ p.frequency }} Hz，电周期 {{ number(1000 / p.frequency) }} ms，机械一周
           {{ number((500 * p.poles) / p.frequency) }} ms。扫描仅改变机械角。
