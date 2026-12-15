@@ -6,12 +6,11 @@ import {
   Mesh,
   PCFShadowMap,
   PlaneGeometry,
-  PMREMGenerator,
   Scene,
   ShadowMaterial,
   WebGLRenderer,
 } from 'three'
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { studioEnvironment } from './studio'
 import type { Assembly } from './model'
 import type { projection } from './projection'
 import { raster } from './raster'
@@ -38,13 +37,9 @@ function graphics(canvas: HTMLCanvasElement): Renderer {
   renderer.shadowMap.type = PCFShadowMap
   renderer.shadowMap.autoUpdate = false
   const scene = new Scene()
-  const pmrem = new PMREMGenerator(renderer)
-  const studio = new RoomEnvironment()
-  const env = pmrem.fromScene(studio, 0.04, 0.1, 100, { size: 64 })
+  const env = studioEnvironment(renderer)
   scene.environment = env.texture
   scene.environmentIntensity = 0.54
-  studio.dispose()
-  pmrem.dispose()
   const key = new DirectionalLight(0xfff2e4, 2)
   key.position.set(-320, 960, 310)
   key.castShadow = true

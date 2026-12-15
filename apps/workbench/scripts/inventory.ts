@@ -15,6 +15,11 @@ interface Resource {
 const root = realpathSync(fileURLToPath(new URL('../../../', import.meta.url)))
 const manifest = join(root, 'assets/distribution.json')
 const approved: [string, Grant, string][] = [
+  [
+    'apps/workbench/src/assembly/studio.pmrem.z',
+    'generated-teaching',
+    'Three.js r185 RoomEnvironment，由 tools/assembly/studio.py 烘焙为无损半浮点光照贴图',
+  ],
   ['assets/teaching/catalog.json', 'original', 'EasyMotorLab 合成设备定义，版本与来源见各条目'],
   ['assets/machines/sm4/machine.json', 'numeric-reference', '自建同步机参考几何，限同条件误差核验'],
   ['cases/sm4-field.json', 'numeric-reference', 'tools/reference/field_plate.py 的线性静磁参考量'],

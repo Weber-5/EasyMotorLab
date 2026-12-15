@@ -1,0 +1,2042 @@
+[
+  {
+    "ms": {
+      "loaded": 13.2,
+      "seed": 13.8,
+      "model": 77.5,
+      "glBegin": 77.5,
+      "gl": 82.9,
+      "envBegin": 87.5,
+      "pmrem": 881.9,
+      "envReady": 882.5,
+      "setup": 883,
+      "raf": 883.1,
+      "proj": 886.8,
+      "submit": 887.3,
+      "draw": 1012,
+      "paint1": 1012.7,
+      "paint2": 1015.9,
+      "picked": 1019.8
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 30,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 21.5,
+      "seed": 22.3,
+      "model": 99.4,
+      "glBegin": 99.7,
+      "gl": 103.8,
+      "envBegin": 108.6,
+      "pmrem": 122.2,
+      "envReady": 122.2,
+      "setup": 122.6,
+      "raf": 122.8,
+      "proj": 125.8,
+      "submit": 126.2,
+      "draw": 260.1,
+      "paint1": 260.8,
+      "paint2": 269.8,
+      "picked": 273.7
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.09999999962747,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 31,
+      "seed": 31.6,
+      "model": 94.5,
+      "glBegin": 94.8,
+      "gl": 99.4,
+      "envBegin": 103.9,
+      "pmrem": 122.3,
+      "envReady": 122.3,
+      "setup": 122.7,
+      "raf": 122.8,
+      "proj": 126.5,
+      "submit": 126.9,
+      "draw": 256.8,
+      "paint1": 257.7,
+      "paint2": 272.8,
+      "picked": 276.9
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.90000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 14.4,
+      "seed": 15.1,
+      "model": 87.3,
+      "glBegin": 87.4,
+      "gl": 91.5,
+      "envBegin": 96.6,
+      "pmrem": 910.3,
+      "envReady": 911,
+      "setup": 911.8,
+      "raf": 912.2,
+      "proj": 916.1,
+      "submit": 916.7,
+      "draw": 1056.1,
+      "paint1": 1057,
+      "paint2": 1065,
+      "picked": 1069
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.699999999254942,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 13.5,
+      "seed": 14,
+      "model": 87.1,
+      "glBegin": 87.2,
+      "gl": 92.4,
+      "envBegin": 97.7,
+      "pmrem": 720,
+      "envReady": 720.8,
+      "setup": 721.5,
+      "raf": 721.7,
+      "proj": 725.1,
+      "submit": 725.7,
+      "draw": 885.7,
+      "paint1": 886.7,
+      "paint2": 893.1,
+      "picked": 900.7
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 24.600000001490116,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 21.9,
+      "seed": 22.5,
+      "model": 96.5,
+      "glBegin": 96.9,
+      "gl": 101.1,
+      "envBegin": 107.1,
+      "pmrem": 122.4,
+      "envReady": 122.4,
+      "setup": 122.9,
+      "raf": 123.1,
+      "proj": 126.6,
+      "submit": 127.1,
+      "draw": 261.3,
+      "paint1": 261.9,
+      "paint2": 267.4,
+      "picked": 271.4
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 30.300000000745058,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 17.1,
+      "seed": 17.6,
+      "model": 83.7,
+      "glBegin": 84.3,
+      "gl": 89.1,
+      "envBegin": 94,
+      "pmrem": 107.2,
+      "envReady": 107.2,
+      "setup": 107.7,
+      "raf": 107.8,
+      "proj": 111,
+      "submit": 111.8,
+      "draw": 245.5,
+      "paint1": 246.1,
+      "paint2": 255.9,
+      "picked": 260.3
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.699999999254942,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 16.9,
+      "seed": 17.7,
+      "model": 98.2,
+      "glBegin": 98.5,
+      "gl": 103.8,
+      "envBegin": 109.8,
+      "pmrem": 674.5,
+      "envReady": 675,
+      "setup": 675.4,
+      "raf": 675.6,
+      "proj": 678.3,
+      "submit": 678.7,
+      "draw": 812,
+      "paint1": 812.7,
+      "paint2": 819.9,
+      "picked": 824.2
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.899999998509884,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 29.1,
+      "seed": 29.6,
+      "model": 134.2,
+      "glBegin": 134.7,
+      "gl": 140.8,
+      "envBegin": 147.7,
+      "pmrem": 795.8,
+      "envReady": 796.4,
+      "setup": 796.7,
+      "raf": 796.9,
+      "proj": 799.9,
+      "submit": 800.4,
+      "draw": 945.7,
+      "paint1": 946.5,
+      "paint2": 958.4,
+      "picked": 962.6
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.5,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 18.9,
+      "seed": 19.5,
+      "model": 93.5,
+      "glBegin": 93.9,
+      "gl": 99.7,
+      "envBegin": 106.6,
+      "pmrem": 121,
+      "envReady": 121,
+      "setup": 121.7,
+      "raf": 121.7,
+      "proj": 125.5,
+      "submit": 126.5,
+      "draw": 286.1,
+      "paint1": 287.3,
+      "paint2": 302.8,
+      "picked": 308.1
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 27.800000000745058,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 20.8,
+      "seed": 21.3,
+      "model": 95.7,
+      "glBegin": 96.1,
+      "gl": 101.1,
+      "envBegin": 108.6,
+      "pmrem": 127,
+      "envReady": 127,
+      "setup": 127.6,
+      "raf": 127.8,
+      "proj": 132.8,
+      "submit": 133.7,
+      "draw": 285.4,
+      "paint1": 286.5,
+      "paint2": 301,
+      "picked": 305.7
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.199999999254942,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 16.1,
+      "seed": 16.6,
+      "model": 87.3,
+      "glBegin": 87.8,
+      "gl": 92.2,
+      "envBegin": 97,
+      "pmrem": 827.4,
+      "envReady": 828.2,
+      "setup": 828.7,
+      "raf": 828.9,
+      "proj": 832,
+      "submit": 832.6,
+      "draw": 972,
+      "paint1": 972.7,
+      "paint2": 989.4,
+      "picked": 993.8
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.800000000745058,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 20.2,
+      "seed": 20.8,
+      "model": 114.7,
+      "glBegin": 114.9,
+      "gl": 119.6,
+      "envBegin": 126.7,
+      "pmrem": 714,
+      "envReady": 714.5,
+      "setup": 714.8,
+      "raf": 714.9,
+      "proj": 717.3,
+      "submit": 717.7,
+      "draw": 862.6,
+      "paint1": 863.8,
+      "paint2": 870.7,
+      "picked": 877.9
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 25.799999998882413,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 17.4,
+      "seed": 17.9,
+      "model": 85.3,
+      "glBegin": 85.8,
+      "gl": 90.1,
+      "envBegin": 96,
+      "pmrem": 108.5,
+      "envReady": 108.6,
+      "setup": 109,
+      "raf": 109.1,
+      "proj": 112.1,
+      "submit": 112.5,
+      "draw": 246.7,
+      "paint1": 247.3,
+      "paint2": 263.8,
+      "picked": 267.6
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.699999999254942,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 22.8,
+      "seed": 23.3,
+      "model": 91.1,
+      "glBegin": 91.5,
+      "gl": 96,
+      "envBegin": 100.6,
+      "pmrem": 114,
+      "envReady": 114,
+      "setup": 114.4,
+      "raf": 114.5,
+      "proj": 117.4,
+      "submit": 118.1,
+      "draw": 250.2,
+      "paint1": 250.8,
+      "paint2": 266.8,
+      "picked": 270.6
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 30.5,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 21.5,
+      "seed": 22.2,
+      "model": 98,
+      "glBegin": 98.2,
+      "gl": 102.8,
+      "envBegin": 108.6,
+      "pmrem": 695.4,
+      "envReady": 695.9,
+      "setup": 696.3,
+      "raf": 696.4,
+      "proj": 698.9,
+      "submit": 699.4,
+      "draw": 833,
+      "paint1": 834,
+      "paint2": 849.6,
+      "picked": 853.6
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 27.799999998882413,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 15.1,
+      "seed": 15.7,
+      "model": 100.5,
+      "glBegin": 100.6,
+      "gl": 105.5,
+      "envBegin": 111,
+      "pmrem": 750.4,
+      "envReady": 750.9,
+      "setup": 751.2,
+      "raf": 751.4,
+      "proj": 754.2,
+      "submit": 754.7,
+      "draw": 907.7,
+      "paint1": 908.5,
+      "paint2": 924.7,
+      "picked": 928.9
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 30.40000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 18.5,
+      "seed": 19.1,
+      "model": 90.2,
+      "glBegin": 90.6,
+      "gl": 94.3,
+      "envBegin": 99.6,
+      "pmrem": 112.7,
+      "envReady": 112.7,
+      "setup": 113.1,
+      "raf": 113.2,
+      "proj": 116.6,
+      "submit": 117.5,
+      "draw": 255.8,
+      "paint1": 256.4,
+      "paint2": 261.7,
+      "picked": 265.8
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.90000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 42.1,
+      "seed": 42.9,
+      "model": 133.6,
+      "glBegin": 134,
+      "gl": 139.4,
+      "envBegin": 144.8,
+      "pmrem": 162.4,
+      "envReady": 162.4,
+      "setup": 163,
+      "raf": 163.1,
+      "proj": 167,
+      "submit": 168.1,
+      "draw": 325.6,
+      "paint1": 326.5,
+      "paint2": 332.5,
+      "picked": 336.4
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.899999998509884,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 21.6,
+      "seed": 22.3,
+      "model": 87.8,
+      "glBegin": 87.9,
+      "gl": 91.9,
+      "envBegin": 97,
+      "pmrem": 860.1,
+      "envReady": 860.6,
+      "setup": 861.1,
+      "raf": 861.4,
+      "proj": 865.3,
+      "submit": 866,
+      "draw": 1030.3,
+      "paint1": 1031.9,
+      "paint2": 1047.8,
+      "picked": 1053
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.59999999962747,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 16.3,
+      "seed": 17,
+      "model": 96.7,
+      "glBegin": 96.8,
+      "gl": 101.5,
+      "envBegin": 106.8,
+      "pmrem": 716.8,
+      "envReady": 717.5,
+      "setup": 717.9,
+      "raf": 718,
+      "proj": 720.9,
+      "submit": 721.4,
+      "draw": 856.7,
+      "paint1": 857.4,
+      "paint2": 873,
+      "picked": 877.3
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.40000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 24.6,
+      "seed": 25.2,
+      "model": 98.2,
+      "glBegin": 98.7,
+      "gl": 103.5,
+      "envBegin": 109.5,
+      "pmrem": 124.3,
+      "envReady": 124.3,
+      "setup": 124.9,
+      "raf": 125,
+      "proj": 128.7,
+      "submit": 129.2,
+      "draw": 275.2,
+      "paint1": 275.9,
+      "paint2": 282.5,
+      "picked": 286.9
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.700000001117587,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 18.2,
+      "seed": 18.8,
+      "model": 92,
+      "glBegin": 92.7,
+      "gl": 98.3,
+      "envBegin": 102.7,
+      "pmrem": 116.7,
+      "envReady": 116.7,
+      "setup": 117.1,
+      "raf": 117.3,
+      "proj": 121.2,
+      "submit": 122,
+      "draw": 256.9,
+      "paint1": 257.6,
+      "paint2": 257.8,
+      "picked": 261.8
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 30,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 18.4,
+      "seed": 19.2,
+      "model": 111.9,
+      "glBegin": 112,
+      "gl": 118.1,
+      "envBegin": 124.7,
+      "pmrem": 852.4,
+      "envReady": 852.8,
+      "setup": 853.1,
+      "raf": 853.2,
+      "proj": 856,
+      "submit": 856.3,
+      "draw": 994.2,
+      "paint1": 995,
+      "paint2": 997.9,
+      "picked": 1002.4
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.5,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 19.3,
+      "seed": 20,
+      "model": 97.5,
+      "glBegin": 97.6,
+      "gl": 102.5,
+      "envBegin": 108.6,
+      "pmrem": 750.6,
+      "envReady": 751.3,
+      "setup": 751.5,
+      "raf": 751.7,
+      "proj": 754.3,
+      "submit": 754.5,
+      "draw": 885.9,
+      "paint1": 886.6,
+      "paint2": 888.4,
+      "picked": 892.6
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.90000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 18,
+      "seed": 18.5,
+      "model": 87.2,
+      "glBegin": 87.6,
+      "gl": 91.8,
+      "envBegin": 97.6,
+      "pmrem": 112.2,
+      "envReady": 112.3,
+      "setup": 112.8,
+      "raf": 112.9,
+      "proj": 116.4,
+      "submit": 116.8,
+      "draw": 249.5,
+      "paint1": 250.2,
+      "paint2": 260.7,
+      "picked": 264.5
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 30.199999999254942,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 20.3,
+      "seed": 20.9,
+      "model": 99.5,
+      "glBegin": 100.1,
+      "gl": 105.2,
+      "envBegin": 113,
+      "pmrem": 129.9,
+      "envReady": 129.9,
+      "setup": 130.4,
+      "raf": 130.6,
+      "proj": 134.7,
+      "submit": 135.2,
+      "draw": 281.8,
+      "paint1": 282.5,
+      "paint2": 295.6,
+      "picked": 299.5
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 30.199999999254942,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 18,
+      "seed": 18.7,
+      "model": 95.8,
+      "glBegin": 95.9,
+      "gl": 100.7,
+      "envBegin": 106.1,
+      "pmrem": 891,
+      "envReady": 891.7,
+      "setup": 892.1,
+      "raf": 892.3,
+      "proj": 895.1,
+      "submit": 895.5,
+      "draw": 1023.4,
+      "paint1": 1023.9,
+      "paint2": 1037.2,
+      "picked": 1041.4
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.40000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 18.5,
+      "seed": 19.3,
+      "model": 100.6,
+      "glBegin": 100.7,
+      "gl": 106.4,
+      "envBegin": 112.1,
+      "pmrem": 900.5,
+      "envReady": 900.9,
+      "setup": 901.2,
+      "raf": 901.4,
+      "proj": 904.1,
+      "submit": 904.5,
+      "draw": 1045.5,
+      "paint1": 1046.3,
+      "paint2": 1054,
+      "picked": 1058.7
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.5,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 20.4,
+      "seed": 21.1,
+      "model": 98.6,
+      "glBegin": 99,
+      "gl": 103.7,
+      "envBegin": 109.5,
+      "pmrem": 124.5,
+      "envReady": 124.5,
+      "setup": 125,
+      "raf": 125.1,
+      "proj": 128.5,
+      "submit": 129,
+      "draw": 295.5,
+      "paint1": 296.1,
+      "paint2": 304.8,
+      "picked": 308.5
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.700000001117587,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 16.5,
+      "seed": 17.1,
+      "model": 80.2,
+      "glBegin": 80.6,
+      "gl": 85.6,
+      "envBegin": 90.5,
+      "pmrem": 102.8,
+      "envReady": 102.8,
+      "setup": 103.2,
+      "raf": 103.3,
+      "proj": 106.3,
+      "submit": 106.6,
+      "draw": 258.2,
+      "paint1": 258.9,
+      "paint2": 265.9,
+      "picked": 270
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.09999999962747,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 19.7,
+      "seed": 20.4,
+      "model": 104.2,
+      "glBegin": 104.2,
+      "gl": 110.1,
+      "envBegin": 118.9,
+      "pmrem": 955.1,
+      "envReady": 955.7,
+      "setup": 956.2,
+      "raf": 956.3,
+      "proj": 959.3,
+      "submit": 959.8,
+      "draw": 1111.5,
+      "paint1": 1112.4,
+      "paint2": 1122.1,
+      "picked": 1126.9
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.09999999962747,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 39,
+      "seed": 39.5,
+      "model": 102.9,
+      "glBegin": 103.1,
+      "gl": 107.7,
+      "envBegin": 112.3,
+      "pmrem": 800.3,
+      "envReady": 800.6,
+      "setup": 801,
+      "raf": 801,
+      "proj": 803.8,
+      "submit": 804.2,
+      "draw": 927.1,
+      "paint1": 927.6,
+      "paint2": 937.1,
+      "picked": 941.5
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.700000001117587,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 24.9,
+      "seed": 25.4,
+      "model": 90.5,
+      "glBegin": 90.9,
+      "gl": 96.1,
+      "envBegin": 101.3,
+      "pmrem": 113.9,
+      "envReady": 113.9,
+      "setup": 114.4,
+      "raf": 114.4,
+      "proj": 117.5,
+      "submit": 117.8,
+      "draw": 251.3,
+      "paint1": 252.1,
+      "paint2": 254.9,
+      "picked": 258.8
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.300000000745058,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 20.8,
+      "seed": 21.3,
+      "model": 96.3,
+      "glBegin": 96.8,
+      "gl": 101.5,
+      "envBegin": 108.5,
+      "pmrem": 123.9,
+      "envReady": 123.9,
+      "setup": 124.5,
+      "raf": 124.5,
+      "proj": 127.9,
+      "submit": 128.3,
+      "draw": 277.8,
+      "paint1": 278.6,
+      "paint2": 280,
+      "picked": 284.1
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.800000000745058,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 25.1,
+      "seed": 25.7,
+      "model": 90.8,
+      "glBegin": 90.8,
+      "gl": 94.5,
+      "envBegin": 99.2,
+      "pmrem": 759.3,
+      "envReady": 759.8,
+      "setup": 760.2,
+      "raf": 760.3,
+      "proj": 763.3,
+      "submit": 763.7,
+      "draw": 905.4,
+      "paint1": 906.1,
+      "paint2": 908.4,
+      "picked": 913
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.5,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 24,
+      "seed": 24.7,
+      "model": 102.7,
+      "glBegin": 102.8,
+      "gl": 108,
+      "envBegin": 115,
+      "pmrem": 1127.4,
+      "envReady": 1127.9,
+      "setup": 1128.4,
+      "raf": 1128.5,
+      "proj": 1131.6,
+      "submit": 1132,
+      "draw": 1301.7,
+      "paint1": 1302.8,
+      "paint2": 1305.3,
+      "picked": 1311.1
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 27.699999999254942,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 21.1,
+      "seed": 21.8,
+      "model": 107.3,
+      "glBegin": 107.9,
+      "gl": 114.2,
+      "envBegin": 121.6,
+      "pmrem": 138.3,
+      "envReady": 138.3,
+      "setup": 138.9,
+      "raf": 139.1,
+      "proj": 142.8,
+      "submit": 143.7,
+      "draw": 296.9,
+      "paint1": 297.6,
+      "paint2": 300.8,
+      "picked": 305
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 27.299999998882413,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 21.1,
+      "seed": 21.8,
+      "model": 97,
+      "glBegin": 97.3,
+      "gl": 102,
+      "envBegin": 107.6,
+      "pmrem": 122,
+      "envReady": 122,
+      "setup": 122.5,
+      "raf": 122.6,
+      "proj": 126,
+      "submit": 126.4,
+      "draw": 271.4,
+      "paint1": 272.2,
+      "paint2": 277.5,
+      "picked": 283.4
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 27.699999999254942,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 24.6,
+      "seed": 25.2,
+      "model": 93.7,
+      "glBegin": 93.7,
+      "gl": 98.6,
+      "envBegin": 103.7,
+      "pmrem": 817.4,
+      "envReady": 818.1,
+      "setup": 818.5,
+      "raf": 818.6,
+      "proj": 821.5,
+      "submit": 821.9,
+      "draw": 971.4,
+      "paint1": 972.2,
+      "paint2": 983.5,
+      "picked": 988.5
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.5,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 24.1,
+      "seed": 25,
+      "model": 126,
+      "glBegin": 126.1,
+      "gl": 131,
+      "envBegin": 137.2,
+      "pmrem": 803.5,
+      "envReady": 804.2,
+      "setup": 804.8,
+      "raf": 805,
+      "proj": 809.3,
+      "submit": 809.9,
+      "draw": 979.8,
+      "paint1": 981.5,
+      "paint2": 985.4,
+      "picked": 991.2
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 27,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 32,
+      "seed": 33.1,
+      "model": 169.8,
+      "glBegin": 170.5,
+      "gl": 177.3,
+      "envBegin": 188,
+      "pmrem": 210.1,
+      "envReady": 210.2,
+      "setup": 211,
+      "raf": 211.2,
+      "proj": 216.1,
+      "submit": 216.7,
+      "draw": 412.6,
+      "paint1": 414,
+      "paint2": 425.8,
+      "picked": 431
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 27.40000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 20.3,
+      "seed": 20.9,
+      "model": 99,
+      "glBegin": 99.4,
+      "gl": 104.4,
+      "envBegin": 111.7,
+      "pmrem": 126.5,
+      "envReady": 126.5,
+      "setup": 127,
+      "raf": 127.1,
+      "proj": 130.9,
+      "submit": 131.4,
+      "draw": 278.4,
+      "paint1": 279,
+      "paint2": 282.6,
+      "picked": 286.6
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.299999998882413,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 23.6,
+      "seed": 24.5,
+      "model": 133,
+      "glBegin": 133.1,
+      "gl": 139.7,
+      "envBegin": 150.6,
+      "pmrem": 801.1,
+      "envReady": 801.6,
+      "setup": 801.9,
+      "raf": 802,
+      "proj": 804.5,
+      "submit": 804.8,
+      "draw": 927.4,
+      "paint1": 928.1,
+      "paint2": 940.1,
+      "picked": 944
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 30.59999999962747,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 15.4,
+      "seed": 16,
+      "model": 98.7,
+      "glBegin": 98.9,
+      "gl": 103.6,
+      "envBegin": 108.5,
+      "pmrem": 701.8,
+      "envReady": 702.5,
+      "setup": 703,
+      "raf": 703.1,
+      "proj": 706.2,
+      "submit": 706.7,
+      "draw": 874.8,
+      "paint1": 876,
+      "paint2": 890.5,
+      "picked": 896
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.300000000745058,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 17.4,
+      "seed": 17.9,
+      "model": 82.5,
+      "glBegin": 83,
+      "gl": 86.9,
+      "envBegin": 91.2,
+      "pmrem": 103.3,
+      "envReady": 103.3,
+      "setup": 103.6,
+      "raf": 103.8,
+      "proj": 106.8,
+      "submit": 107.5,
+      "draw": 235.2,
+      "paint1": 235.8,
+      "paint2": 240.2,
+      "picked": 244.3
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 30.300000000745058,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 36.2,
+      "seed": 36.7,
+      "model": 101.2,
+      "glBegin": 101.5,
+      "gl": 106,
+      "envBegin": 111.2,
+      "pmrem": 124.4,
+      "envReady": 124.4,
+      "setup": 124.8,
+      "raf": 124.9,
+      "proj": 128.1,
+      "submit": 128.9,
+      "draw": 259.8,
+      "paint1": 260.9,
+      "paint2": 265.9,
+      "picked": 270.2
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.09999999962747,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 13.4,
+      "seed": 14.1,
+      "model": 77.7,
+      "glBegin": 77.8,
+      "gl": 82,
+      "envBegin": 86.6,
+      "pmrem": 636.6,
+      "envReady": 637.5,
+      "setup": 638.2,
+      "raf": 638.5,
+      "proj": 641.3,
+      "submit": 641.7,
+      "draw": 764.3,
+      "paint1": 765,
+      "paint2": 771.7,
+      "picked": 775.7
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.40000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 14.7,
+      "seed": 15.2,
+      "model": 85.1,
+      "glBegin": 85.2,
+      "gl": 89.9,
+      "envBegin": 96.8,
+      "pmrem": 669.1,
+      "envReady": 669.7,
+      "setup": 670,
+      "raf": 670.2,
+      "proj": 672.8,
+      "submit": 673.1,
+      "draw": 797.3,
+      "paint1": 797.9,
+      "paint2": 802.3,
+      "picked": 806.1
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.700000001117587,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 35.3,
+      "seed": 35.7,
+      "model": 99.8,
+      "glBegin": 100.3,
+      "gl": 105,
+      "envBegin": 109.3,
+      "pmrem": 122.3,
+      "envReady": 122.4,
+      "setup": 122.7,
+      "raf": 122.9,
+      "proj": 125.9,
+      "submit": 126.2,
+      "draw": 287,
+      "paint1": 287.6,
+      "paint2": 299.6,
+      "picked": 303.6
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.90000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 22.5,
+      "seed": 23.2,
+      "model": 103,
+      "glBegin": 103.4,
+      "gl": 108,
+      "envBegin": 113.2,
+      "pmrem": 141.5,
+      "envReady": 141.5,
+      "setup": 142,
+      "raf": 142.1,
+      "proj": 146.1,
+      "submit": 147.4,
+      "draw": 367.2,
+      "paint1": 367.8,
+      "paint2": 370.7,
+      "picked": 374.7
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.90000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 26.6,
+      "seed": 27.3,
+      "model": 98.7,
+      "glBegin": 98.8,
+      "gl": 105.8,
+      "envBegin": 112,
+      "pmrem": 726,
+      "envReady": 726.9,
+      "setup": 727.7,
+      "raf": 727.9,
+      "proj": 731.9,
+      "submit": 732.7,
+      "draw": 920.5,
+      "paint1": 921.4,
+      "paint2": 921.7,
+      "picked": 928.2
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 27.700000001117587,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 15.3,
+      "seed": 15.8,
+      "model": 86.2,
+      "glBegin": 86.2,
+      "gl": 91.5,
+      "envBegin": 97.9,
+      "pmrem": 647.2,
+      "envReady": 647.6,
+      "setup": 647.9,
+      "raf": 648,
+      "proj": 650.4,
+      "submit": 650.8,
+      "draw": 772.4,
+      "paint1": 773,
+      "paint2": 773.6,
+      "picked": 777.7
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.299999998882413,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 18.9,
+      "seed": 19.4,
+      "model": 85.7,
+      "glBegin": 86.2,
+      "gl": 91.4,
+      "envBegin": 96.5,
+      "pmrem": 108.8,
+      "envReady": 108.9,
+      "setup": 109.3,
+      "raf": 109.4,
+      "proj": 112.7,
+      "submit": 113,
+      "draw": 245.8,
+      "paint1": 246.3,
+      "paint2": 252.7,
+      "picked": 256.5
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.90000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 36.3,
+      "seed": 36.9,
+      "model": 99,
+      "glBegin": 99.5,
+      "gl": 103.8,
+      "envBegin": 108.5,
+      "pmrem": 122.1,
+      "envReady": 122.1,
+      "setup": 122.5,
+      "raf": 122.6,
+      "proj": 125.9,
+      "submit": 126.6,
+      "draw": 255.8,
+      "paint1": 256.5,
+      "paint2": 266.3,
+      "picked": 270.3
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.199999999254942,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 14,
+      "seed": 14.5,
+      "model": 78.8,
+      "glBegin": 79,
+      "gl": 83.8,
+      "envBegin": 88.9,
+      "pmrem": 659.7,
+      "envReady": 660.3,
+      "setup": 660.8,
+      "raf": 660.9,
+      "proj": 663.9,
+      "submit": 664.3,
+      "draw": 789.4,
+      "paint1": 790,
+      "paint2": 798.2,
+      "picked": 802.2
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.40000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 16.5,
+      "seed": 17,
+      "model": 87.4,
+      "glBegin": 87.5,
+      "gl": 91.8,
+      "envBegin": 97.2,
+      "pmrem": 655.9,
+      "envReady": 656.3,
+      "setup": 656.6,
+      "raf": 656.7,
+      "proj": 659.4,
+      "submit": 659.8,
+      "draw": 777.9,
+      "paint1": 778.7,
+      "paint2": 782.5,
+      "picked": 786.3
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 17.4,
+      "seed": 18,
+      "model": 86.4,
+      "glBegin": 87,
+      "gl": 91.7,
+      "envBegin": 96.8,
+      "pmrem": 111.3,
+      "envReady": 111.3,
+      "setup": 111.8,
+      "raf": 111.9,
+      "proj": 115.6,
+      "submit": 116.3,
+      "draw": 256.6,
+      "paint1": 257.3,
+      "paint2": 274,
+      "picked": 278.1
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.09999999962747,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 18.3,
+      "seed": 19,
+      "model": 89.4,
+      "glBegin": 89.7,
+      "gl": 94.9,
+      "envBegin": 100,
+      "pmrem": 113.5,
+      "envReady": 113.5,
+      "setup": 113.9,
+      "raf": 114,
+      "proj": 117.3,
+      "submit": 117.6,
+      "draw": 248,
+      "paint1": 248.6,
+      "paint2": 263.1,
+      "picked": 267.1
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 28.40000000037253,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "baked",
+    "kind": "sm"
+  },
+  {
+    "ms": {
+      "loaded": 22.9,
+      "seed": 23.7,
+      "model": 121.6,
+      "glBegin": 121.7,
+      "gl": 127.1,
+      "envBegin": 133.3,
+      "pmrem": 723.5,
+      "envReady": 724.2,
+      "setup": 724.7,
+      "raf": 724.8,
+      "proj": 728.5,
+      "submit": 728.8,
+      "draw": 863.5,
+      "paint1": 864.5,
+      "paint2": 867,
+      "picked": 872.6
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "picked": "frame.housing",
+    "anchor": [
+      -0.23722976877613552,
+      -0.01325745803649686
+    ],
+    "pickMS": 29.09999999962747,
+    "canvas": [
+      904,
+      572,
+      1
+    ],
+    "v": "live",
+    "kind": "sm"
+  }
+]

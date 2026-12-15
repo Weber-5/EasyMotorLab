@@ -2,6 +2,7 @@
 *.png binary
 *.webp binary
 *.glb binary
+*.pmrem.z binary
 *.blend binary
 *.pdf binary
 tests/fixtures/femm-*.csv -text

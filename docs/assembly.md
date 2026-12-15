@@ -44,6 +44,16 @@ python tests/assembly_ui.py
 
 `output/assembly-check/verified/` 保存截图和各次运行结果。检查包括键盘选取、视角调整、切页、每种结构每种模式 10 轮拆装与剖切、隔离、隐藏、临时显现、复位和画布反查，并模拟一次 WebGL 上下文丢失和一次恢复图形加速。节点测试逐部件比较两种坐标下的位姿、重排后的标识以及重复复位结果。
 
+## 工作室环境光
+
+三维装配共用同一套工作室环境光。校样采用 Three.js r185 的 `RoomEnvironment`，`PMREMGenerator.fromScene` 取模糊半径 0.04、近远裁面 0.1 和 100、单面尺寸 64。离线烘焙结果是 336×256 的线性 RGBA16F CubeUV 纹理。`studio.pmrem.z` 以 zlib 无损压缩，构建时内嵌到装配代码，不另发资源请求。
+
+装配首次启用 WebGL 时核对格式、Three.js 修订、长度和 Adler-32 校验值。每个图形上下文各自上传、释放纹理，CPU 端只保留一份 672 KiB 像素缓冲。载入失败则按原光照条件实时生成。软件正投影无需解压这张纹理。
+
+从仓库根目录运行 `python tools/assembly/studio.py` 可在临时目录构建两个测试入口，分别启用内嵌纹理和缺图降级。程序会比较五种结构在 904×572、倍率 1 下的默认帧和选中帧，核对完整 RGBA 像素摘要、选中部件与标签锚点。需要本机 Playwright Chromium、WebGL 2 和支持 Float16Array 的浏览器。验证结束后关闭临时本机服务。
+
+更换工作室或 Three.js 版本时，先复核 CubeUV 排布，再执行 `python tools/assembly/studio.py --write` 更新规范纹理。此操作只改写纹理文件。须对生成结果重新执行比对，并复审分发清单。不同显卡或驱动的实时计算可能产生浮点差异，若摘要不同，应在目标图形环境中检查画面后再决定是否更新。
+
 ## 可编辑工程
 
 导出脚本在 `output/models/` 生成对应 `dc`、`im`、`sm`、`round`、`transformer` 的 GLB 和 JSON。GLB 校验包含文件头、修订、节点归属、法线和材质。使用单独的 Blender 后台进程检查叠厚与坐标，再保存 .blend 工程。以下命令以已将 Blender 加入 PATH 为例。

@@ -3,6 +3,12 @@
   "release": "1.0.0",
   "resources": [
     {
+      "path": "apps/workbench/src/assembly/studio.pmrem.z",
+      "grant": "generated-teaching",
+      "source": "Three.js r185 RoomEnvironment，由 tools/assembly/studio.py 烘焙为无损半浮点光照贴图",
+      "sha256": "62ac76529817461545004379fc44fe219565fbef0b3b574e4b00ffb5e89603ed"
+    },
+    {
       "path": "assets/teaching/catalog.json",
       "grant": "original",
       "source": "EasyMotorLab 合成设备定义，版本与来源见各条目",
