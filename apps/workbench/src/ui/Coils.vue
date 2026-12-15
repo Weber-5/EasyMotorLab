@@ -87,8 +87,14 @@ function revert(w: Winding) {
             : '当前设备没有其他已核验的兼容总成。'
       }}
     </p>
-    <button v-for="other in alternatives" :key="other.id" :disabled="locked" @click="$emit('replace', other)">
-      预览 {{ other.variant }} 电磁总成 <ChevronRight :size="16" />
+    <button
+      v-for="other in alternatives"
+      :key="other.id + '@' + other.revision"
+      :disabled="locked"
+      @click="$emit('replace', other)"
+    >
+      预览 {{ other.name }} · {{ other.variant }} 电磁总成 · {{ other.id }}@{{ other.revision }}
+      <ChevronRight :size="16" />
     </button>
   </div>
 </template>

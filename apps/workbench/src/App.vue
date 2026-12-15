@@ -39,7 +39,8 @@ import FocusHint from './ui/FocusHint.vue'
 import { thumbnail, machineLabel, shortName, shipped } from './ui/library'
 import { analyses, runLabels } from './runtime/jobs'
 import { writeFile } from './io/files'
-import { storeImport } from './io/library'
+import { storeImport, storedImport, forgetImport } from './io/library'
+import { userPreset } from './domain/presets'
 import { encodeProject, decodeProject } from './io/project'
 import Library from './ui/Library.vue'
 import Dialog from './ui/Dialog.vue'
@@ -58,6 +59,7 @@ const LabView = defineAsyncComponent(() => import('./lab/LabView.vue'))
 const FieldView = defineAsyncComponent(() => import('./field/FieldView.vue'))
 const ReportView = defineAsyncComponent(() => import('./reports/ReportView.vue'))
 const MigrationView = defineAsyncComponent(() => import('./migration/MigrationView.vue'))
+const PresetView = defineAsyncComponent(() => import('./ui/PresetView.vue'))
 const tabs = [
   { id: 'assembly', label: '三维结构', icon: Boxes },
   { id: 'field', label: '二维磁场', icon: Magnet },
@@ -142,6 +144,28 @@ const canExport = computed(
 const count = computed(() => desk.value?.lab.records.length ?? 0)
 const changes = computed(() => (desk.value ? changedKeys(desk.value.c) : []))
 const activeKey = computed(() => (desk.value ? machineKey(desk.value.machine) : ''))
+const canCreate = computed(
+  () =>
+    !!desk.value &&
+    !readOnly.value &&
+    ['setup', 'ended'].includes(desk.value.lab.phase) &&
+    (shipped(desk.value.machine) || userPreset(desk.value.machine)),
+)
+const authored = computed(() => check.value?.machine && userPreset(check.value.machine))
+function createPreset(machine: Machine) {
+  check.value = inspect(machine)
+  confirmPack('keep')
+}
+function forget() {
+  if (!check.value?.machine || check.value.redistributable) return
+  try {
+    forgetImport(check.value.machine)
+    close()
+    notice('已移除本机库副本。当前项目与磁盘文件保持原样。')
+  } catch (e) {
+    report(e)
+  }
+}
 const dataStatus = computed(() => {
   if (desk.value?.view === 'field' && staleField.value) return '扫描方案已变化 · 待计算'
   if (history.value) return record.value ? '回看记录 #' + record.value.sequence : '历史运行'
@@ -187,14 +211,14 @@ function migrated(machine: Machine, c: Case) {
     if (work.value.sessions[key]) throw new Error('此修订已存在，原工况保持不变。')
     const next = openDesk(machine)
     next.c = c
-    work.value.library = acceptPack(preview, work.value.library)
+    const library = acceptPack(preview, work.value.library)
+    const saved = storeImport(machine)
+    work.value.library = library
     work.value.sessions[key] = next
     enter(key, 'keep')
     panel.value = 'edit'
     notice(
-      storeImport(machine)
-        ? '已另建本地修订。核对并提交迁移草稿后，可保存为项目。'
-        : '已在本次会话另建草稿。请另存项目。',
+      saved ? '已另建本地修订。核对并提交迁移草稿后，可保存为项目。' : '已在本次会话另建草稿。请另存项目。',
     )
   } catch (e) {
     report(e)
@@ -641,7 +665,25 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
         <button v-if="check.machine && check.redistributable" @click="exportPack">
           <Download :size="16" /> 导出设备包
         </button>
+        <button
+          v-if="check.machine && !check.redistributable && storedImport(check.machine)"
+          @click="panel = 'forget'"
+        >
+          从本机库移除
+        </button>
+        <button v-if="authored" @click="exportPack"><Download :size="16" />导出自建预设</button>
         <button class="primary" @click="close">关闭</button>
+      </template>
+    </Dialog>
+    <Dialog v-if="panel === 'forget' && check?.machine" title="从本机设备库移除？" @close="panel = 'info'">
+      <p>
+        下次新建项目时不再列出
+        {{ machineLabel(check.machine) }}。当前项目中的设备和记录继续保留，已保存的项目与设备包不会修改。
+      </p>
+      <p v-if="message" class="dialog-note" role="alert">{{ message }}</p>
+      <template #actions>
+        <button @click="panel = 'info'">取消</button>
+        <button @click="forget">确认移除本机副本</button>
       </template>
     </Dialog>
     <Dialog
@@ -665,7 +707,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
           class="primary"
           v-if="check?.machine"
           :disabled="!!check.errors.length || work.readOnly"
-          @click="confirmPack"
+          @click="confirmPack()"
         >
           确认接入
         </button>
@@ -732,6 +774,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
         <span v-if="isDraft" class="dialog-hint"
           >草稿 {{ desk.c.draftId }} · {{ changes.length }} 项修改 · 旧读数暂不可采点</span
         >
+        <button v-if="canCreate" :disabled="!!issues.length" @click="panel = 'preset'">另存为教学预设</button>
         <button v-if="isDraft" @click="resetDraft">放弃草稿</button>
         <button @click="close">{{ isDraft ? '保留草稿' : '关闭' }}</button>
         <button v-if="isDraft" class="primary" :disabled="!!issues.length" @click="submit">
@@ -739,10 +782,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
         </button>
       </template>
     </Dialog>
+    <PresetView
+      v-if="panel === 'preset' && desk && canCreate"
+      :desk="desk"
+      :library="work.library"
+      :error="danger ? message : ''"
+      @close="editor"
+      @create="createPreset"
+    />
     <Dialog v-if="panel === 'replace' && nextMachine && device" title="更换电磁总成" wide @close="coils">
       <p class="dialog-note">
         从 {{ device.variant }} 切换至
-        {{ nextMachine.variant }}。定转子、励磁、磁路、端口与模型按整套预设载入，保留原机草稿和记录。
+        {{
+          nextMachine.variant
+        }}。装配、绕组、磁路、端口与任务按目标预设载入。已打开过的预设会恢复自己的工况，原机草稿与记录保留。
       </p>
       <MachineInfo :check="inspect(nextMachine)" />
       <template #actions

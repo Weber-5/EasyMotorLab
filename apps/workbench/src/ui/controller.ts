@@ -41,6 +41,8 @@ type Panel =
   | 'export'
   | 'new'
   | 'migrate'
+  | 'preset'
+  | 'forget'
   | 'open'
   | 'licenses'
 export function controller() {
@@ -165,12 +167,12 @@ export function controller() {
   })
   const alternatives = computed(() =>
     device.value
-      ? work.value.library.filter(
-          (m) =>
-            m.family === device.value?.family &&
-            m.kind !== device.value.kind &&
-            !Object.keys(inspect(m).restricted).length,
-        )
+      ? work.value.library.filter((m) => {
+          const current = device.value
+          if (!current || m.family !== current.family || machineKey(m) === machineKey(current)) return false
+          const checked = inspect(m)
+          return !checked.errors.length && !Object.keys(checked.restricted).length
+        })
       : [],
   )
   function openPage(view: ViewId, focus = true) {
@@ -211,13 +213,14 @@ export function controller() {
     check.value = preflight(file.size <= 4 * 1024 ** 2 ? await file.text() : '', work.value.library)
     panel.value = 'import'
   }
-  async function confirmPack() {
+  function confirmPack(policy?: SwitchPolicy) {
     try {
       const m = check.value?.machine
       if (!check.value || !m) return
-      work.value.library = acceptPack(check.value, work.value.library)
+      const next = acceptPack(check.value, work.value.library)
       const saved = storeImport(m)
-      enter(machineKey(m))
+      work.value.library = next
+      enter(machineKey(m), policy)
       notice(saved ? '设备已加入本机设备库。' : '已在本次会话接入，设备库不可写。请保存项目后重试。', !saved)
     } catch (e) {
       report(e)

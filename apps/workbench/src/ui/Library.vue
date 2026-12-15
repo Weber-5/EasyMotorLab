@@ -117,7 +117,7 @@ const stats = computed(() => Object.values(props.work.sessions).reduce((a, s) =>
           <strong>当前项目 · {{ stats }} 条实验记录</strong>
           <button
             v-for="s of Object.values(work.sessions).filter((v) => v.lab.records.length)"
-            :key="s.machine.id"
+            :key="machineKey(s.machine)"
             @click="emit('enter', machineKey(s.machine))"
           >
             {{ s.machine.name }} · {{ s.lab.records.length }}

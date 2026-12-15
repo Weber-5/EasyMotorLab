@@ -5,7 +5,7 @@ export function shipped(m: Machine) {
   if (!verified.has(m)) verified.set(m, inspect(m).redistributable)
   return verified.get(m)!
 }
-export const shortName = (m: Machine) => (shipped(m) ? (m.shortName ?? m.name) : m.name)
+export const shortName = (m: Machine) => m.shortName || m.name
 const images = import.meta.glob<string>('../assembly/thumbnails/*.webp', {
   eager: true,
   query: '?url',

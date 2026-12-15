@@ -90,6 +90,7 @@ export interface Machine {
   schema: 1
   id: string
   revision: string
+  template?: { id: string; revision: string }
   family: Family
   kind: SectionKind
   name: string
