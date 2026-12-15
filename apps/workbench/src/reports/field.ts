@@ -4,6 +4,7 @@ import { canonical } from '../domain/identity'
 import { fieldRecord, fieldRegions, withAngle, type FieldSequence } from '../field'
 import { makeSection } from '../field/section'
 import type { SamplePath } from '../field/sampling'
+import { fieldSelection } from '../field/history'
 import { condition, context, csv, ensure, identity, number } from './shared'
 
 export function fieldRuns(d: Desk) {
@@ -32,7 +33,7 @@ function physicalPath(path: SamplePath): SamplePath {
   return { kind, count, component, points: path.points.map(([x, y]) => [x, y]) }
 }
 
-export function fieldReport(d: Desk, runId: string, frame: number, path?: SamplePath) {
+export function fieldReport(d: Desk, runId: string, frame: number, path?: SamplePath | null) {
   ensure(d.machine.dimensional, '当前设备缺少真实尺寸，不能导出定量场数据。')
   const run = fieldRuns(d).find((r) => r.id === runId)
   ensure(
@@ -42,7 +43,10 @@ export function fieldReport(d: Desk, runId: string, frame: number, path?: Sample
   const ctx = context(d, true)
   const info = identity(d, ctx, run, true)
   const snap = run.snapshot
-  const r = fieldRecord(run, { frame, path })
+  const r = fieldRecord(run, {
+    frame,
+    path: path === undefined ? fieldSelection(d, runId).path : (path ?? undefined),
+  })
   ensure(r && r.boundary === 'outerAz0' && snap.boundary === r.boundary, '场边界或采样信息不一致。')
   ensure(canonical(snap.scan) === canonical(r.scan), '扫描条件与历史运行不一致。')
   ensure((snap.analysis === 'scan') === !!r.scan)

@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { Download, FileJson, FileSpreadsheet, Magnet, NotebookPen, ShieldCheck } from '@lucide/vue'
 import type { Desk } from '../domain/workspace'
-import type { SamplePath } from '../field/sampling'
+import { fieldSelection } from '../field/history'
 import { labTask } from '../lab'
 import { reading } from '../lab/series'
 import { quantities } from '../electrical'
@@ -39,13 +39,14 @@ const selectedIds = computed(() =>
 const fieldId = ref(firstField?.id)
 const selectedRun = computed(() => fieldChoices.value.find((r) => r.id === fieldId.value))
 const frames = computed(() => selectedRun.value?.result?.frames ?? [])
-const index = Number(desk.states.field.frame)
+const archived = computed(() => (fieldId.value ? fieldSelection(desk, fieldId.value) : {}))
+const index = Number(archived.value.frame)
 const frame = ref(frames.value[index] ? index : 0)
-const path = desk.states.field.path as SamplePath | undefined
-const usePath = ref(Boolean(path && desk.view === 'field'))
+const path = computed(() => archived.value.path)
+const usePath = ref(Boolean(path.value))
 watch(fieldId, () => {
-  frame.value = 0
-  usePath.value = false
+  frame.value = archived.value.frame ?? 0
+  usePath.value = Boolean(path.value)
 })
 watch([source, format, scope, group], () => {
   notes.value = false
@@ -56,7 +57,7 @@ const preview = computed(() => {
   try {
     if (source.value === 'field') {
       if (!selectedRun.value) return { error: '暂无成功的磁场运行。请先在磁场页计算静磁场或角度扫描。' }
-      const r = fieldReport(desk, selectedRun.value.id, frame.value, usePath.value ? path : undefined)
+      const r = fieldReport(desk, selectedRun.value.id, frame.value, usePath.value ? path.value : null)
       const count = r.samples.length
       return {
         count,
@@ -219,7 +220,7 @@ async function save() {
           </option>
         </select>
       </label>
-      <label v-if="path"><input type="checkbox" v-model="usePath" />使用磁场页所选路径</label>
+      <label v-if="path"><input type="checkbox" v-model="usePath" />使用本次运行保存的路径</label>
     </div>
     <div class="privacy">
       <ShieldCheck :size="18" />

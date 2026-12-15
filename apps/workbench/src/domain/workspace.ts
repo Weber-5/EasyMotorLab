@@ -5,6 +5,7 @@ import { lookup, machineKey } from './identity'
 import { resolveSelection } from './links'
 import { createLab, invalidateLab, labLocked, type LabState } from '../lab'
 import type { LabRun } from '../runtime/jobs'
+import { fieldSelection, type FieldSelection } from '../field/history'
 
 export type ViewState = Record<ViewId, Record<string, unknown>>
 export interface Desk {
@@ -19,6 +20,8 @@ export interface Desk {
   reviewId?: string
   reviewRunId?: string
   returnSelection?: Selection
+  archivedPaths?: Record<string, FieldSelection>
+  reviewField?: Record<string, unknown>
   restrictions: Partial<Record<ViewId, string>>
   readOnlyReason?: string
 }
@@ -98,6 +101,7 @@ export function openReview(desk: Desk, id?: string, mode: 'record' | 'run' = 're
     delete desk.reviewId
     delete desk.reviewRunId
     delete desk.returnSelection
+    delete desk.reviewField
     return
   }
   const row = mode === 'record' ? desk.lab.records.find((r) => r.id === id) : undefined
@@ -109,6 +113,18 @@ export function openReview(desk: Desk, id?: string, mode: 'record' | 'run' = 're
   )
     throw new Error('记录与当前设备不匹配，无法回看。')
   if (!reviewing(desk)) desk.returnSelection = desk.selection
+  const previous = fieldSelection(desk, run.id)
+  desk.reviewField = JSON.parse(
+    JSON.stringify({
+      frame: previous.frame ?? 0,
+      point: previous.point ?? 0,
+      path: previous.path,
+      scanning: run.snapshot.analysis === 'scan',
+      scan: run.snapshot.scan,
+      layers: desk.states.field.layers,
+      scaleLocked: desk.states.field.scaleLocked,
+    }),
+  )
   desk.reviewId = row?.id
   desk.reviewRunId = mode === 'run' ? run.id : undefined
   const supply = run.snapshot.input.params.supply

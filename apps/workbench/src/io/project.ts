@@ -102,6 +102,8 @@ const deskSchema = z.object({
   reviewId: z.string().optional(),
   reviewRunId: z.string().optional(),
   returnSelection: selection.optional(),
+  archivedPaths:z.record(id,state).optional(),
+  reviewField:state.optional(),
 })
 const workspaceSchema = z.object({
   library: z.array(machineSchema).max(256),

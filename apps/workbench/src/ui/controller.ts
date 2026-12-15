@@ -23,6 +23,7 @@ import type { FieldSequence, ScanSpec } from '../field'
 import { latest, pending, prepare } from '../runtime/jobs'
 import { workPool } from '../runtime/workers'
 import { verifyKernels } from '../runtime/artifacts'
+import { archiveField, fieldSelection, matchesFieldPlan } from '../field/history'
 import { storageNotice, writeFile } from '../io/files'
 import { libraryImports, storeImport } from '../io/library'
 
@@ -126,6 +127,15 @@ export function controller() {
       return history.value.snapshot.analysis !== 'steady' ? (history.value as Run<FieldSequence>) : undefined
     return latest(d.runs, d.c, 'field')
   })
+  const staleField = computed(
+    () =>
+      !!(
+        desk.value &&
+        activeField.value &&
+        !history.value &&
+        !matchesFieldPlan(activeField.value.snapshot, desk.value.states.field)
+      ),
+  )
   const current = computed(() => (desk.value?.view === 'field' ? activeField.value : activeSteady.value))
   const runs = computed(() =>
     Object.values(work.value.sessions)
@@ -140,7 +150,7 @@ export function controller() {
       input: shown(d),
       selection: d.selection,
       linked: link(d),
-      state: d.states[d.view],
+      state: d.view === 'field' && history.value && d.reviewField ? d.reviewField : d.states[d.view],
       dirty: isDraft.value,
       readonly: readOnly.value,
       digits: work.value.digits,
@@ -247,6 +257,7 @@ export function controller() {
         throw new Error('离线内核缺失，请在设置中重新检查。')
       const snapshot = prepare(d.machine, d.c, type, scan)
       if (type !== 'steady') {
+        archiveField(d)
         d.states.field.frame = 0
         d.states.field.point = 0
       }
@@ -310,13 +321,10 @@ export function controller() {
     if (!d || !r || r.status !== 'success') return
     try {
       const { fieldReport, fieldCSV } = await import('../reports')
-      const frame = Number(d.states.field.frame ?? 0)
-      const original = fieldReport(
-        d,
-        r.id,
-        frame,
-        d.states.field.path as import('../field/sampling').SamplePath | undefined,
-      )
+      if (staleField.value) throw new Error('扫描方案已变化。请重新计算或回看原运行。')
+      const inspection = fieldSelection(d, r.id)
+      const frame = Number(inspection.frame ?? 0)
+      const original = fieldReport(d, r.id, frame, inspection.path)
       if (await writeFile('samples', 'field-' + (frame + 1) + '.csv', fieldCSV(original)))
         notice('已导出原始路径采样。')
     } catch (e) {
@@ -366,6 +374,7 @@ export function controller() {
     availability,
     activeSteady,
     activeField,
+    staleField,
     current,
     runs,
     pendingCount,

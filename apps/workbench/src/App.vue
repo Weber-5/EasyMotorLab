@@ -86,6 +86,7 @@ const {
   availability,
   activeSteady,
   activeField,
+  staleField,
   current,
   runs,
   pendingCount,
@@ -125,6 +126,7 @@ const count = computed(() => desk.value?.lab.records.length ?? 0)
 const changes = computed(() => (desk.value ? changedKeys(desk.value.c) : []))
 const activeKey = computed(() => (desk.value ? machineKey(desk.value.machine) : ''))
 const dataStatus = computed(() => {
+  if (desk.value?.view === 'field' && staleField.value) return '扫描方案已变化 · 待计算'
   if (history.value) return record.value ? '回看记录 #' + record.value.sequence : '历史运行'
   if (isDraft.value) return '草稿 ' + desk.value?.c.draftId + ' · 待更新'
   if (current.value)
@@ -734,7 +736,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
         <p>只改变显示，记录、导出和换向判读使用原始数值。</p>
         <label>使用软件正投影 <input type="checkbox" v-model="work.fallback" /></label>
         <p>无 WebGL 时自动启用。关闭此选项可重试图形加速。</p>
-        <div class="resource-check">离线计算模块 <button :disabled="verifying" @click="checkKernels">重新检查</button></div>
+        <div class="resource-check">
+          离线计算模块 <button :disabled="verifying" @click="checkKernels">重新检查</button>
+        </div>
         <p v-if="verifying">正在核对 SHA-256 与 WebAssembly 格式…</p>
         <p v-else-if="health" :class="{ 'dialog-note': !health.field || !health.steady }">
           稳态电气 · {{ health.steady ? '校验通过' : '不可用' }}　二维静磁场 ·

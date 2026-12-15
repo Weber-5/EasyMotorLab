@@ -20,6 +20,7 @@ import { makeSection, type Section } from './section'
 import { draw, range, scaleColors, screen, type Layers } from './drawing'
 import { locate } from './sampling'
 import { fieldRecord } from './record'
+import { defaultScan, matchesFieldPlan } from './history'
 import Readout from './Readout.vue'
 
 const props = defineProps<{
@@ -60,9 +61,16 @@ function setCap(event: Event) {
   }
   el.value = String(layers.value.cap)
 }
-const scanMode = computed(() => rotating.value && !!props.state.scanning)
+const scanMode = computed(
+  () =>
+    rotating.value &&
+    (props.readonly && props.run ? props.run.snapshot.analysis === 'scan' : !!props.state.scanning),
+)
 const scan = computed<ScanSpec>(
-  () => props.state.scan ?? { startDeg: 0, endDeg: 30, stepDeg: 5, includeEnd: true },
+  () => (props.readonly && props.run ? props.run.snapshot.scan : props.state.scan) ?? defaultScan,
+)
+const stale = computed(
+  () => props.run && !props.readonly && !matchesFieldPlan(props.run.snapshot, props.state),
 )
 function updateScan(key: keyof ScanSpec, event: Event) {
   const el = event.target as HTMLInputElement
@@ -90,7 +98,7 @@ const blocked = computed(
     !section.value,
 )
 const frames = computed(() =>
-  props.run?.status === 'success' && !props.dirty ? (props.run.result?.frames ?? []) : [],
+  props.run?.status === 'success' && !props.dirty && !stale.value ? (props.run.result?.frames ?? []) : [],
 )
 const frameIndex = computed<number>(() =>
   Number.isSafeInteger(props.state.frame) && frames.value[props.state.frame] ? props.state.frame : 0,
@@ -256,14 +264,7 @@ function play() {
   playing.value = true
   timer = window.setInterval(() => move(frameIndex.value + 1), 450)
 }
-watch(
-  () => props.run?.id,
-  () => {
-    pause()
-    props.state.frame = 0
-    props.state.point = 0
-  },
-)
+watch([() => props.run?.id, stale], pause)
 watch(() => props.dirty, pause)
 onBeforeUnmount(() => {
   pause()
@@ -309,8 +310,12 @@ const number = (v: number) => Number(v.toFixed(props.digits))
     <section class="stage panel magnetics" aria-label="二维磁场">
       <header class="bar">
         <div v-if="rotating" class="mode">
-          <button :aria-pressed="!scanMode" @click="state.scanning = false">静磁快照</button>
-          <button :aria-pressed="scanMode" @click="state.scanning = true">位置扫描</button>
+          <button :disabled="readonly" :aria-pressed="!scanMode" @click="state.scanning = false">
+            静磁快照
+          </button>
+          <button :disabled="readonly" :aria-pressed="scanMode" @click="state.scanning = true">
+            位置扫描
+          </button>
         </div>
         <h3 v-else>窗口静磁截面</h3>
         <div class="layers">
@@ -336,7 +341,8 @@ const number = (v: number) => Number(v.toFixed(props.digits))
             type="number"
             aria-label="起角"
             :value="scan.startDeg"
-            @change="updateScan('startDeg', $event)"
+            :disabled="readonly"
+            @input="updateScan('startDeg', $event)"
           />°</label
         >
         <label
@@ -345,7 +351,8 @@ const number = (v: number) => Number(v.toFixed(props.digits))
             type="number"
             aria-label="终角"
             :value="scan.endDeg"
-            @change="updateScan('endDeg', $event)"
+            :disabled="readonly"
+            @input="updateScan('endDeg', $event)"
           />°</label
         >
         <label
@@ -354,13 +361,15 @@ const number = (v: number) => Number(v.toFixed(props.digits))
             type="number"
             aria-label="机械角步长"
             :value="scan.stepDeg"
-            @change="updateScan('stepDeg', $event)"
+            :disabled="readonly"
+            @input="updateScan('stepDeg', $event)"
           />°</label
         >
         <label
           ><input
             type="checkbox"
             :checked="scan.includeEnd"
+            :disabled="readonly"
             @change="updateScan('includeEnd', $event)"
           />整步到达时含终点</label
         >
@@ -370,7 +379,7 @@ const number = (v: number) => Number(v.toFixed(props.digits))
       </div>
       <div v-if="planned?.error" class="warning">{{ planned.error }}</div>
       <div
-        v-if="running || run?.status === 'failed' || run?.status === 'cancelled' || dirty"
+        v-if="running || stale || run?.status === 'failed' || run?.status === 'cancelled' || dirty"
         class="notice"
         role="status"
       >
@@ -381,6 +390,9 @@ const number = (v: number) => Number(v.toFixed(props.digits))
           <span v-if="run?.progress?.total"
             >{{ run.progress.done }} / {{ run.progress.total }}</span
           ></template
+        >
+        <template v-else-if="stale"
+          >当前方案与上次计算不同。请重新求解，或从“计算与对照”回看原结果。</template
         >
         <template v-else-if="dirty">当前为草稿。请修正提示并在右栏提交参数，再计算磁场。</template>
         <template v-else-if="run?.status === 'failed'"
