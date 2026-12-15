@@ -5,7 +5,30 @@ import { fileURLToPath, URL } from 'node:url'
 export default defineConfig({
   plugins: [vue()],
   base: './',
-  server: { fs: { allow: ['.', fileURLToPath(new URL('../../assets', import.meta.url)),
-    fileURLToPath(new URL('../../cases', import.meta.url)), fileURLToPath(new URL('../../docs/figures/engineering', import.meta.url))] } },
-  build: { assetsInlineLimit: 0, sourcemap: false },
+  clearScreen: false,
+  server: {
+    strictPort: true,
+    fs: {
+      allow: [
+        '.',
+        '../../assets',
+        '../../tests/fixtures',
+        '../../cases',
+        '../../docs/figures/engineering',
+      ].map((directory) => fileURLToPath(new URL(directory, import.meta.url))),
+    },
+  },
+  worker: { format: 'es' },
+  build: {
+    target: 'es2022',
+    assetsInlineLimit: 0,
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/three/')) return 'three'
+        },
+      },
+    },
+  },
 })

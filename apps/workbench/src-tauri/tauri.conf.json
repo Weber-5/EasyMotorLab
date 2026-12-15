@@ -1,0 +1,44 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "EasyMotorLab",
+  "version": "1.0.0",
+  "identifier": "io.github.weber-5.easymotorlab",
+  "mainBinaryName": "EasyMotorLab",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "EasyMotorLab · 电机学虚拟实验室",
+        "width": 1440, "height": 900, "minWidth": 860, "minHeight": 590,
+        "maximized": true,
+        "dragDropEnabled": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "capabilities": [
+        { "identifier": "local-workbench", "windows": ["main"], "permissions": ["core:window:allow-close"] }
+      ],
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "EasyMotorLab",
+    "category": "Education",
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "offlineInstaller", "silent": true },
+      "nsis": {
+        "installMode": "currentUser", "languages": ["SimpChinese", "TradChinese", "English"],
+        "displayLanguageSelector": false, "compression": "lzma"
+      }
+    }
+  }
+}
