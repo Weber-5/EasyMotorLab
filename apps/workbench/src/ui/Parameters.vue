@@ -50,7 +50,12 @@ const rows = computed(() =>
     .filter((g) => g.entries.length),
 )
 function locked(f: ParamSpec) {
-  return props.readonly || f.readonly || labLocked(props.desk.lab, f.key)
+  return (
+    props.readonly ||
+    f.readonly ||
+    !(f.key in props.desk.machine.defaults) ||
+    labLocked(props.desk.lab, f.key)
+  )
 }
 const unit = (f: ParamSpec) => props.desk.units[f.key] ?? f.unit
 const problem = (f: ParamSpec) => props.issues.find((d) => d.field === f.key)
@@ -175,7 +180,7 @@ function reveal() {
         </div>
       </details>
     </div>
-    <button v-if="!full" class="coils" @click="emit('windings')">
+    <button v-if="!full" class="coils" aria-label="绕组与总成" @click="emit('windings')">
       绕组与总成 <span>{{ input.windings.length }} 组</span>
     </button>
   </section>

@@ -115,8 +115,7 @@ const ratingLabels: Record<string, string> = { lvVoltage: '低压额定电压', 
         <summary>物理区域与跨视图关系</summary>
         <p>{{ m.regions.join(' · ') }}</p>
         <p v-for="b in m.bindings" :key="b.id">
-          <b>{{ b.elements.join(' · ') || b.id }}</b
-          >　{{ b.note }}
+          <b>{{ b.elements.join(' · ') || b.id }}</b>　{{ b.note }}
         </p>
       </details>
       <details>

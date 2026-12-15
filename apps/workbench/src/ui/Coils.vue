@@ -26,8 +26,7 @@ function revert(w: Winding) {
     </p>
     <article v-for="w of input.windings" :key="w.id">
       <header>
-        <strong>{{ w.name }}</strong
-        ><code>{{ w.id }}</code
+        <strong>{{ w.name }}</strong><code>{{ w.id }}</code
         ><span>{{ w.limb ? '铁芯柱 ' + w.limb : w.sides?.length ? w.sides.length + ' 条槽边' : '' }}</span>
         <button class="quiet" :disabled="locked" @click="revert(w)"><RotateCcw :size="14" /> 还原本组</button>
       </header>

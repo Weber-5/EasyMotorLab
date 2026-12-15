@@ -1,5 +1,6 @@
 import type { Analysis, Diagnostic, Input, Machine, Run, Snapshot, SteadyResult } from '../domain/types'
 import { copy, diagnostics, dirty, type Case } from '../domain/case'
+import { capabilities } from '../domain/catalog'
 import { canonical, digest } from '../domain/identity'
 import { wireNodes } from '../lab'
 import { scanAngles, type FieldSequence, type ScanSpec } from '../field'
@@ -65,6 +66,8 @@ function freeze<T>(value: T): T {
 
 export function prepare(m: Machine, c: Case, analysis: Analysis, scan?: ScanSpec): Snapshot {
   if (dirty(c)) throw new Error('请先提交草稿，再使用已核验的工况计算。')
+  const restricted = capabilities(m)[analysis === 'steady' ? 'electrical' : 'field']
+  if (restricted) throw new Error(restricted)
   const errors = diagnostics(m, c)
   if (errors.length) throw new Error(errors[0].message)
   if (analysis === 'scan') {

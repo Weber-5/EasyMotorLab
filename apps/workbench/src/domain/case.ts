@@ -2,7 +2,7 @@ import { defaultWindings } from '../assembly'
 import { validateElectrical } from '../electrical'
 import { validateField } from '../field'
 import { defaultWires, validateWires, wireNodes } from '../lab'
-import { initialInput } from './catalog'
+import { initialInput, capabilities } from './catalog'
 import { canonical } from './identity'
 import { applies } from './links'
 import type { Diagnostic, Input, Machine, Winding, Wire } from './types'
@@ -77,7 +77,7 @@ const connectionKeys = ['supply', 'secondary', 'connection', 'sequence', 'excita
 export function change(m: Machine, c: Case, key: string, raw: string | number, unit?: string, base?: number) {
   verify(c, base)
   const spec = m.fields.find((f) => f.key === key)
-  if (!spec || spec.readonly) throw new Error('当前设备不支持编辑此字段。')
+  if (!spec || spec.readonly || !(key in m.defaults)) throw new Error('当前设备修订不支持编辑此字段。')
   const value = numeric(raw)
   let next: string | number
   if (spec.options || value === undefined) next = String(raw)
@@ -94,12 +94,14 @@ export function change(m: Machine, c: Case, key: string, raw: string | number, u
 }
 export function diagnostics(m: Machine, c: Case): Diagnostic[] {
   const a = c.draft
+  const limited = capabilities(m)
   const problems: Diagnostic[] = []
   function problem(field: string, message: string, remedy?: string) {
     problems.push({ field, code: 'INPUT-01', message, remedy })
   }
   if (c.revision !== c.baseRevision) problem('revision', '草稿基于旧修订。', '放弃草稿后从当前修订重新编辑。')
   for (const f of m.fields) {
+    if (!(f.key in m.defaults)) continue
     const x = a.params[f.key]
     if (!applies(f.when, a.params) && !(typeof x === 'string' && !f.options)) continue
     if (f.options) {
@@ -140,9 +142,9 @@ export function diagnostics(m: Machine, c: Case): Diagnostic[] {
   }
   const all = [
     ...problems,
-    ...validateField(m.kind, a),
-    ...validateElectrical(m.kind, a),
-    ...validateWires(m, a),
+    ...(limited.field ? [] : validateField(m.kind, a)),
+    ...(limited.electrical ? [] : validateElectrical(m.kind, a)),
+    ...(limited.electrical ? [] : validateWires(m, a)),
   ]
   return all.filter(
     (item, i) =>

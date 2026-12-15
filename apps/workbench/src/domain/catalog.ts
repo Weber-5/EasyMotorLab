@@ -39,48 +39,50 @@ const ambient: ParamSpec = {
 }
 
 export function builtins(): Machine[] {
-  return seeds.map(({ id, revision, name, shortName, kind: key, variant, assumptions, limits, comparison }) => {
-    const kind = key as SectionKind
-    const defaults = {
-      ...defaultGeometry(kind),
-      ...fieldDefaults(kind),
-      ...electricalDefaults(kind),
-      ambient: 20,
-    }
-    const evidence: Machine['evidence'] = [
-      { level: 'L1', scope: '端口方向、结构和等效方程依据设计说明书第 5 至 18 节。' },
-      { level: 'L2', scope: '稳态端点与功率平衡、静磁平板解析和制造解收敛校核。' },
-    ]
-    if (comparison) evidence.push({ level: 'L3', scope: comparison })
-    return {
-      schema: 1,
-      id,
-      revision,
-      kind,
-      name,
-      shortName,
-      variant,
-      ...profiles[kind],
-      source: 'EasyMotorLab 教学合成 · 尺寸与额定量为示教设定，等效参数独立给定，未经台架标定。',
-      distribution: 'builtin',
-      dimensional: true,
-      frame: 'Z_UP_MM',
-      ratings: teachingRatings(kind),
-      evidence,
-      assumptions: [...assumptions, '静磁采用线性材料，外边界 Az = 0，不含三维端部效应。'],
-      limits: [...limits, '几何或匝数变化不自动拟合稳态等效参数。不得用作实物铭牌、接线或选型依据。'],
-      defaults,
-      fields: [...electricalFields(kind), { ...ambient }, ...fieldFields(kind)],
-      parts: assemblyParts(kind, defaults),
-      windings: defaultWindings(kind, defaults),
-      regions: fieldRegions(kind),
-      ports: devicePorts(kind),
-      elements: elements(kind),
-      quantities: Object.keys(quantities(kind)),
-      bindings: bindingsFor(kind),
-      experiments: experimentIds(kind),
-    }
-  })
+  return seeds.map(
+    ({ id, revision, name, shortName, kind: key, variant, assumptions, limits, comparison }) => {
+      const kind = key as SectionKind
+      const defaults = {
+        ...defaultGeometry(kind),
+        ...fieldDefaults(kind),
+        ...electricalDefaults(kind),
+        ambient: 20,
+      }
+      const evidence: Machine['evidence'] = [
+        { level: 'L1', scope: '端口方向、结构和等效方程依据设计说明书第 5 至 18 节。' },
+        { level: 'L2', scope: '稳态端点与功率平衡、静磁平板解析和制造解收敛校核。' },
+      ]
+      if (comparison) evidence.push({ level: 'L3', scope: comparison })
+      return {
+        schema: 1,
+        id,
+        revision,
+        kind,
+        name,
+        shortName,
+        variant,
+        ...profiles[kind],
+        source: 'EasyMotorLab 教学合成 · 尺寸与额定量为示教设定，等效参数独立给定，未经台架标定。',
+        distribution: 'builtin',
+        dimensional: true,
+        frame: 'Z_UP_MM',
+        ratings: teachingRatings(kind),
+        evidence,
+        assumptions: [...assumptions, '静磁采用线性材料，外边界 Az = 0，不含三维端部效应。'],
+        limits: [...limits, '几何或匝数变化不自动拟合稳态等效参数。不得用作实物铭牌、接线或选型依据。'],
+        defaults,
+        fields: [...electricalFields(kind), { ...ambient }, ...fieldFields(kind)],
+        parts: assemblyParts(kind, defaults),
+        windings: defaultWindings(kind, defaults),
+        regions: fieldRegions(kind),
+        ports: devicePorts(kind),
+        elements: elements(kind),
+        quantities: Object.keys(quantities(kind)),
+        bindings: bindingsFor(kind),
+        experiments: experimentIds(kind),
+      }
+    },
+  )
 }
 
 export function initialInput(machine: Machine): Input {
@@ -102,6 +104,17 @@ export interface Inspection {
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((key) => b.includes(key))
 const refs = (items: { id: string }[]) => items.map((item) => item.id)
 const trusted = new Set(builtins().map(digest))
+// A machine definition belongs to one immutable revision. Cache only the
+// resulting restrictions, never any draft or result data.
+const restrictions = new WeakMap<Machine, Inspection['restricted']>()
+export function capabilities(machine: Machine) {
+  let cached = restrictions.get(machine)
+  if (!cached) {
+    cached = inspect(machine).restricted
+    restrictions.set(machine, cached)
+  }
+  return cached
+}
 export function inspect(machine: Machine): Inspection {
   const m = machine
   const k = m.kind
