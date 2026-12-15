@@ -1,0 +1,396 @@
+{
+  "wasmSha256": "085209afbb50ebdd92229caf0970f18c14d0318dd5a24416e33bdc1a87054f5b",
+  "results": [
+    {
+      "id": "dc.wound",
+      "revision": "1.0",
+      "kind": "dc",
+      "parameters": {
+        "sourceField": 1,
+        "sourceArmature": 0,
+        "angleDeg": 0,
+        "electricalZeroDeg": 0,
+        "muIron": 1000,
+        "muShaft": 100,
+        "muAir": 1,
+        "wireArea": 0.35,
+        "fillLimit": 0.75,
+        "refinement": 2,
+        "shaftR": 12,
+        "rotorR": 71,
+        "boreR": 72,
+        "outerR": 110,
+        "stack": 120,
+        "poles": 4,
+        "slots": 24,
+        "slotHalf": 2.5,
+        "slotEndR": 55,
+        "neckHalf": 10,
+        "shoeHalf": 32.5,
+        "coilHalf": 27.5,
+        "yokeR": 98,
+        "stemR": 80,
+        "coilInnerR": 82,
+        "coilOuterR": 96
+      },
+      "windings": [
+        {
+          "id": "rotor.armature",
+          "turns": 10,
+          "sign": 1
+        },
+        {
+          "id": "stator.field",
+          "turns": 420,
+          "sign": 1
+        }
+      ],
+      "elements": 40032,
+      "nodes": 20161,
+      "boundary": "outerAz0",
+      "relativeResidual": 1.3101345233327346e-11,
+      "path": {
+        "kind": "circle",
+        "radiusMm": 71.5,
+        "startDeg": 0,
+        "clockwise": false,
+        "count": 288,
+        "closed": false,
+        "component": "Br"
+      },
+      "samples": 288,
+      "peakT": 0.3646802762112412,
+      "file": "dc.csv",
+      "csvSha256": "c906a6e69fcc3414715320f0df90863b62adafc5822e0985ac1a16049f544861",
+      "invalidEdit": {
+        "boreR": 71
+      },
+      "rejected": [
+        {
+          "field": "boreR",
+          "message": "气隙为 0 mm，必须大于零。",
+          "remedy": "增大定子内半径或减小转子外半径。",
+          "code": "FIELD_INPUT"
+        }
+      ]
+    },
+    {
+      "id": "im.cage",
+      "revision": "1.0",
+      "kind": "im",
+      "parameters": {
+        "sourceA": 3,
+        "sourceB": -1.5,
+        "sourceC": -1.5,
+        "sourceCage": 8,
+        "angleDeg": 0,
+        "electricalZeroDeg": 0,
+        "cagePhaseDeg": 0,
+        "muIron": 1000,
+        "muShaft": 100,
+        "muAir": 1,
+        "wireArea": 0.35,
+        "fillLimit": 0.75,
+        "refinement": 2,
+        "shaftR": 12,
+        "rotorR": 71,
+        "boreR": 72,
+        "outerR": 110,
+        "stack": 120,
+        "poles": 4,
+        "slots": 36,
+        "slotHalf": 2.5,
+        "slotEndR": 94,
+        "rotorSlots": 28,
+        "rotorSlotR": 56,
+        "rotorSlotHalf": 2.5
+      },
+      "windings": [
+        {
+          "id": "stator.armature.A",
+          "turns": 18,
+          "sign": 1
+        },
+        {
+          "id": "stator.armature.B",
+          "turns": 18,
+          "sign": 1
+        },
+        {
+          "id": "stator.armature.C",
+          "turns": 18,
+          "sign": 1
+        },
+        {
+          "id": "rotor.cage",
+          "turns": 1,
+          "sign": 1
+        }
+      ],
+      "elements": 47232,
+      "nodes": 23809,
+      "boundary": "outerAz0",
+      "relativeResidual": 1.224900735349229e-11,
+      "path": {
+        "kind": "circle",
+        "radiusMm": 71.5,
+        "startDeg": 0,
+        "clockwise": false,
+        "count": 384,
+        "closed": false,
+        "component": "Br"
+      },
+      "samples": 384,
+      "peakT": 0.09423857461380501,
+      "file": "im.csv",
+      "csvSha256": "8de82e79979dc31f7d5a1104c0ca88d0e671894fac16b40d02dc6c7bc8ffeb51",
+      "invalidEdit": {
+        "boreR": 71
+      },
+      "rejected": [
+        {
+          "field": "boreR",
+          "message": "气隙为 0 mm，必须大于零。",
+          "remedy": "增大定子内半径或减小转子外半径。",
+          "code": "FIELD_INPUT"
+        }
+      ]
+    },
+    {
+      "id": "sm.salient.4p",
+      "revision": "1.0",
+      "kind": "sm",
+      "parameters": {
+        "sourceField": 1.2,
+        "sourceA": 0,
+        "sourceB": 0,
+        "sourceC": 0,
+        "angleDeg": 0,
+        "electricalZeroDeg": 0,
+        "muIron": 1000,
+        "muShaft": 100,
+        "muAir": 1,
+        "wireArea": 0.35,
+        "fillLimit": 0.75,
+        "refinement": 2,
+        "shaftR": 12,
+        "rotorR": 71,
+        "boreR": 72,
+        "outerR": 110,
+        "stack": 120,
+        "poles": 4,
+        "slots": 36,
+        "slotHalf": 2.5,
+        "slotEndR": 94,
+        "neckHalf": 10,
+        "shoeHalf": 32.5,
+        "coilHalf": 27.5,
+        "yokeR": 32,
+        "stemR": 62,
+        "coilInnerR": 34,
+        "coilOuterR": 60
+      },
+      "windings": [
+        {
+          "id": "stator.armature.A",
+          "turns": 18,
+          "sign": 1
+        },
+        {
+          "id": "stator.armature.B",
+          "turns": 18,
+          "sign": 1
+        },
+        {
+          "id": "stator.armature.C",
+          "turns": 18,
+          "sign": 1
+        },
+        {
+          "id": "rotor.field",
+          "turns": 600,
+          "sign": 1
+        }
+      ],
+      "elements": 38880,
+      "nodes": 19585,
+      "boundary": "outerAz0",
+      "relativeResidual": 1.918149544740062e-11,
+      "path": {
+        "kind": "circle",
+        "radiusMm": 71.5,
+        "startDeg": 0,
+        "clockwise": false,
+        "count": 288,
+        "closed": false,
+        "component": "Br"
+      },
+      "samples": 288,
+      "peakT": 0.5518079761517702,
+      "file": "sm.csv",
+      "csvSha256": "7afd3094babac45205f466a44a08533a989997f1ed0da8b114fd60af0c667f38",
+      "invalidEdit": {
+        "boreR": 71
+      },
+      "rejected": [
+        {
+          "field": "boreR",
+          "message": "气隙为 0 mm，必须大于零。",
+          "remedy": "增大定子内半径或减小转子外半径。",
+          "code": "FIELD_INPUT"
+        }
+      ]
+    },
+    {
+      "id": "sm.round.2p",
+      "revision": "1.0",
+      "kind": "round",
+      "parameters": {
+        "sourceField": 1.2,
+        "sourceA": 0,
+        "sourceB": 0,
+        "sourceC": 0,
+        "angleDeg": 0,
+        "electricalZeroDeg": 0,
+        "muIron": 1000,
+        "muShaft": 100,
+        "muAir": 1,
+        "wireArea": 0.35,
+        "fillLimit": 0.75,
+        "refinement": 2,
+        "shaftR": 12,
+        "rotorR": 71,
+        "boreR": 72,
+        "outerR": 110,
+        "stack": 120,
+        "poles": 2,
+        "slots": 36,
+        "slotHalf": 2.5,
+        "slotEndR": 94,
+        "rotorSlots": 12,
+        "rotorSlotR": 44,
+        "rotorSlotHalf": 5
+      },
+      "windings": [
+        {
+          "id": "stator.armature.A",
+          "turns": 18,
+          "sign": 1
+        },
+        {
+          "id": "stator.armature.B",
+          "turns": 18,
+          "sign": 1
+        },
+        {
+          "id": "stator.armature.C",
+          "turns": 18,
+          "sign": 1
+        },
+        {
+          "id": "rotor.field",
+          "turns": 100,
+          "sign": 1
+        }
+      ],
+      "elements": 35424,
+      "nodes": 17857,
+      "boundary": "outerAz0",
+      "relativeResidual": 3.80659350481837e-11,
+      "path": {
+        "kind": "circle",
+        "radiusMm": 71.5,
+        "startDeg": 0,
+        "clockwise": false,
+        "count": 288,
+        "closed": false,
+        "component": "Br"
+      },
+      "samples": 288,
+      "peakT": 0.23147044402733705,
+      "file": "round.csv",
+      "csvSha256": "3ffcfa4ac151a1fe59bcd5c11ddd6a6e2d5cc21667291847bbe25c0992d31c30",
+      "invalidEdit": {
+        "boreR": 71
+      },
+      "rejected": [
+        {
+          "field": "boreR",
+          "message": "气隙为 0 mm，必须大于零。",
+          "remedy": "增大定子内半径或减小转子外半径。",
+          "code": "FIELD_INPUT"
+        }
+      ]
+    },
+    {
+      "id": "tx.single.shell",
+      "revision": "1.0",
+      "kind": "transformer",
+      "parameters": {
+        "sourceHV": 0.3,
+        "sourceLV": 0,
+        "muIron": 1000,
+        "muAir": 1,
+        "wireArea": 0.35,
+        "fillLimit": 0.75,
+        "refinement": 2,
+        "centerWidth": 40,
+        "returnWidth": 20,
+        "yokeHeight": 20,
+        "windowWidth": 32,
+        "windowHeight": 96,
+        "lvWidth": 12,
+        "hvWidth": 12,
+        "insulation": 3,
+        "coreGap": 2,
+        "coilHeight": 80,
+        "stack": 55
+      },
+      "windings": [
+        {
+          "id": "winding.hv",
+          "turns": 440,
+          "sign": 1
+        },
+        {
+          "id": "winding.lv",
+          "turns": 220,
+          "sign": 1
+        }
+      ],
+      "elements": 12096,
+      "nodes": 6205,
+      "boundary": "outerAz0",
+      "relativeResidual": 3.5105959010877725e-11,
+      "path": {
+        "kind": "line",
+        "points": [
+          [
+            -62,
+            0
+          ],
+          [
+            62,
+            0
+          ]
+        ],
+        "count": 201,
+        "component": "By"
+      },
+      "samples": 201,
+      "file": "transformer.csv",
+      "csvSha256": "3ce3146815a9d0ce0a78bcbd6e9e31cd2574202a87fa5724392ba0d6fbe4f71e",
+      "invalidEdit": {
+        "windowWidth": 12
+      },
+      "rejected": [
+        {
+          "field": "windowWidth",
+          "message": "绕组与主绝缘越窗，外侧须留有风道。",
+          "remedy": "检查截面尺寸和绕组表，修正后重新提交。",
+          "code": "FIELD_INPUT"
+        }
+      ]
+    }
+  ]
+}

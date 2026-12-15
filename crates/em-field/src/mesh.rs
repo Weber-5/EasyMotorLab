@@ -14,6 +14,7 @@ pub struct Grid {
     pub mu: Vec<f64>,
     pub side_only: bool,
     pub angle_deg: f64,
+    pub stack_mm: f64,
 }
 
 pub struct Mesh {
@@ -64,6 +65,9 @@ fn order(
 
 impl Grid {
     pub fn build(&self) -> Result<Mesh> {
+        if !(self.stack_mm.is_finite() && self.stack_mm > 0.) {
+            return Err(Error("叠厚必须为有限正值。"));
+        }
         let ordered = |a: &[f64]| {
             a.len() >= 3
                 && a.len() <= 8193

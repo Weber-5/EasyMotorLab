@@ -20,6 +20,7 @@ fn square(n: usize, strip: bool) -> Grid {
         mu: vec![1.],
         side_only: strip,
         angle_deg: 0.,
+        stack_mm: 1.,
     }
 }
 
