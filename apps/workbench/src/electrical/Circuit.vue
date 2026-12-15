@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Linked, Params, SectionKind, Selection, SteadyResult } from '../domain/types'
+import { operatingReactance } from './frequency'
 
 const props = defineProps<{
   kind: SectionKind
@@ -162,9 +163,15 @@ const details = computed(() => {
       (r == null ? (props.result ? ' · 开路极限' : '') : ' · ' + r.toFixed(props.digits) + ' Ω')
     )
   }
+  const reactance = operatingReactance(props.params, s.id)
+  if (reactance !== undefined) {
+    const { frequency, baseFrequency } = props.params
+    const basis = frequency === baseFrequency ? '' : `（基准 ${baseFrequency} Hz · ${props.params[s.id]} Ω）`
+    return `${s.label}　${s.info} · ${frequency} Hz · ${reactance.toFixed(props.digits)} Ω${basis}`
+  }
   const value = s.id === 'rcvt' || s.id === 'emf' ? props.result?.values[s.id] : props.params[s.id]
   const unit = ['brush', 'emf'].includes(s.id) ? 'V' : 'Ω'
-  const basis = s.shape === 'inductor' && s.id !== 'lf' ? ' · 基准频率' : ''
+  const basis = s.shape === 'drop' || (s.shape === 'inductor' && s.id !== 'lf') ? ' · 基准频率' : ''
   return (
     s.label +
     '　' +
