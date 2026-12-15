@@ -1,4 +1,4 @@
-import { Box3, OrthographicCamera, Plane, Raycaster, Vector2, Vector3 } from 'three'
+import { Box3, NoBlending, NormalBlending, OrthographicCamera, Plane, Raycaster, Vector2, Vector3 } from 'three'
 import { drawingVector, type Assembly } from './model'
 import { radians, type Solid } from './fabricator'
 import type { Machine, SectionKind } from '../domain/types'
@@ -56,11 +56,13 @@ export function projection(model: Assembly, machine: Pick<Machine, 'parts' | 'fr
       mesh.material.emissive.setHex(highlight ? 0xff860d : 0)
       mesh.material.emissiveIntensity = highlight ? 0.61 : 0
       const ghost = selected.length > 0 && !highlight && reveal
-      if (mesh.material.transparent !== ghost) {
-        mesh.material.transparent = ghost
-        mesh.material.depthWrite = !ghost
-        mesh.material.needsUpdate = true
-      }
+      // Keep the same two-sided program for opaque and ghost geometry.
+      // Only the blend, depth and draw queue change on selection. A solid
+      // writes opaque pixels with no blending, ghost parts draw afterwards.
+      mesh.material.forceSinglePass = true
+      mesh.material.blending = ghost ? NormalBlending : NoBlending
+      mesh.material.transparent = ghost
+      mesh.material.depthWrite = !ghost
       mesh.material.opacity = ghost ? 0.105 : 1
       mesh.castShadow = !ghost
       mesh.receiveShadow = !ghost
