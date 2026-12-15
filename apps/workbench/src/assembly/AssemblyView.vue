@@ -274,7 +274,6 @@ watch(
       </div>
       <div class="hint" role="status">
         <span v-if="error" class="failure">{{ error }}。仍可查阅部件清单。</span>
-        <span v-else-if="warning">{{ warning }}</span>
         <span v-else-if="!ready">正在建立教学装配…</span>
         <span v-else-if="view.trace"
           >高亮线圈及两端所接的相邻换向片 <button @click="traceCoil">退出追踪</button></span
@@ -287,6 +286,7 @@ watch(
           >定位中 · 其余部件半透明 <button @click="view.reveal = false">恢复外观</button></span
         >
         <span v-else-if="selection?.kind === 'part' && !chosen">当前修订缺少所选部件，请重新定位。</span>
+        <span v-else-if="warning">{{ warning }}</span>
       </div>
       <svg class="axes" viewBox="-42 -42 84 84" aria-label="模型坐标轴">
         <g v-for="axis in axes" :key="axis.name">

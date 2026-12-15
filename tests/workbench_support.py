@@ -11,14 +11,19 @@ OUT = ROOT / "output/acceptance"
 OUT.mkdir(exist_ok=True, parents=True)
 
 class QuietServer(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
     def log_message(self, *args):
         pass
+
+class AssetServer(ThreadingHTTPServer):
+    # Chromium reopens connections in bursts on fresh-context navigations.
+    request_queue_size = 128
 
 @contextmanager
 def served(directory=DIST):
     if not (directory / "index.html").is_file():
         raise RuntimeError("Build the application first")
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietServer,directory=str(directory))) as service:
+    with AssetServer(("127.0.0.1", 0), partial(QuietServer,directory=str(directory))) as service:
         thread = Thread(target=service.serve_forever, daemon=True)
         thread.start()
         try:
